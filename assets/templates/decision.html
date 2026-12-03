@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-kind="use">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn on two-factor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<!-- Decision dialog starter (Use, Tool mode). The frame previews the outcome of
+     the choice under the pointer: amber to check, red for the costly choice,
+     blue for the main action. Only for rare, important decisions. -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../decision.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding-block: 2.5rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; background: var(--surface-1); color: var(--ink); font-family: var(--font-work); }
+  .step[hidden] { display: none; }
+  .again { margin-top: 0.9rem; padding: 0; font: inherit; font-size: 0.85rem; color: var(--ink-soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+</style>
+</head>
+<body>
+<section class="decide" data-mood="warn" aria-labelledby="t">
+  <div class="decide__avatar" aria-hidden="true"><div class="decide__face">Y</div><div class="decide__badge"></div></div>
+
+  <div class="step" id="ask">
+    <h1 id="t">Secure your account with 2FA</h1>
+    <p class="decide__lede">A code from your authenticator app makes sure it's really you logging in, even if someone gets your password.</p>
+    <ul class="codes" aria-label="Example codes">
+      <li><button class="code" type="button" aria-pressed="false" data-period="30" data-offset="0"><span class="code__tile">G</span><span><span class="code__name">Google</span><span class="code__num">719 284</span></span><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring__track" cx="12" cy="12" r="9"/><circle class="ring__left" cx="12" cy="12" r="9"/></svg></button></li>
+      <li><button class="code" type="button" aria-pressed="true" data-period="30" data-offset="11"><span class="code__tile">V</span><span><span class="code__name">Vercel</span><span class="code__num">482 913</span></span><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring__track" cx="12" cy="12" r="9"/><circle class="ring__left" cx="12" cy="12" r="9"/></svg></button></li>
+      <li><button class="code" type="button" aria-pressed="false" data-period="30" data-offset="22"><span class="code__tile">GH</span><span><span class="code__name">GitHub</span><span class="code__num">305 617</span></span><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring__track" cx="12" cy="12" r="9"/><circle class="ring__left" cx="12" cy="12" r="9"/></svg></button></li>
+    </ul>
+    <p class="decide__note">Works with apps like 1Password and Google Authenticator.</p>
+    <p class="decide__warning">An authenticator app may be required in the future.</p>
+    <div class="decide__choices">
+      <button class="choice choice--quiet" type="button" data-mood="risk" data-go="later" data-rest="rest">Remind me in 1 day</button>
+      <button class="choice choice--main" type="button" data-mood="good" data-go="done" data-rest="good">Set up authenticator app</button>
+    </div>
+  </div>
+
+  <div class="step" id="done" hidden>
+    <h2>Two-factor is on</h2>
+    <p class="decide__lede">Next time you log in, we'll ask for the 6-digit code from your app.</p>
+    <button class="again" type="button" data-go="ask" data-rest="warn">Start again</button>
+  </div>
+
+  <div class="step" id="later" hidden>
+    <h2>We'll remind you tomorrow</h2>
+    <p class="decide__lede">Your account stays on a password alone until then.</p>
+    <div class="decide__choices decide__choices--one"><button class="choice choice--main" type="button" data-mood="good" data-go="done" data-rest="good">Set it up now instead</button></div>
+    <button class="again" type="button" data-go="ask" data-rest="warn">Start again</button>
+  </div>
+</section>
+<script src="../decision.js"></script>
+<script>
+  /* Example wiring: each choice moves to its step and sets the new resting mood. */
+  const card = document.querySelector('.decide');
+  card.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    card.querySelectorAll('.step').forEach((s) => { s.hidden = s.id !== b.dataset.go; });
+    ttmDecide.setRest(card, b.dataset.rest);
+    card.querySelector('.step:not([hidden]) button')?.focus({ preventScroll: true });
+  });
+</script>
+</body>
+</html>

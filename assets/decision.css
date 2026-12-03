@@ -1,0 +1,138 @@
+/* Decision dialog for Use pages: a card whose frame, avatar badge and warning
+   line take the colour of the choice under the pointer or keyboard focus, plus
+   a preview list (code rows with countdown rings). Pair with tokens.css and
+   decision.js. Only for rare, important choices: security, deleting, turning
+   something off. Everyday dialogs stay plain. */
+
+.decide {
+  --mood: var(--warning);
+  position: relative;
+  width: min(27rem, 100%);
+  box-sizing: border-box;
+  padding: 1.75rem 1.5rem 1.4rem;
+  text-align: center;
+  color: var(--ink);
+  background: var(--surface-float);
+  border: 1px solid color-mix(in srgb, var(--mood) 70%, transparent);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mood) 18%, transparent),
+    0 0 34px -4px color-mix(in srgb, var(--mood) 40%, transparent),
+    var(--shadow-float);
+  transition: border-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+
+/* Over a photo or wallpaper: frosted glass instead of a solid surface. */
+.decide--glass {
+  background: color-mix(in srgb, var(--surface-0) 62%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+
+/* rest: nothing to warn about. warn: check this. risk: the choice costs something. good: the main action. */
+.decide[data-mood='rest'] { --mood: var(--surface-3); }
+.decide[data-mood='warn'] { --mood: var(--warning); }
+.decide[data-mood='risk'] { --mood: var(--danger); }
+.decide[data-mood='good'] { --mood: var(--meaning-a); }
+
+.decide__avatar { position: relative; width: 3.25rem; height: 3.25rem; margin: 0 auto 0.9rem; }
+.decide__face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface-float), 0 0 0 4px var(--mood);
+  transition: box-shadow 260ms var(--ease-out);
+}
+.decide__face img { width: 100%; height: 100%; object-fit: cover; }
+.decide__badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--surface-0);
+  background: var(--mood);
+  border: 2px solid var(--surface-float);
+  border-radius: 50%;
+  transition: background-color 260ms var(--ease-out);
+}
+.decide__badge svg { width: 0.7rem; height: 0.7rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.decide h1, .decide h2 { margin: 0 0 0.5rem; font-family: var(--font-work); font-size: 1.375rem; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; text-wrap: balance; }
+.decide__lede { margin: 0 auto 1.25rem; max-width: 22rem; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+.decide__note { margin: 0 0 1.4rem; font-size: 0.78rem; color: var(--ink-soft); }
+
+/* The warning says the cost in words, and turns red only while the risky choice is under the pointer. */
+.decide__warning { margin: 0 0 0.75rem; font-size: 0.82rem; color: var(--ink-soft); transition: color 200ms var(--ease-out); }
+.decide[data-mood='risk'] .decide__warning { color: var(--danger-text); }
+
+.decide__choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.decide__choices--one { grid-template-columns: 1fr; }
+.choice {
+  min-height: 2.6rem;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 550;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.choice:active { transform: scale(0.97); }
+.choice:focus-visible { outline: 2px solid var(--mood); outline-offset: 2px; }
+.choice--quiet { color: var(--ink); background: var(--surface-1); border: 1px solid var(--line); }
+.choice--main { color: var(--on-main); background: var(--main); border: 1px solid var(--main); }
+.decide[data-mood='risk'] .choice--quiet[data-mood='risk'] { color: var(--on-danger); background: var(--danger); border-color: var(--danger); }
+.decide[data-mood='good'] .choice--main[data-mood='good'] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--meaning-a) 45%, transparent); }
+
+/* ===== Preview list: code rows with countdown rings ===== */
+.codes { margin: 0 0 0.9rem; padding: 0; list-style: none; text-align: left; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.codes li + li { border-top: 1px solid var(--line); }
+.code {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+.code[aria-pressed='true'] { background: var(--surface-2); }
+.code:focus-visible { outline: 2px solid var(--meaning-a); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .code:not([aria-pressed='true']):hover { background: var(--surface-1); } }
+
+.code__tile { display: grid; place-items: center; width: 2rem; height: 2rem; font-weight: 700; font-size: 0.95rem; border-radius: 8px; background: var(--surface-2); color: var(--ink); }
+.code__name { display: block; font-size: 0.75rem; color: var(--ink-soft); }
+.code__num { display: block; font-size: 1.3rem; font-weight: 550; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; transition: opacity 180ms var(--ease-out); }
+.code__num.is-new { opacity: 0.35; }
+
+.ring { width: 1.35rem; height: 1.35rem; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 2.6; }
+.ring .ring__track { stroke: var(--line); }
+.ring .ring__left { stroke: var(--ink-soft); stroke-linecap: round; }
+.code[aria-pressed='true'] .ring__left { stroke: var(--meaning-a); }
+
+@media (max-width: 420px) {
+  .decide { padding: 1.5rem 1.1rem 1.2rem; }
+  .decide__choices { grid-template-columns: 1fr; }
+  .decide__choices .choice--main { order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decide, .decide__face, .decide__badge, .decide__warning, .choice, .code__num { transition: none; }
+}

@@ -47,6 +47,22 @@ These are the most common Tool job, and the ones most often over-built.
 - **Dense lists and settings** use `.rows`, hairline-split rows. A stack of cards for every item reads as clutter.
 - **Floating layers:** at most two at once, for example a panel and a menu inside it. A third means it should be a dialog. Only floating things get `--shadow-float`.
 
+## Decisions that matter
+
+For the rare choice with a real cost: turning on security, skipping a backup, deleting an account, leaving without saving. `assets/decision.css` and `assets/decision.js`, shown in `assets/templates/decision.html`.
+
+**Consequence glow.** The dialog's thin frame, its soft glow, the ring and badge on its avatar, and its warning line all take the colour of the choice under the pointer or keyboard focus. The visitor feels what a choice means before they make it.
+
+- At rest it shows the situation: amber when something needs checking, grey when nothing does.
+- The costly choice previews red. Its button fills red and the warning line turns red, only while it is hovered or focused.
+- The main action previews blue, the accent, with a halo on its button.
+- The buttons stay a quiet one and a bright one at rest. That is why this does not break the rule against a red no next to a green yes: no button wears a status colour until the visitor leans toward it.
+- The warning always says the cost in words, and the badge changes icon (!, a no-sign, a tick), so nothing depends on colour alone.
+- Mark each choice with `data-mood="risk"` or `"good"`, and the card with its resting mood. After a step, `ttmDecide.setRest(card, mood)`.
+- Never on everyday dialogs. If it shows up daily, it stops meaning anything.
+
+**Preview before asking.** When asking someone to turn something on, show a small working sample of what they will get instead of a paragraph about it. The 2FA dialog shows three live codes, each with a small brand tile, a soft label, a big number split in two halves ("719 284") and a ring that empties as the code runs out. Mark sample content as examples, and never show the visitor's real secrets.
+
 ## Editors and canvases
 
 For tools people write or draw in: documents, boards, diagrams, editable tables. The parts are in `assets/editor.css` and `assets/editor.js`, modelled closely on Claude's own Docs and Design tools. `assets/templates/editor.html` shows all of them working.

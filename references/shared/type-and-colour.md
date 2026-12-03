@@ -41,7 +41,7 @@ Danger, success and warning are separate from the meaning colours, and they only
 - **Status that informs** uses the pale tint with the matching text: `.banner--danger`, `.badge--success`. Light enough that body text still reads.
 - **The control itself** uses the solid fill with `--on-*` text, and only one control gets it: the button that confirms deleting, inside the "are you sure" step. Everywhere else a delete button is grey with a red word, `.q-btn--quiet-danger`.
 - **Green is almost never a button.** It belongs to data: `+128` in a diff, a test that passed, a session that is running.
-- **Never a green yes and a red no.** A choice gets one bright button and one quiet one, like any other pair.
+- **Never a green yes and a red no.** A choice gets one bright button and one quiet one, like any other pair. The one exception is a preview: on a rare, important decision, a dialog may show the colour of the choice under the pointer for as long as it stays there. See "Decisions that matter" in `references/use/tool.md`.
 - **Colour never works alone.** Every status also has a word or an icon, so it reads for colour-blind people and in greyscale.
 - If a meaning colour is red or green, keep it out of views that show errors or success, or the reader will read a topic as a warning.
 

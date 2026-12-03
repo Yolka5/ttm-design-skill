@@ -31,6 +31,7 @@ Then ask Claude to build or restyle anything for the web. The skill loads by its
 | `references/use/` | Tool and Read modes. |
 | `references/show/` | Stage mode, art direction, brand and motion. |
 | `assets/` | Tokens, controls, the motion kit, Show parts and starter templates. |
+| `assets/decision.*` | A decision dialog whose frame previews each choice's outcome on hover. |
 | `assets/editor.*`, `assets/sketch.js` | Editor parts modelled on Claude's own tools, and a hand-drawn SVG style. |
 | `scripts/check.py` | Checks a page for the banned list, contrast and mixing. Python 3. |
 | `scripts/shoot.mjs` | Screenshots a page at desktop and phone width. Node 22 and Chrome. |
