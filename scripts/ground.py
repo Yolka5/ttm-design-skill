@@ -8,7 +8,8 @@ background. Placed on an off-white page they show a faint box. This lifts the
 near-white to pure white, trims the empty margin around the subject, multiplies
 the picture onto the ground colour and saves it lossless, since lossy WebP or
 JPEG shifts a flat background by a shade and the box comes back.
-Needs Pillow.
+With --transparent it turns the white into transparency instead, so the render
+can sit on a gradient or a studio floor. Needs Pillow, and NumPy for --transparent.
 """
 import argparse
 import os
@@ -25,6 +26,7 @@ def main():
     ap.add_argument("--pad", type=float, default=0.05, help="space kept around the subject")
     ap.add_argument("--edge", type=float, default=0.012, help="share cut off each edge first, for stray lines")
     ap.add_argument("--white", type=int, default=236, help="anything this light or lighter becomes white")
+    ap.add_argument("--transparent", action="store_true", help="turn the white into transparency instead, for a backdrop that changes (a gradient, a studio floor)")
     a = ap.parse_args()
 
     ground = tuple(int(a.ground.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
@@ -41,7 +43,16 @@ def main():
         p = int(max(right - left, bottom - top) * a.pad)
         im = im.crop((max(0, left - p), max(0, top - p), min(im.width, right + p), min(im.height, bottom + p)))
 
-    im = ImageChops.multiply(im, Image.new("RGB", im.size, ground))
+    if a.transparent:
+        # Colour-to-alpha against white: keeps soft shadows and anti-aliased edges.
+        import numpy as np
+        px = np.asarray(im, dtype=np.float32) / 255
+        alpha = np.clip((1 - px).max(axis=2), 0, 1)
+        safe = np.where(alpha > 0, alpha, 1)[..., None]
+        rgb = np.clip((px - (1 - alpha[..., None])) / safe, 0, 1)
+        im = Image.fromarray((np.dstack([rgb, alpha]) * 255).round().astype("uint8"), "RGBA")
+    else:
+        im = ImageChops.multiply(im, Image.new("RGB", im.size, ground))
     if im.width > a.width:
         im = im.resize((a.width, round(im.height * a.width / im.width)), Image.LANCZOS)
 

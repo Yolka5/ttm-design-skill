@@ -505,7 +505,260 @@ html[data-kind='show'] { background: var(--brand-bg); }
 .s-footer__col a:hover { color: var(--brand-ink); }
 .s-footer__small { margin: 3rem 0 0; font-size: 0.875rem; }
 
-/* ===== Phones =====
+/* ===== Pill switcher =====
+   A floating pill of plain text options; the chosen one is a solid ink pill
+   that slides between them. Solid on plain grounds, glass over pictures.
+   Markup: <div class="s-switch" role="tablist" data-switch>
+             <button role="tab" aria-selected="true" aria-controls="p1">Premium</button>…
+           </div>  Panels: role="tabpanel" id="p1", the rest hidden. */
+.s-switch {
+  --sw-bg: #ffffff;
+  --sw-ink: #141414;
+  --sw-soft: #3d3d3d;
+  --sw-on: #ffffff;
+  --sw-thumb: #0d0d0d;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--sw-bg);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px -6px rgba(0, 0, 0, 0.16);
+  isolation: isolate;
+}
+.s-switch::-webkit-scrollbar { display: none; }
+
+.s-switch--glass {
+  --sw-bg: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px -8px rgba(0, 0, 0, 0.28);
+}
+
+.s-switch--dark {
+  --sw-bg: rgba(20, 20, 22, 0.66);
+  --sw-ink: #f4f4f2;
+  --sw-soft: #c9c9c4;
+  --sw-on: #0d0d0d;
+  --sw-thumb: #f4f4f2;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 30px -8px rgba(0, 0, 0, 0.5);
+}
+
+.s-switch__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  z-index: -1;
+  width: var(--w, 0);
+  background: var(--sw-thumb);
+  border-radius: 999px;
+  transform: translateX(var(--x, 0));
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), width 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.s-switch[data-instant] .s-switch__thumb { transition: none; }
+
+.s-switch [role='tab'] {
+  flex: none;
+  padding: 0.62rem 1.35rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--sw-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 240ms var(--ease-out);
+}
+.s-switch [role='tab'][aria-selected='true'] { color: var(--sw-on); }
+.s-switch [role='tab']:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .s-switch [role='tab']:not([aria-selected='true']):hover { color: var(--sw-ink); }
+}
+/* Without JS the chosen tab carries its own fill. */
+.s-switch:not([data-ready]) [role='tab'][aria-selected='true'] { background: var(--sw-thumb); }
+
+.s-switch-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem; }
+.s-textlink { font-size: 0.9375rem; font-weight: 500; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.s-textlink:hover { text-decoration-color: currentColor; }
+
+/* ===== Studio stage =====
+   The product alone on a soft seamless backdrop with a floor shadow. */
+.s-studio {
+  --studio-hi: #f1f1f0;
+  --studio-lo: #cfcfcd;
+  position: relative;
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  padding-block: clamp(5.5rem, 12vh, 8rem) clamp(2.5rem, 6vh, 4rem);
+  color: #121212;
+  background: radial-gradient(120% 75% at 50% 42%, var(--studio-hi) 0%, #e2e2e0 48%, var(--studio-lo) 100%);
+  overflow: hidden;
+}
+.s-studio__stage { position: relative; display: grid; place-items: center; min-height: clamp(16rem, 46vh, 32rem); }
+.s-studio__stage::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 6%;
+  height: 14%;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0));
+  filter: blur(6px);
+}
+.s-studio__shot {
+  position: relative;
+  z-index: 1;
+  width: min(62rem, 92%);
+  max-height: 44vh;
+  object-fit: contain;
+  transition: opacity 320ms var(--ease-out), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.s-studio [role='tabpanel'][hidden] { display: none; }
+.s-studio [role='tabpanel'] { display: grid; gap: clamp(1.5rem, 4vh, 3rem); }
+.s-studio .is-entering .s-studio__shot { opacity: 0; transform: translateX(var(--from, 40px)) scale(0.985); }
+
+/* ===== Spec strip =====
+   Big numbers, small units, tiny labels. The last item can be a quiet two-line note. */
+.s-specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-specs li { display: grid; gap: 0.2rem; text-align: left; }
+.s-spec__v { font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s-spec__v small { margin-left: 0.15em; font-size: 0.55em; font-weight: 500; letter-spacing: 0; }
+.s-spec__l { font-size: 0.8125rem; color: currentColor; opacity: 1; }
+.s-specs .s-spec--note { align-self: center; font-size: 0.95rem; font-weight: 600; line-height: 1.25; }
+
+/* ===== Compare sheet =====
+   A large rounded sheet over the dimmed page. Columns line up row by row.
+   Markup: <dialog class="s-sheet" id="compare"> … </dialog>, opened by [data-open-sheet="compare"]. */
+.s-sheet {
+  width: min(84rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 3rem);
+  padding: 0;
+  color: #121212;
+  background: #f3f3f2;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.s-sheet::backdrop { background: rgba(10, 10, 12, 0.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.s-sheet[open] { animation: s-sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes s-sheet-in { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
+.s-sheet__scroll { max-height: calc(100vh - 3rem); overflow-y: auto; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 6rem); box-sizing: border-box; }
+.s-sheet__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #fff;
+  background: #121212;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.s-sheet__close svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.s-sheet__close:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+
+.s-compare { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(15rem, 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); overflow-x: auto; }
+.s-compare__col { display: grid; grid-template-rows: subgrid; grid-row: span var(--rows, 8); min-width: 0; }
+.s-compare__name { margin: 0; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.6rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; }
+.s-compare__sub { margin: 0.35rem 0 1.1rem; font-size: 1rem; }
+.s-compare__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.s-compare__shot { width: 100%; height: clamp(8rem, 16vw, 12rem); object-fit: contain; margin-block: 1rem; }
+.s-compare__pitch { margin: 0; padding-bottom: 1.25rem; font-size: 1.15rem; font-weight: 500; line-height: 1.3; border-bottom: 1px solid rgba(0, 0, 0, 0.14); }
+.s-compare__row { padding-block: 1.25rem; border-bottom: 1px solid rgba(0, 0, 0, 0.14); }
+.s-compare__row h3 { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 500; }
+.s-compare__pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.25rem; margin: 0; }
+.s-compare__pairs div { display: grid; align-content: start; gap: 0.1rem; }
+.s-compare__pairs dt { order: 2; font-size: 0.95rem; color: #3d3d3d; }
+.s-compare__pairs dd { margin: 0; font-size: 0.95rem; font-weight: 600; }
+
+/* Shaded sphere swatches, for finishes and materials. */
+.s-spheres { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.s-sphere { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 32%), radial-gradient(circle at 50% 60%, var(--c), color-mix(in srgb, var(--c) 55%, #000) 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+
+/* Solid pill buttons for light Show sections (Rivian style). */
+.s-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 2.6rem; padding: 0 1.2rem; font: inherit; font-size: 0.9375rem; font-weight: 600; color: #fff; text-decoration: none; background: #0d0d0d; border: 0; border-radius: 999px; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.s-pill:active { transform: scale(0.97); }
+.s-pill--accent { color: #1a1206; background: var(--brand-accent); }
+.s-pill:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+
+/* ===== Card carousel =====
+   Tall photo cards, label on the picture, the next one peeking in, one pill for both arrows. */
+.s-carousel { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.s-carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(15rem, 29vw, 27rem);
+  gap: clamp(0.6rem, 1vw, 0.9rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--show-gutter);
+  padding-inline: var(--show-gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.s-carousel__track::-webkit-scrollbar { display: none; }
+.s-card {
+  position: relative;
+  margin: 0;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 2 / 3;
+  scroll-snap-align: start;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 14px;
+  background: #222;
+  isolation: isolate;
+}
+.s-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.s-card::after { content: ''; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(0deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
+.s-card__label { margin: 0 0 clamp(1.5rem, 3vw, 2.4rem); padding-inline: 1rem; text-align: center; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+@media (hover: hover) and (pointer: fine) { a.s-card:hover img { transform: scale(1.035); } }
+.s-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.s-arrows { justify-self: center; display: inline-flex; gap: 4px; padding: 4px; background: #121212; border-radius: 999px; }
+.s-arrows button { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; color: #121212; background: #fff; border: 0; border-radius: 50%; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out); }
+.s-arrows button[data-end] { color: #9a9a96; background: #3a3a3a; }
+.s-arrows button:active { transform: scale(0.94); }
+.s-arrows button:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+.s-arrows svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Floating pill nav =====
+   The whole nav in one floating white pill: menu, links with the current one filled, actions right. */
+.s-nav--pill { top: 0.75rem; left: 50%; right: auto; width: min(56rem, calc(100vw - 1.5rem)); transform: translateX(-50%); color: #121212; }
+.s-nav--pill .s-nav__bar { height: 3.25rem; gap: 1rem; padding: 0 0.4rem 0 1rem; background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 30px -10px rgba(0, 0, 0, 0.25); }
+.s-nav--pill[data-solid='1'] { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.s-nav--pill .s-nav__links { margin: 0 auto; gap: 0.25rem; }
+.s-nav--pill .s-nav__links a { padding: 0.45rem 0.9rem; color: #2b2b2b; border-radius: 999px; }
+.s-nav--pill .s-nav__links a[aria-current='true'], .s-nav--pill .s-nav__links a:hover { color: #121212; background: rgba(0, 0, 0, 0.07); }
+.s-nav--pill .s-nav__actions { display: flex; gap: 0.4rem; }
+.s-nav--pill .s-pill { min-height: 2.4rem; }
+.s-nav--pill .s-nav__menu { color: #121212; border-color: rgba(0, 0, 0, 0.15); background: rgba(0, 0, 0, 0.04); }
+@media (max-width: 860px) { .s-nav--pill .s-nav__actions .s-pill:not(.s-pill--accent) { display: none; } }
+
+/* ===== Phones ===== */
    Text never sits on the subject: the picture goes on top, the copy under it.
    Sheets are already plain sections here, since the kit only pins from 768px. */
 @media (max-width: 767px) {
@@ -524,6 +777,7 @@ html[data-kind='show'] { background: var(--brand-bg); }
 
 /* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
-  .s-tile img, .s-tile video, .s-nav, .s-nav__sheet { transition: none; }
+  .s-tile img, .s-tile video, .s-nav, .s-nav__sheet, .s-switch__thumb, .s-studio__shot, .s-card img { transition: none; }
+  .s-sheet[open] { animation: none; }
   .s-tile:hover img, .s-tile:hover video { transform: none; }
 }

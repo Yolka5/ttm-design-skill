@@ -102,6 +102,21 @@
   margin-left: auto;
 }
 
+/* Two to four options side by side, on one tray. */
+.picks--seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius-control) + 3px);
+}
+
+.picks--seg .pick {
+  justify-content: center;
+  padding: 0.35rem 0.8rem;
+}
+
 /* ===== Menu ===== */
 .menu {
   padding: 0.35rem;

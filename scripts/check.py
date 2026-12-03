@@ -54,7 +54,7 @@ SHOW_ONLY = [
     (lambda c, a: "btn" in c, "glass pill button"),
     (lambda c, a: "glass-panel" in c, "glass panel"),
     (lambda c, a: "card-row" in c, "tilted card row"),
-    (lambda c, a: bool(c & {"s-open", "s-band", "s-mosaic", "s-tile", "s-statement-band", "s-close"}), "Show section"),
+    (lambda c, a: bool(c & {"s-open", "s-band", "s-mosaic", "s-tile", "s-statement-band", "s-close", "s-studio", "s-specs", "s-carousel", "s-sheet", "s-switch"}), "Show section"),
 ]
 USE_ONLY = [
     (lambda c, a: bool(c & {"q-btn", "q-btn--main"}), "quiet button"),

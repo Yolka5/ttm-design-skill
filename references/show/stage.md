@@ -33,6 +33,18 @@ A Show home page is a sequence of screens. Not every page needs every part, but 
 7. **Closing.** One clear action, large, on its own band.
 8. **Footer.** Wordmark, link columns, small print. Quiet.
 
+## Product parts
+
+From Rivian and Arc. All in `assets/show.css` and `assets/show.js`, shown working in the TTM systems demo.
+
+- **Pill switcher** (`.s-switch`). Plain text options in a floating pill; the chosen one is a solid ink pill that slides between them. It swaps the panel below: one product, one model, one place. Use the solid version on plain grounds and `.s-switch--glass` (frosted white) or `.s-switch--dark` over pictures. Arrow keys move between options. Put a plain underlined link beside it for the side trip, like "Compare".
+- **Studio stage** (`.s-studio`). The product alone on a soft seamless grey with a floor shadow, like a photo studio. Nothing else competes. Cut the render out first with `scripts/ground.py --transparent`, so the gradient shows through.
+- **Spec strip** (`.s-specs`). Four or five facts in one row: big numbers, small units, tiny labels. End with a quieter two-line note, like a price or "Original TTM design". Only real numbers.
+- **Compare sheet** (`dialog.s-sheet` with `.s-compare`). A large rounded sheet over the dimmed page, a round dark close button, and one column per option. Columns line up row by row: name, a line under it, actions, picture, one-line pitch, then hairline-split rows of label and value pairs. Shaded sphere swatches (`.s-sphere`) show finishes. Escape and a click outside close it.
+- **Card carousel** (`.s-carousel`). Tall photo cards with a short label on the picture, the next card peeking in at the edge, and one dark pill holding both arrows. Give the section a soft tinted ground and a short intro in large type, top left.
+- **Floating pill nav** (`.s-nav--pill`). The whole nav in one white pill: wordmark, links with the current one filled grey, then two actions, one solid ink and one in the brand's accent.
+- **Solid pills** (`.s-pill`) for actions on light Show sections, next to the glass pills from the motion kit.
+
 ## Rhythm
 
 - Alternate loud and quiet. A full-bleed media screen is followed by a calmer type screen, not by another full-bleed screen. A sheet stack counts as one loud unit.

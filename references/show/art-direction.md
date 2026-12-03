@@ -40,6 +40,7 @@ CAD shots and product renders usually come on white. On an off-white page they s
 - Keep these lossless. Lossy WebP or JPEG shifts a flat background by one shade, and the box comes back.
 - Don't rely on `mix-blend-mode: multiply` instead. It stops working inside anything faded, blurred or transformed, which is most scroll motion.
 - A plain white ground is the other answer, if the brand can take it.
+- For a backdrop that changes, like the studio stage's gradient, cut the render out instead: `python scripts/ground.py render.png out.webp --transparent`. It turns the white into transparency and keeps the soft shadows.
 
 ## Crops
 
