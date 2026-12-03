@@ -76,6 +76,7 @@
     const group = document.createElementNS(NS, 'g');
     group.setAttribute('data-sketched', '');
     if (el.getAttribute('transform')) group.setAttribute('transform', el.getAttribute('transform'));
+    if (el.getAttribute('opacity')) group.setAttribute('opacity', el.getAttribute('opacity'));
 
     if (fill && fill !== 'none' && !/rgba?\(0, 0, 0, 0\)|transparent/.test(fill)) {
       const ox = (rand() - 0.5) * spill * 1.6, oy = (rand() - 0.5) * spill * 1.6;
@@ -96,6 +97,8 @@
         s.setAttribute('stroke-linecap', 'round');
         s.setAttribute('stroke-linejoin', 'round');
         if (pass) s.setAttribute('opacity', '0.85');
+        const dash = el.getAttribute('stroke-dasharray');
+        if (dash) { s.setAttribute('stroke-dasharray', dash); if (pass) s.setAttribute('stroke-dashoffset', '1.5'); }
         group.appendChild(s);
       }
     }
