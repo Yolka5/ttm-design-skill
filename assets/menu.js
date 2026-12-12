@@ -3,7 +3,7 @@
    <div class="drop" data-drop>
      <button class="drop__trigger" type="button"><span class="drop__value">Kraken X60</span></button>
      <div class="drop__menu">
-       <button class="drop__item" data-value="x60" aria-selected="true"><span class="drop__text">Kraken X60<span class="drop__desc">7,530 rpm</span></span></button>
+       <button class="drop__item" data-value="x60" aria-selected="true"><span class="drop__text">Kraken X60<span class="drop__desc">6,000 rpm</span></span></button>
        <div class="drop__sep"></div>
        ...
      </div>

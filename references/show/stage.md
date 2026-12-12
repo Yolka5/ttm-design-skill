@@ -1,6 +1,8 @@
 # Stage mode
 
-For Show pages: company and brand sites, product pages, launches, portfolios. The visitor arrives once and decides fast, so the page has to be felt before it is read. This is the only mode that is allowed to be loud, and it works because the loud moments are few.
+For Show pages told as a sequence of big screens: company and brand sites, product pages, launches, portfolios. It is the home shape of the Cinematic family (`families/cinematic.md`, worked example `examples/foil-ferry/`); other families use it too, in their own look. For a brand made of its product's material use `world.md`, for one idea per tapped screen `stories.md`, and for an app `showcase.md`.
+
+The visitor arrives once and decides fast, so the page has to be felt before it is read. This is the only mode that is allowed to be loud, and it works because the loud moments are few.
 
 Read this file first, then `art-direction.md` for images and video, `brand.md` for colour, type and voice, and `motion.md` for the scroll patterns. Start from `assets/templates/show.html`, with `assets/show.css` and the motion kit.
 
@@ -12,7 +14,7 @@ Mostly from the TTM website, plus two outside sources. Learn what each one does 
 - **Anduril:** media first. The home page opens on video with no headline at all. Products are a mosaic of strong pictures, each with only its name. Product names are set huge and tight. Very few words anywhere. Chapters change by flat colour bands, from black to grey to off-white.
 - **Scale:** one calm sentence in large light type, centred over dimmed media, then the page turns from dark to light. Confidence comes from size and space, not weight.
 
-Leave behind what reads as AI-made or noisy: small titles above headings, numbered chapter counters, fake readouts and coordinates, loading percentages, pulsing dots, Title Case headlines, highlight blocks behind words, bullet lists in hero panels, and a nav dropdown with a dozen items.
+Leave behind what reads as AI-made or noisy: small titles above headings, numbered chapter counters, fake readouts and coordinates, a loader in front of a page that has nothing heavy to load (a short one before heavy footage is fine where the family allows it), pulsing dots, Title Case headlines, highlight blocks behind words, bullet lists in hero panels, and a nav dropdown with a dozen items.
 
 ## The page, top to bottom
 

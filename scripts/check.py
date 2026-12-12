@@ -5,7 +5,10 @@
 
 It catches what a script can see: banned patterns, banned words, colour
 tokens whose text fails contrast, and parts from the wrong side of the library.
-A page says its side with <html data-kind="use"> or <html data-kind="show">.
+A page says its side with <html data-kind="use"> or <html data-kind="show">,
+and its family with data-family="cinematic|editorial|bold|luminous|plain".
+Moves the family never uses are flagged; a family learned with extract.md
+has no list here, so nothing is flagged for it.
 On a Show page, wrap a Use part such as an order form in an element with
 data-use-part, and it is checked as Use. Taste, and whether the page works,
 is still a human call. Run scripts/shoot.mjs for what only a browser can show.
@@ -67,6 +70,28 @@ USE_ONLY = [
     (lambda c, a: bool(c & {"dock", "etable", "selbar", "outline"}), "editor part"),
     (lambda c, a: "decide" in c, "decision dialog"),
 ]
+# Moves each family never uses (references/families/*.md, "Never:"). Each entry: test, what it is.
+GLASS = lambda c, a: bool(c & {"m-glass", "c-panel", "s-switch--glass", "btn--glass", "glass-panel", "l-glass"})
+GLOW = lambda c, a: "data-glow" in a or "data-underglow" in a or bool(c & {"m-glow", "m-orb", "m-touchlight", "m-comet", "m-underglow", "l-glowcard"})
+EDGE = lambda c, a: "data-edge" in a
+STICKER = lambda c, a: "m-tag" in c
+SCRIPT = lambda c, a: "data-write" in a or bool(c & {"b-script", "s-hand"})
+MARK = lambda c, a: "data-mark" in a or "m-mark" in c
+DOTS = lambda c, a: "data-dots" in a or "m-dots" in c
+STACK = lambda c, a: "stack" in c
+DROP = lambda c, a: "data-drop" in a
+FAMILY_NEVER = {
+    "bold": [(GLASS, "frosted glass"), (DOTS, "dot chart"), (MARK, "hand editing mark"), (STACK, "sheet stack")],
+    "cinematic": [(STICKER, "sticker"), (lambda c, a: "b-script" in c or "data-write" in a, "script over display"),
+                  (MARK, "hand mark"), (GLOW, "colour glow"), (DROP, "bouncing drop"), (DOTS, "dot chart")],
+    "editorial": [(GLASS, "glass"), (GLOW, "glow"), (DROP, "bouncing drop"), (lambda c, a: "m-sweep" in c, "rolling number with a sweep"),
+                  (STICKER, "sticker"), (lambda c, a: "m-loader" in c, "percentage loader")],
+    "luminous": [(lambda c, a: a.get("data-edge") in ("torn", "brush"), "torn or brushed edge"), (MARK, "hand mark"),
+                 (SCRIPT, "script"), (STACK, "sheet stack"), (lambda c, a: "m-loader" in c, "percentage loader")],
+    "plain": [(GLASS, "glass"), (GLOW, "glow"), (EDGE, "shaped edge"), (STICKER, "sticker"), (SCRIPT, "script"),
+              (STACK, "sheet"), (lambda c, a: "data-parallax" in a, "parallax"), (lambda c, a: "m-loader" in c, "loader"),
+              (lambda c, a: "data-smooth-wheel" in a, "smooth wheel scrolling"), (lambda c, a: "data-scene" in a, "pinned scroll scene")],
+}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SOFT_TEXT = re.compile(r"muted|soft|secondary|caption|hint|subtle|faded|dim", re.I)
 SMALL_WORDS = {"a", "an", "and", "the", "of", "to", "in", "on", "for", "or", "at", "by", "with"}
@@ -81,6 +106,7 @@ class Parts(HTMLParser):
         self.text, self.buttons, self.disabled = [], [], 0
         self._button = None
         self.kind = None
+        self.family = None
         self.found = []          # (classes, attrs, inside a data-use-part block)
         self._open = []          # (tag, starts a use part)
         self._use_depth = 0
@@ -89,6 +115,7 @@ class Parts(HTMLParser):
         a = {k: (v or "") for k, v in attrs}
         if tag == "html":
             self.kind = (a.get("data-kind") or "").strip().lower() or None
+            self.family = (a.get("data-family") or "").strip().lower() or None
         classes = set((a.get("class") or "").split())
         self.found.append((classes, a, self._use_depth > 0))
         if tag not in VOID:
@@ -209,12 +236,30 @@ def side_problems(parts, css):
         parallax = sum(1 for c, a, _ in parts.found if "data-parallax" in a)
         if parallax > 1:
             problems.append(f"{parallax} parallax layers on a Use page. Read pages get one at most")
+        if any("data-smooth-wheel" in a for c, a, _ in parts.found):
+            problems.append("smooth wheel scrolling on a Use page. It takes over the reader's scroll; Show pages only")
+        if any("data-scene" in a for c, a, _ in parts.found):
+            problems.append("pinned scroll scene on a Use page. Use pages scroll normally")
         for selector, body in RULE.findall(css):
             for m in re.finditer(r"transition[^;]*?(\d*\.?\d+)(ms|s)\b", body):
                 ms = float(m.group(1)) * (1000 if m.group(2) == "s" else 1)
                 if ms > 300 and "@media" not in selector:
                     problems.append(f"{int(ms)}ms transition on a Use page: {selector.strip()[:60]}. Keep interface motion under 300ms")
                     break
+    return problems
+
+
+def family_problems(parts):
+    """Moves the page's family never uses."""
+    rules = FAMILY_NEVER.get(parts.family or "", [])
+    problems, seen = [], set()
+    for classes, attrs, _ in parts.found:
+        for test, name in rules:
+            if name not in seen and test(classes, attrs):
+                seen.add(name)
+                problems.append(f"{name} on this {parts.family.title()} page. The family never uses it (families/{parts.family}.md)")
+    if parts.kind == "show" and not parts.family:
+        problems.append('no family. Add data-family="..." to <html> (see SKILL.md, Family)')
     return problems
 
 
@@ -280,6 +325,7 @@ def check(path):
         problems.append(f"opacity used to soften text: {selector}. Use --ink-soft")
 
     problems.extend(side_problems(parts, css))
+    problems.extend(family_problems(parts))
     problems.extend(contrast_problems(css))
     return problems
 

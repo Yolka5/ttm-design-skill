@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-kind="use" data-family="luminous">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunline, your home's sun and battery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/families/luminous.css">
+<link rel="stylesheet" href="../../assets/moves/moves.css">
+<style>
+  /* Subject: a home with solar panels and a battery. Light is the material, so the hero card is
+     sunlight (Dawn set, sun discs) and the battery is stored calm (Mint). Two glow sets, no more. */
+  :root {
+    --f-font-display: 'Figtree', system-ui, sans-serif;
+    --f-font-body: 'Figtree', system-ui, sans-serif;
+    --sun: #f59e7b;
+    --mint: #2fa86a;
+    --tab-pill: var(--f-accent);
+    --tab-on: var(--f-on-accent);
+    --tab-ink: var(--f-soft);
+  }
+
+  /* the stage outside the phone on a desktop: a soft dawn field, nothing else */
+  .stage { min-height: 100dvh; display: grid; place-items: center; padding: 48px 20px; box-sizing: border-box; position: relative; overflow: hidden; }
+  .stage__glow { position: fixed; inset: -10%; z-index: 0; opacity: 0.55; }
+  .stage .l-phone { position: relative; z-index: 1; }
+  .stage__note { position: relative; z-index: 1; margin-top: 22px; text-align: center; color: var(--f-soft); font-size: 0.875rem; }
+  .stage__note a { color: inherit; }
+
+  .l-phone__screen { transform: translateZ(0); overflow: hidden; }
+  .app { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; background: var(--f-ground); }
+  .app::-webkit-scrollbar { display: none; }
+  .status { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; padding: 16px 30px 0; height: 40px; box-sizing: border-box; font-weight: 600; font-size: 0.9375rem; background: linear-gradient(var(--f-ground) 60%, transparent); }
+  .status svg { width: 54px; height: 13px; }
+
+  .page { padding: 8px 20px 140px; display: grid; gap: 14px; }
+  .page[hidden] { display: none; }
+  .page.is-entering { animation: page-in 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+  .page.is-entering.from-left { animation-name: page-in-left; }
+  @keyframes page-in { from { opacity: 0; transform: translateX(30%); } }
+  @keyframes page-in-left { from { opacity: 0; transform: translateX(-30%); } }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 6px; }
+  .top p { margin: 0 0 2px; color: var(--f-soft); font-size: 0.9375rem; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #f6d365; display: grid; place-items: center; font-weight: 600; color: #6b3d00; }
+
+  /* hero card: sunlight */
+  .sun-card { min-height: 236px; display: flex; flex-direction: column; justify-content: space-between; }
+  .sun-card .l-num { margin-top: 10px; }
+  .sun-card p { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.4; max-width: 17rem; color: rgba(255, 255, 255, 0.92); }
+  .sun-card__row { display: flex; gap: 8px; margin-top: 16px; }
+  .glass-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 0.8125rem; font-weight: 500; color: #fff;
+    background: rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+
+  /* battery */
+  .bat { display: grid; gap: 14px; }
+  .bat__head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .bat .l-num { font-size: 3.5rem; }
+  .bat__state { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 500; color: var(--mint); background: color-mix(in oklab, var(--mint) 12%, transparent); padding: 6px 10px; border-radius: 999px; }
+  .bat__state i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .bat__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .bat__foot .l-caption { margin: 0; }
+  .l-btn--small { min-height: 40px; padding: 0 16px; font-size: 0.875rem; white-space: nowrap; flex: none; }
+
+  .flows { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .flow { display: grid; gap: 4px; padding: 18px; }
+  .flow svg { width: 22px; height: 22px; color: var(--f-soft); margin-bottom: 8px; }
+  .flow b { font: 300 1.75rem/1 var(--f-font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .flow b small { font-size: 0.5em; font-weight: 400; color: var(--f-soft); margin-left: 3px; }
+
+  .chart-card .l-h { margin-bottom: 4px; }
+  .chart-card [data-dots] { margin: 16px 0 6px; }
+  .hours { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--f-soft); font-variant-numeric: tabular-nums; }
+
+  .roof { position: relative; padding: 0; overflow: hidden; aspect-ratio: 5 / 3.6; }
+  .roof img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .roof .glass-chip { position: absolute; left: 14px; bottom: 14px; font-size: 0.875rem; padding: 9px 14px; }
+  .roof .glass-chip i { width: 8px; height: 8px; border-radius: 50%; background: #8ed88f; }
+
+  /* energy page */
+  .month { padding: 22px 20px; display: grid; justify-items: center; text-align: center; gap: 2px; }
+  .month [data-dots] { width: min(220px, 70%); margin: 8px 0 4px; }
+  .days { display: grid; gap: 4px; padding: 10px 20px 14px; }
+  .day { display: grid; grid-template-columns: 2.6rem 1fr 4.4rem; align-items: center; gap: 12px; padding: 10px 0; font-variant-numeric: tabular-nums; }
+  .day + .day { border-top: 1px solid var(--f-line); }
+  .day span:first-child { color: var(--f-soft); font-size: 0.875rem; }
+  .day span:last-child { text-align: right; font-weight: 500; }
+
+  /* battery page */
+  .reserve { display: grid; justify-items: center; text-align: center; padding: 26px 20px 22px; }
+  .reserve [data-dots] { width: 100%; max-width: 280px; }
+  .reserve .l-num { margin-top: -58px; }
+  .reserve input[type='range'] { width: 100%; margin: 22px 0 6px; accent-color: var(--f-accent); }
+  .modes { display: grid; gap: 10px; }
+  .mode { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 16px 18px; border-radius: 22px; background: var(--f-card); border: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; box-shadow: var(--f-shadow); }
+  .mode b { font-weight: 600; }
+  .mode span { color: var(--f-soft); font-size: 0.875rem; grid-column: 1; }
+  .mode i { grid-row: 1 / 3; grid-column: 2; align-self: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--f-line); }
+  .mode[aria-pressed='true'] i { box-shadow: inset 0 0 0 7px var(--f-accent); }
+
+  /* me page */
+  .list { padding: 6px 0; }
+  .list a { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; color: inherit; text-decoration: none; }
+  .list a + a { border-top: 1px solid var(--f-line); }
+  .list svg { width: 16px; height: 16px; color: var(--f-soft); }
+
+  /* dock: the tab bar and the assistant button float together */
+  .dock { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 20; display: flex; justify-content: center; gap: 10px; pointer-events: none; }
+  .dock > * { pointer-events: auto; }
+  .m-tabbar { box-shadow: var(--f-shadow), inset 0 0 0 1px var(--glass-rim, rgba(255, 255, 255, 0.5)); }
+  .m-tabbar button svg { width: 22px; height: 22px; }
+  .ask { width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--f-accent); box-shadow: var(--f-shadow); }
+  .dock .m-fadebottom { display: none; }
+
+  /* assistant sheet */
+  .m-sheet { background: var(--f-card); color: var(--f-ink); padding: 10px 20px 24px; box-sizing: border-box; }
+  .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--f-line); margin: 0 auto 14px; }
+  .sheet-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .sheet-head .l-h { flex: 1; }
+  .chat { display: grid; gap: 10px; min-height: 180px; align-content: end; margin-bottom: 14px; }
+  .bubble { max-width: 82%; padding: 11px 15px; border-radius: 20px; font-size: 0.9375rem; line-height: 1.4; }
+  .bubble--me { justify-self: end; background: var(--f-accent); color: var(--f-on-accent); border-bottom-right-radius: 6px; }
+  .bubble--sun { justify-self: start; background: var(--f-card-2); border-bottom-left-radius: 6px; }
+  .bubble--sun.is-typing { color: var(--f-soft); }
+  .ask-form { display: flex; gap: 8px; }
+  .ask-form .l-field { background: var(--f-card-2); box-shadow: none; }
+  .ask-form .l-icon { flex: none; width: 52px; height: 52px; background: var(--f-accent); color: var(--f-on-accent); box-shadow: none; }
+  .suggest { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .suggest .l-chip { background: var(--f-card-2); font-weight: 500; }
+
+  .save-sheet .l-num { font-size: 3.5rem; }
+  .save-sheet p { color: var(--f-soft); margin: 6px 0 18px; }
+
+  @media (max-width: 480px) {
+    .stage { padding: 0; display: block; }
+    .stage__glow, .stage__note, .status { display: none; }
+    .l-phone__screen { transform: none; }
+    .app { position: static; overflow: visible; }
+    .page { padding-top: max(16px, env(safe-area-inset-top)); }
+    .dock { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stage__glow" data-glow="dawn" data-shape="mist" data-seed="stage" aria-hidden="true"></div>
+
+  <div class="l-phone l-phone--app">
+    <div class="l-phone__screen">
+      <div class="app m-scene" id="app">
+        <div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 54 13"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/><rect x="28" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="30" y="2.5" width="16" height="8" rx="2" fill="currentColor"/></svg></div>
+
+        <!-- Home -->
+        <main class="page" id="p-home" aria-label="Home">
+          <header class="top">
+            <div>
+              <p>Cedar Street</p>
+              <h1 class="l-title">Good afternoon, Maya</h1>
+            </div>
+            <span class="avatar" aria-hidden="true">M</span>
+          </header>
+
+          <section class="l-glowcard sun-card m-touchlight" data-glow="#F5862E,#F7C35B,#F59E7B,#FFE3A3" data-shape="discs" data-blobs="6" data-base="#EE7B4A" data-seed="sun" aria-label="Sun now">
+            <div>
+              <span class="l-caption">Your roof is making</span>
+              <div class="l-num"><span data-count="4.6" data-decimals="1" data-duration="1100">0.0</span><small>kW</small></div>
+              <p>Enough for the whole house, with the rest going into the battery.</p>
+            </div>
+            <div class="sun-card__row">
+              <span class="glass-chip">21.4 kWh today</span>
+              <span class="glass-chip">Peak at 1 pm</span>
+            </div>
+          </section>
+
+          <section class="l-card bat" aria-label="Battery">
+            <div class="bat__head">
+              <div>
+                <span class="l-caption">Battery</span>
+                <div class="l-num"><span data-count="78" data-duration="1100">0</span><small>%</small></div>
+              </div>
+              <span class="bat__state"><i></i>Charging</span>
+            </div>
+            <div class="m-comet" style="--value:.78;--comet:var(--mint);--comet-h:8px" role="img" aria-label="Battery 78 percent"></div>
+            <div class="bat__foot">
+              <p class="l-caption">Full by 4:40 pm. Lasts until about 6 am.</p>
+              <button class="l-btn l-btn--small m-press" data-sheet-open="save">Save for tonight</button>
+            </div>
+          </section>
+
+          <div class="flows">
+            <section class="l-card flow" aria-label="House">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+              <span class="l-caption">House is using</span>
+              <b>1.3<small>kW</small></b>
+            </section>
+            <section class="l-card flow" aria-label="Grid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+              <span class="l-caption">Selling to the grid</span>
+              <b>0.9<small>kW</small></b>
+            </section>
+          </div>
+
+          <section class="l-card chart-card" aria-label="Today">
+            <h2 class="l-h">Today, hour by hour</h2>
+            <span class="l-caption">Each dot is 100 watt-hours from your roof</span>
+            <div data-dots="bars" data-rows="9" data-values="0,1,3,5,6,8,9,9,8,5,3,1" data-color="var(--sun)" data-label="Production by hour from 6 am to 5 pm, rising to a peak at 1 pm"></div>
+            <div class="hours"><span>6 am</span><span>9</span><span>noon</span><span>3</span><span>5 pm</span></div>
+          </section>
+
+          <section class="l-card roof" aria-label="Your roof">
+            <img src="img/roof.jpg" alt="Solar panels on a red tiled roof under a blue sky" loading="lazy">
+            <span class="glass-chip"><i></i>18 panels, all working</span>
+          </section>
+        </main>
+
+        <!-- Energy -->
+        <main class="page" id="p-energy" aria-label="Energy" hidden>
+          <header class="top"><h1 class="l-title">Energy</h1></header>
+          <div class="l-chips" role="tablist" aria-label="Range">
+            <button class="l-chip" role="tab" aria-selected="false">Day</button>
+            <button class="l-chip" role="tab" aria-selected="true">Month</button>
+            <button class="l-chip" role="tab" aria-selected="false">Year</button>
+          </div>
+          <section class="l-card month" aria-label="This month">
+            <span class="l-caption">December so far</span>
+            <div class="l-num"><span data-count="412" data-duration="1100">0</span><small>kWh</small></div>
+            <div data-dots="spiral" data-total="31" data-values="11" data-ramp="#F7C35B,#F5862E,#E8412C" data-label="11 of 31 days in December"></div>
+            <span class="l-caption">11 of 31 days. You are ahead of last December by 9%.</span>
+          </section>
+          <section class="l-card days" aria-label="Last days">
+            <h2 class="l-h" style="padding-top:8px">Last five days</h2>
+            <div class="day"><span>Thu</span><div class="m-comet" style="--value:.86;--comet:var(--sun)"></div><span>21.4</span></div>
+            <div class="day"><span>Wed</span><div class="m-comet" style="--value:.62;--comet:var(--sun)"></div><span>15.5</span></div>
+            <div class="day"><span>Tue</span><div class="m-comet" style="--value:.31;--comet:var(--sun)"></div><span>7.8</span></div>
+            <div class="day"><span>Mon</span><div class="m-comet" style="--value:.74;--comet:var(--sun)"></div><span>18.6</span></div>
+            <div class="day"><span>Sun</span><div class="m-comet" style="--value:.9;--comet:var(--sun)"></div><span>22.5</span></div>
+          </section>
+        </main>
+
+        <!-- Battery -->
+        <main class="page" id="p-battery" aria-label="Battery" hidden>
+          <header class="top"><h1 class="l-title">Battery</h1></header>
+          <section class="l-card reserve" aria-label="Backup reserve">
+            <span class="l-caption" style="margin-bottom:8px">Keep for a power cut</span>
+            <div id="arc" data-dots="arc" data-total="36" data-values="11" data-ramp="#F7C35B,#8ED88F,#2FA86A" data-label="Reserve set to 30 percent"></div>
+            <div class="l-num"><span id="reserveVal">30</span><small>%</small></div>
+            <input type="range" min="0" max="100" step="5" value="30" id="reserve" aria-label="Backup reserve in percent">
+            <span class="l-caption" id="reserveNote">About 9 hours of lights, fridge and router.</span>
+          </section>
+          <div class="modes" role="group" aria-label="How the battery is used">
+            <button class="mode m-press" aria-pressed="true"><b>Use my own sun first</b><span>Charge from the roof, run the house at night</span><i></i></button>
+            <button class="mode m-press" aria-pressed="false"><b>Sell at the best price</b><span>Send power to the grid between 5 and 8 pm</span><i></i></button>
+            <button class="mode m-press" aria-pressed="false"><b>Backup only</b><span>Stay full and wait for a power cut</span><i></i></button>
+          </div>
+        </main>
+
+        <!-- Me -->
+        <main class="page" id="p-me" aria-label="Me" hidden>
+          <header class="top"><h1 class="l-title">Maya Levin</h1><span class="avatar" aria-hidden="true">M</span></header>
+          <section class="l-card list" aria-label="Settings">
+            <a href="#">Your home and roof <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a>
+            <a href="#">Electricity plan <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a>
+            <a href="#">Notifications <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a>
+            <a href="#">People in this home <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a>
+          </section>
+          <section class="l-glowcard" data-glow="mint" data-shape="mist" data-base="#1F8A55" style="padding:22px">
+            <span class="l-caption">Since you installed Sunline</span>
+            <div class="l-num"><span data-count="3.8" data-decimals="1">0</span><small>tonnes of CO₂ saved</small></div>
+          </section>
+        </main>
+
+        <div class="dock">
+          <nav class="m-tabbar m-glass" aria-label="Sections">
+            <button aria-selected="true" aria-controls="p-home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/></svg></button>
+            <button aria-controls="p-energy" aria-label="Energy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+            <button aria-controls="p-battery" aria-label="Battery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M22 11v2"/><path d="M7 10.5v3M10.5 10.5v3"/></svg></button>
+            <button aria-controls="p-me" aria-label="Me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+          </nav>
+          <button class="ask m-press" data-sheet-open="assistant" aria-label="Ask Sunline"><span class="m-orb" id="orb" style="--orb:26px"></span></button>
+        </div>
+      </div>
+
+      <div class="m-sheet" id="assistant" hidden aria-labelledby="ask-title">
+        <div class="grab"></div>
+        <div class="sheet-head">
+          <span class="m-orb" id="orb2" style="--orb:32px"></span>
+          <h2 class="l-h" id="ask-title">Ask Sunline</h2>
+          <button class="l-icon" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="suggest" id="suggest">
+          <button class="l-chip" type="button">Can I run the dryer now?</button>
+          <button class="l-chip" type="button">When will it be full?</button>
+        </div>
+        <form class="ask-form" id="askForm">
+          <input class="l-field" id="askInput" autocomplete="off" aria-label="Ask a question" data-type-placeholder="Can I run the dryer now?|Why was Tuesday so low?|When will the battery be full?">
+          <button class="l-icon m-press" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </form>
+      </div>
+
+      <div class="m-sheet save-sheet" id="save" hidden aria-labelledby="save-title">
+        <div class="grab"></div>
+        <h2 class="l-h" id="save-title">Save for tonight</h2>
+        <div class="l-num" style="margin-top:14px">60<small>%</small></div>
+        <p>Sunline will stop selling to the grid once the battery reaches 60%, so the evening runs on your own sun.</p>
+        <button class="l-btn l-btn--wide m-press" data-sheet-close>Keep 60% for tonight</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="stage__note">Sunline is a made-up app, built as a worked example for TTM-Design. Photos: <a href="img/credits.md">credits</a>.</p>
+</div>
+
+<script src="../../assets/moves/moves.js"></script>
+<script>
+  // tabs: slide in from the side we are travelling towards
+  const pages = [...document.querySelectorAll('.page')];
+  let current = 0;
+  document.querySelector('.m-tabbar').addEventListener('tabchange', (e) => {
+    const next = e.detail.index;
+    if (next === current) return;
+    const page = pages[next];
+    pages[current].hidden = true;
+    page.hidden = false;
+    page.classList.remove('is-entering', 'from-left');
+    void page.offsetWidth;
+    page.classList.add('is-entering');
+    if (next < current) page.classList.add('from-left');
+    current = next;
+    document.getElementById('app').scrollTo({ top: 0 });
+    // the moves inside a page that was hidden play when it is first shown
+    if (!page.__played) { page.__played = true; Moves.play(page); }
+  });
+
+  // chips and modes are single choice
+  document.querySelectorAll('.l-chips').forEach((g) => g.addEventListener('click', (e) => {
+    const b = e.target.closest('.l-chip'); if (!b) return;
+    g.querySelectorAll('.l-chip').forEach((c) => c.setAttribute('aria-selected', c === b));
+  }));
+  document.querySelector('.modes').addEventListener('click', (e) => {
+    const b = e.target.closest('.mode'); if (!b) return;
+    document.querySelectorAll('.mode').forEach((m) => m.setAttribute('aria-pressed', m === b));
+  });
+
+  // the reserve slider redraws the arc of dots
+  const arc = document.getElementById('arc'), range = document.getElementById('reserve');
+  range.addEventListener('input', () => {
+    const v = +range.value;
+    arc.dataset.values = Math.round((v / 100) * 36);
+    arc.dataset.label = `Reserve set to ${v} percent`;
+    Moves.dots(arc);
+    document.getElementById('reserveVal').textContent = v;
+    document.getElementById('reserveNote').textContent = v === 0 ? 'No backup. Every bit of the battery is used each day.' : `About ${Math.round(v * 0.3)} hours of lights, fridge and router.`;
+  });
+
+  // assistant: the question lifts out of the field and becomes the bubble; the orb works while it answers
+  const answers = [
+    [/dryer|wash|run/i, 'Yes. Your roof is making 4.6 kW and the house uses 1.3, so the dryer (about 2.5 kW) runs on sunshine with room to spare.'],
+    [/full|charge|battery/i, 'At this rate the battery is full by about 4:40 pm, an hour before sunset.'],
+    [/tuesday|low|why/i, 'Tuesday was cloudy all day. Your panels made 7.8 kWh, a third of a sunny day.'],
+  ];
+  const chat = document.getElementById('chat'), form = document.getElementById('askForm'), input = document.getElementById('askInput');
+  const orbs = [document.getElementById('orb'), document.getElementById('orb2')];
+  function ask(q) {
+    if (!q.trim()) return;
+    document.getElementById('suggest').hidden = true;
+    const me = document.createElement('div'); me.className = 'bubble bubble--me'; me.textContent = q;
+    chat.appendChild(me); Moves.morph(input, me);
+    input.value = '';
+    const sun = document.createElement('div'); sun.className = 'bubble bubble--sun is-typing'; sun.textContent = 'Looking at your roof…';
+    setTimeout(() => chat.appendChild(sun), 350);
+    orbs.forEach((o) => o.classList.add('is-active'));
+    setTimeout(() => {
+      const a = answers.find(([re]) => re.test(q));
+      sun.textContent = a ? a[1] : 'Right now the roof covers everything you use, and the battery is at 78% and climbing.';
+      sun.classList.remove('is-typing');
+      orbs.forEach((o) => o.classList.remove('is-active'));
+    }, 1500);
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+  document.getElementById('suggest').addEventListener('click', (e) => { const b = e.target.closest('.l-chip'); if (b) { input.value = b.textContent; ask(b.textContent); } });
+</script>
+</body>
+</html>

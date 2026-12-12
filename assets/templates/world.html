@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-kind="show" data-family="bold" data-smooth-wheel="10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember. Small-batch hot sauce, fermented for ninety days.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../families/bold.css">
+<link rel="stylesheet" href="../moves/moves.css">
+<!-- Starting file for the world shape, copied from examples/ember-sauce. Read references/show/world.md first, then replace every picture, word, colour and font with the subject's own. Pictures point at the example's folder until you replace them. -->
+<style>
+  /* Hero colour from the product at its most saturated: ripe chilli red.
+     Ground is red's warm off-white, ink is red pushed nearly to black. */
+  :root {
+    --f-hero: #e3261b;
+    --f-on-hero: #fff4ea;
+    --f-ground: #fff4ea;
+    --f-ground-2: #fbe9da;
+    --f-ink: #2a0806;
+    --f-soft: #6d3a2c;
+    --f-line: #ecd3c2;
+    --f-font-display: 'Anton', Impact, sans-serif;
+    --f-font-script: 'Caveat Brush', cursive;
+    --f-font-body: 'Space Grotesk', system-ui, sans-serif;
+    --f-font-mono: 'Space Mono', ui-monospace, monospace;
+    --f-display-weight: 400;
+    --wrap: 82rem;
+    --gut: max(20px, 4.5vw);
+    --leaf: #2f6b2a;
+  }
+  body { overflow-x: hidden; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+  section { position: relative; }
+  .tone-hero .b-display { color: var(--f-on-hero); }
+  .tone-hero .b-script { color: var(--script-color, #ffd23f); } /* never the display's colour: two colours read as two layers */
+  .tone-hero { --f-soft: rgba(255, 244, 234, 0.82); --f-line: rgba(255, 244, 234, 0.3); }
+  .tone-ink { --f-hero: #ff4a2e; }
+
+  /* nav */
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .nav__mark { font: 400 2rem/1 var(--f-font-display); text-transform: uppercase; color: var(--f-hero); text-decoration: none; letter-spacing: 0.01em; }
+  .nav__links { display: flex; gap: 28px; align-items: center; }
+  .nav__links a:not(.b-btn) { color: var(--f-ink); text-decoration: none; font-weight: 600; }
+  .nav__links a:not(.b-btn):hover { color: var(--f-hero); }
+  .nav .b-btn { min-height: 46px; padding: 0 22px; font-size: 0.9375rem; }
+  @media (max-width: 720px) { .nav__links a.hide-s { display: none; } }
+
+  /* hero: the name filled with chillies, the script thrown over it, chillies falling beside */
+  .hero { padding: 120px 0 0; min-height: 92svh; display: grid; align-items: center; overflow: hidden; }
+  .hero__grid { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 24px; }
+  .hero .b-display { font-size: clamp(7rem, 26vw, 23rem); line-height: 0.8; background-position: 50% 60%; }
+  .hero .b-script { --script-indent: 22%; --script-tilt: -7deg; font-size: clamp(2.4rem, 6vw, 5.4rem); color: var(--f-ink); margin-top: -0.5em; }
+  .hero__lead { margin: 38px 0 30px; }
+  .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pile { position: relative; height: min(70vh, 560px); }
+  .chilli { position: absolute; width: var(--w, 170px); rotate: var(--r, 0deg); }
+  .chilli > div { position: relative; }
+  .chilli img { display: block; width: 100%; filter: drop-shadow(0 18px 14px rgba(42, 8, 6, 0.25)); }
+  .chilli svg { position: absolute; width: 46%; right: -2%; top: -30%; overflow: visible; }
+  .chilli svg path { fill: none; stroke: var(--leaf); stroke-width: 9; stroke-linecap: round; }
+  .chilli svg .cap { fill: var(--leaf); stroke: none; }
+  @media (max-width: 860px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .pile { height: 240px; margin-top: 12px; }
+    .pile .chilli { --w: 120px !important; }
+  }
+
+  /* the story: a red section, with an honest photo */
+  .story { padding: clamp(6rem, 14vh, 10rem) 0 clamp(7rem, 16vh, 11rem); }
+  .story__grid { display: grid; grid-template-columns: 1fr 0.8fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .story .b-script { --script-indent: 18%; --script-tilt: -4deg; font-size: clamp(1.9rem, 4.2vw, 3.6rem); margin-top: -0.12em; }
+  .story p:not(.b-script) { font-size: 1.1875rem; max-width: 32rem; margin: 30px 0 0; color: var(--f-soft); }
+  .story figure { margin: 0; position: relative; }
+  .story figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; display: block; rotate: 2.5deg; box-shadow: 0 30px 60px -20px rgba(42, 8, 6, 0.5); }
+  .story figcaption { font: 400 1.75rem/1 var(--f-font-script); color: var(--f-on-hero); margin-top: 16px; rotate: -3deg; }
+  @media (max-width: 860px) { .story__grid { grid-template-columns: 1fr; } .story figure { max-width: 420px; } }
+
+  /* the three sauces */
+  .sauces { padding: clamp(8rem, 18vh, 12rem) 0 clamp(5rem, 12vh, 8rem); }
+  .sauces__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
+  .sauces__head p { max-width: 26rem; margin: 0; color: var(--f-soft); }
+  .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  @media (max-width: 900px) { .shelf { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+  .sauce { position: relative; border-radius: 28px; padding: 32px 28px 28px; background: var(--card); color: var(--card-ink, var(--f-ink)); display: grid; gap: 6px; overflow: hidden; isolation: isolate; }
+  .sauce__bottle { height: 300px; display: grid; place-items: end center; margin-bottom: 18px; }
+  .sauce__bottle svg { height: 300px; width: auto; overflow: visible; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .sauce:hover .sauce__bottle svg { transform: rotate(-6deg) translateY(-8px); }
+  .sauce h3 { font: 400 2.6rem/0.9 var(--f-font-display); text-transform: uppercase; margin: 0; }
+  .sauce .heat { display: flex; gap: 4px; align-items: center; font: 400 0.8125rem var(--f-font-mono); }
+  .sauce .heat i { width: 12px; height: 18px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: currentColor; opacity: 0.25; rotate: 20deg; }
+  .sauce .heat i.on { opacity: 1; }
+  .sauce p:not(.b-script) { margin: 6px 0 14px; }
+  .sauce .tags { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 4px 0 18px; font: 600 0.8125rem var(--f-font-body); }
+  .sauce .buy { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+  .sauce .buy b { font: 700 1.25rem var(--f-font-mono); }
+  .sauce .b-btn { min-height: 48px; padding: 0 22px; font-size: 0.9375rem; }
+  .sauce--smoke { --card: #f3dfca; --sauce: #6e2a13; --label: #fff4ea; }
+  .sauce--ember { --card: #e3261b; --card-ink: #fff4ea; --sauce: #a5130c; --label: #fff4ea; }
+  .sauce--ember .b-btn { background: var(--f-ink); color: #fff4ea; }
+  .sauce--wild { --card: #2a0806; --card-ink: #fff4ea; --sauce: #ff4a1c; --label: #ffd23f; }
+  .sauce--wild .b-btn { background: #ff4a2e; color: #2a0806; }
+
+  /* the shelf as a scroll scene: the heading holds, and each bottle is dealt onto the table
+     as you scroll. Stop scrolling and it stops; scroll back and the bottles lift away. */
+  @media (min-width: 901px) {
+    .sauces[data-scene] { padding: 0; }
+    .sauces .m-pin { display: grid; align-content: center; padding-top: clamp(90px, 9vw, 130px); }
+    .sauces .sauces__head { margin-bottom: 36px; }
+    .sauces .sauce__bottle, .sauces .sauce__bottle svg { height: min(240px, 26vh); }
+    .sauce[data-at] { transform: translateY(calc((1 - var(--t)) * 105vh)) rotate(calc((1 - var(--t)) * var(--spin, 10deg))); }
+    .sauce[data-at] .sauce__bottle { transform: rotate(calc((1 - var(--t)) * -24deg)); transform-origin: 50% 100%; }
+    .sauce--smoke { --spin: -14deg; } .sauce--wild { --spin: 12deg; }
+    .shelf__count { position: absolute; right: 0; top: 0; font: 400 clamp(5rem, 11vw, 10rem)/0.8 var(--f-font-display); opacity: .14; }
+  }
+  @media (max-width: 900px) {
+    .sauces[data-scene] { height: auto; }
+    .sauces .m-pin { position: static; height: auto; overflow: visible; }
+    .shelf__count { display: none; }
+  }
+  /* the hero and the photos move with the scroll, not on a timer */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero[data-scrub] h1 { transform: translateY(calc((var(--s, .5) - .5) * -120px)); }
+    .hero[data-scrub] .pile { transform: translateY(calc((var(--s, .5) - .5) * 160px)) rotate(calc((var(--s, .5) - .5) * 14deg)); }
+    .story figure[data-scrub] img { translate: 0 calc((var(--s, .5) - .5) * -70px); }
+    .collage[data-scrub] .c1 { translate: 0 calc((var(--s, .5) - .5) * -60px); }
+    .collage[data-scrub] .c3 { translate: 0 calc((var(--s, .5) - .5) * 70px); }
+  }
+
+  /* the set piece: find your heat. The ground warms as you go up, and that many chillies fall in. */
+  .heat-pick { padding: clamp(6rem, 14vh, 9rem) 0; overflow: hidden; transition: background-color 0.6s ease; }
+  .heat-pick.m-follow { --from-glow: #3a0d07; --to-glow: #ff3b1c; --from-base: #1d0503; --to-base: #4a0b05; }
+  .heat-pick__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+  .heat-pick .b-script { --script-indent: 6%; --script-color: #ffb59c; }
+  .levels { display: flex; gap: 10px; margin: 40px 0 26px; flex-wrap: wrap; }
+  .levels button { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255, 244, 234, 0.4); background: transparent; color: #fff4ea; font: 400 1.75rem/1 var(--f-font-display); cursor: pointer; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s, border-color 0.3s; }
+  .levels button:hover { transform: translateY(-4px); border-color: #fff4ea; }
+  .levels button[aria-pressed='true'] { background: #fff4ea; color: #2a0806; border-color: #fff4ea; transform: scale(1.08); }
+  .levels button:focus-visible { outline: 3px solid #ffb59c; outline-offset: 3px; }
+  .verdict { min-height: 8.5rem; }
+  .verdict b { display: block; font: 400 clamp(2.4rem, 5vw, 3.8rem)/0.95 var(--f-font-display); text-transform: uppercase; }
+  .verdict p:not(.b-script) { margin: 10px 0 0; font-size: 1.125rem; max-width: 26rem; color: rgba(255, 244, 234, 0.85); }
+  .bowl { position: relative; height: 440px; }
+  .bowl__floor { position: absolute; left: 6%; right: 6%; bottom: 0; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent); }
+  .bowl .chilli { bottom: 6px; }
+  @media (max-width: 860px) { .heat-pick__grid { grid-template-columns: 1fr; } .bowl { height: 300px; } }
+
+  /* the farm: a collage and the plain facts */
+  .farm { padding: clamp(7rem, 16vh, 10rem) 0 clamp(6rem, 14vh, 9rem); }
+  .farm__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: start; }
+  .collage { position: relative; height: 620px; }
+  .collage img { position: absolute; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 50px -18px rgba(42, 8, 6, 0.4); }
+  .collage .c1 { width: 70%; aspect-ratio: 4 / 3; left: 0; top: 0; rotate: -3deg; }
+  .collage .c2 { width: 56%; aspect-ratio: 3 / 4; right: 0; top: 30%; rotate: 4deg; }
+  .collage .c3 { width: 50%; aspect-ratio: 1; left: 8%; bottom: 0; rotate: -1.5deg; }
+  .collage .m-tag { position: absolute; background: var(--f-ground); font: 700 0.9375rem var(--f-font-body); z-index: 2; }
+  .farm .b-facts { margin-top: 40px; }
+  .farm .b-grid { margin-top: 28px; }
+  .farm .b-grid b { display: block; font: 400 3rem/1 var(--f-font-display); }
+  .farm .b-grid span { font: 400 0.8125rem var(--f-font-mono); color: var(--f-soft); }
+  @media (max-width: 860px) { .farm__grid { grid-template-columns: 1fr; } .collage { height: 480px; } }
+
+  /* sign up */
+  .join { padding: clamp(7rem, 16vh, 10rem) 0; text-align: center; }
+  .join .b-display { margin: 0 auto; max-width: 14ch; }
+  .join .b-script { --script-indent: 0; margin: -0.08em auto 0; --script-tilt: -3deg; font-size: clamp(1.9rem, 4.4vw, 3.8rem); }
+  .join p:not(.b-script) { margin: 30px auto; max-width: 30rem; font-size: 1.125rem; }
+  .join .b-signup { margin: 0 auto; }
+
+  .foot { padding: clamp(110px, 11vw, 150px) 0 40px; font: 400 0.875rem/1.6 var(--f-font-mono); }
+  .foot .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav__mark" href="#top">Ember</a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="hide-s" href="#sauces">Sauces</a>
+      <a class="hide-s" href="#farm">The farm</a>
+      <a class="b-btn" href="#heat">Find your heat</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero tone-ground" id="top" data-scrub>
+  <div class="wrap hero__grid">
+    <div>
+      <h1 class="b-display m-filltype" style="background-image:url(../../examples/ember-sauce/img/chilli-pile.jpg)" aria-label="Ember, small-batch heat">Ember</h1>
+      <p class="b-script" data-write aria-hidden="true">small-batch heat</p>
+      <p class="b-lead hero__lead">Hot sauce from one farm, fermented in clay for ninety days. Three bottles, from a warm glow to a proper fire.</p>
+      <div class="hero__actions">
+        <a class="b-btn" href="#heat">Find your heat</a>
+        <a class="b-btn b-btn--line" href="#sauces">See the sauces</a>
+      </div>
+    </div>
+    <div class="pile" aria-hidden="true">
+      <div class="chilli" style="--w:190px;--r:-18deg;left:8%;bottom:34%"><div data-drop data-sparkle="4" style="--roll-x:-60px;--roll-deg:-140deg;--m-delay:.35s"><img src="../../examples/ember-sauce/img/chilli.png" alt=""><svg viewBox="0 0 60 60"><path d="M14 48 C18 30 30 20 50 6"/><path class="cap" d="M4 54 C10 40 28 40 34 52 C24 58 12 58 4 54Z"/></svg></div></div>
+      <div class="chilli" style="--w:150px;--r:34deg;left:48%;bottom:12%"><div data-drop style="--roll-x:80px;--roll-deg:160deg;--m-delay:.55s"><img src="../../examples/ember-sauce/img/chilli.png" alt=""><svg viewBox="0 0 60 60"><path d="M14 48 C18 30 30 20 50 6"/><path class="cap" d="M4 54 C10 40 28 40 34 52 C24 58 12 58 4 54Z"/></svg></div></div>
+      <div class="chilli" style="--w:120px;--r:-62deg;left:12%;bottom:2%"><div data-drop style="--roll-x:-30px;--roll-deg:-90deg;--m-delay:.75s"><img src="../../examples/ember-sauce/img/chilli.png" alt=""><svg viewBox="0 0 60 60"><path d="M14 48 C18 30 30 20 50 6"/><path class="cap" d="M4 54 C10 40 28 40 34 52 C24 58 12 58 4 54Z"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="story tone-hero" data-edge="wave" data-edge-seed="ember-1">
+  <div class="wrap story__grid">
+    <div>
+      <h2 class="b-display b-display--md" data-reveal>Grown, picked and bottled by six people</h2>
+      <p class="b-script" data-write aria-hidden="true">and one very old clay crock</p>
+      <p data-reveal>We grow eleven kinds of chilli on two hectares. They are picked ripe, by hand, mashed with salt and left to ferment until they taste like fruit with a fuse. Then we bottle them, a few hundred at a time, and write the batch number on every label.</p>
+    </div>
+    <figure data-reveal data-scrub style="--m-delay:.15s">
+      <img src="../../examples/ember-sauce/img/picked.jpg" alt="A hand holding a small pile of freshly picked green bird's eye chillies" loading="lazy">
+      <figcaption>Bird's eye, picked this morning</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sauces tone-ground" id="sauces" data-edge="drip" data-edge-seed="sauce" data-scene="280">
+  <div class="m-pin"><div class="wrap" style="position:relative">
+    <div class="sauces__head">
+      <h2 class="b-display b-display--md" data-reveal>Three bottles</h2>
+      <p data-reveal>Each one starts from the same mash. What changes is which chillies go in, and how brave we were that week.</p>
+    </div>
+    <div class="shelf">
+      <article class="sauce sauce--smoke" data-at="0.04,0.3">
+        <div class="sauce__bottle" data-bottle="No. 1" data-name="Smoke"></div>
+        <div class="heat" aria-label="Heat 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i><span style="margin-left:8px">Mild</span></div>
+        <h3>Smoke</h3>
+        <div class="tags"><span class="m-tag" data-tilt="auto">Chipotle</span><span class="m-tag m-tag--pill" data-tilt="auto">Molasses</span><span class="m-tag" data-tilt="auto">Garlic</span></div>
+        <p>Slow and dark. For ribs, beans and anyone who says they don't like spicy.</p>
+        <div class="buy"><b>₪38</b><button class="b-btn m-press">Add to bag</button></div>
+      </article>
+      <article class="sauce sauce--ember" data-at="0.3,0.56">
+        <div class="sauce__bottle" data-bottle="No. 3" data-name="Ember"></div>
+        <div class="heat" aria-label="Heat 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><span style="margin-left:8px">Medium, really</span></div>
+        <h3>Ember</h3>
+        <div class="tags"><span class="m-tag" data-tilt="auto">Red fresno</span><span class="m-tag m-tag--pill" data-tilt="auto">Lime</span><span class="m-tag" data-tilt="auto">Sea salt</span></div>
+        <p>The one we started with. Bright, sour and warm. Eggs, tacos, pizza, everything.</p>
+        <div class="buy"><b>₪38</b><button class="b-btn m-press">Add to bag</button></div>
+      </article>
+      <article class="sauce sauce--wild" data-at="0.56,0.82">
+        <div class="sauce__bottle" data-bottle="No. 5" data-name="Wildfire"></div>
+        <div class="heat" aria-label="Heat 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span style="margin-left:8px">Hot. Truly.</span></div>
+        <h3>Wildfire</h3>
+        <div class="tags"><span class="m-tag" data-tilt="auto">Habanero</span><span class="m-tag m-tag--pill" data-tilt="auto">Mango</span><span class="m-tag" data-tilt="auto">Ginger</span></div>
+        <p>Fruity for one second, then the fire. A drop per plate. We mean it.</p>
+        <div class="buy"><b>₪42</b><button class="b-btn m-press">Add to bag</button></div>
+      </article>
+    </div>
+  </div></div>
+</section>
+
+<section class="heat-pick tone-ink m-follow" id="heat" data-edge="brush" data-edge-color="#1d0503" aria-label="Find your heat">
+  <div class="wrap heat-pick__grid">
+    <div>
+      <h2 class="b-display b-display--md">How hot do you like it?</h2>
+      <p class="b-script" aria-hidden="true">be honest</p>
+      <div class="levels" role="group" aria-label="Pick a heat from 1 to 5">
+        <button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="true">3</button><button aria-pressed="false">4</button><button aria-pressed="false">5</button>
+      </div>
+      <div class="verdict" aria-live="polite"><b id="vName">Ember</b><p id="vText">Bright and warm. You say medium and mean it. Start here.</p></div>
+    </div>
+    <div class="bowl" id="bowl" aria-hidden="true"><div class="bowl__floor"></div></div>
+  </div>
+</section>
+
+<section class="farm tone-paper" id="farm" data-edge="torn" data-edge-seed="farm">
+  <div class="wrap farm__grid">
+    <div class="collage" data-scrub>
+      <img class="c1" src="../../examples/ember-sauce/img/harvest-basket.jpg" alt="A basket of red, orange, yellow and green chillies from the harvest" loading="lazy" data-reveal>
+      <img class="c2" src="../../examples/ember-sauce/img/chilli-plant.jpg" alt="Red chillies ripening on the plant" loading="lazy" data-reveal style="--m-delay:.12s">
+      <img class="c3" src="../../examples/ember-sauce/img/dried-sacks.jpg" alt="Sacks of dried red chillies at a market" loading="lazy" data-reveal style="--m-delay:.24s">
+      <span class="m-tag" data-tilt="-8" data-pop style="left:58%;top:6%;--m-delay:.5s">11 kinds</span>
+      <span class="m-tag m-tag--pill" data-tilt="6" data-pop style="left:2%;top:62%;--m-delay:.65s">Picked ripe</span>
+    </div>
+    <div>
+      <h2 class="b-display b-display--md" data-reveal>Nothing in the bottle you can't pronounce</h2>
+      <p class="b-script" data-write aria-hidden="true" style="--script-indent:8%">we checked</p>
+      <div class="b-grid" data-stagger="90">
+        <div><b data-count="90" data-duration="1300">0</b><span>days in the crock</span></div>
+        <div><b data-count="64" data-suffix="%" data-duration="1300">0</b><span>chilli, by weight</span></div>
+        <div><b data-count="6" data-duration="900">0</b><span>ingredients, at most</span></div>
+      </div>
+      <div class="b-facts">
+        <dl>
+          <dt>Batch</dt><dd>Numbered by hand, about 400 bottles</dd>
+          <dt>Keeps</dt><dd>12 months closed, 3 months open in the fridge</dd>
+          <dt>Bottle</dt><dd>150 ml glass, returnable at the farm shop</dd>
+          <dt>Salt</dt><dd>2.1%, from the Dead Sea works</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join tone-hero" data-edge="wave" data-edge-seed="join">
+  <div class="wrap">
+    <h2 class="b-display b-display--md" data-reveal>First bottle of every batch</h2>
+    <p class="b-script" data-write aria-hidden="true">before the market gets it</p>
+    <p>One email when a new batch is bottled. Nothing else, ever.</p>
+    <form class="b-signup" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Done';">
+      <input type="email" required placeholder="you@example.com" aria-label="Email address">
+      <button>Go</button>
+    </form>
+  </div>
+</section>
+
+<footer class="foot tone-ink" data-edge="drip" data-edge-seed="foot">
+  <div class="wrap">
+    <span>Ember is a made-up brand, built as a worked example for TTM-Design.</span>
+    <span>Photos are openly licensed: <a href="../../examples/ember-sauce/img/credits.md">credits</a>.</span>
+  </div>
+</footer>
+
+<script src="../moves/moves.js"></script>
+<script>
+  // Bottles are drawn, not photographed, so each sauce can have its own colour and label.
+  document.querySelectorAll('[data-bottle]').forEach((el) => {
+    const n = el.dataset.bottle, name = el.dataset.name;
+    el.innerHTML = `<svg viewBox="0 0 120 300" role="img" aria-label="Bottle of ${name}">
+      <defs><linearGradient id="g${name}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".18" stop-color="#fff" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <ellipse cx="60" cy="296" rx="46" ry="5" fill="#000" opacity=".18"/>
+      <rect x="44" y="6" width="32" height="34" rx="5" fill="#1a0504"/>
+      <rect x="44" y="30" width="32" height="5" fill="#000" opacity=".25"/>
+      <path d="M48 40 h24 v26 c0 14 30 22 30 46 v170 a12 12 0 0 1 -12 12 h-60 a12 12 0 0 1 -12 -12 v-170 c0 -24 30 -32 30 -46z" style="fill:var(--sauce)"/>
+      <rect x="18" y="140" width="84" height="104" rx="4" style="fill:var(--label)"/>
+      <text x="60" y="172" text-anchor="middle" style="font:400 15px 'Space Mono';fill:#2a0806">${n}</text>
+      <text x="60" y="210" text-anchor="middle" style="font:400 ${name.length > 6 ? 20 : 30}px Anton;fill:#2a0806;text-transform:uppercase">${name.toUpperCase()}</text>
+      <path d="M48 40 h24 v26 c0 14 30 22 30 46 v170 a12 12 0 0 1 -12 12 h-60 a12 12 0 0 1 -12 -12 v-170 c0 -24 30 -32 30 -46z" fill="url(#g${name})"/>
+    </svg>`;
+  });
+
+  // The set piece: each level drops that many chillies and warms the section.
+  const verdicts = [
+    ['Smoke', 'Warm and dark, more flavour than fire. A good first bottle.'],
+    ['Smoke, then Ember', 'Start with Smoke. You will be on Ember within a month.'],
+    ['Ember', 'Bright and warm. You say medium and mean it. Start here.'],
+    ['Ember and Wildfire', 'Ember for every day, Wildfire for Fridays.'],
+    ['Wildfire', 'Fruity for one second, then the fire. We trust you. Mostly.'],
+  ];
+  const sec = document.getElementById('heat'), bowl = document.getElementById('bowl');
+  const stem = '<svg viewBox="0 0 60 60"><path d="M14 48 C18 30 30 20 50 6"/><path class="cap" d="M4 54 C10 40 28 40 34 52 C24 58 12 58 4 54Z"/></svg>';
+  let level = 0;
+  function setHeat(n, animate) {
+    const buttons = sec.querySelectorAll('.levels button');
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === n - 1));
+    document.getElementById('vName').textContent = verdicts[n - 1][0];
+    document.getElementById('vText').textContent = verdicts[n - 1][1];
+    // the ground warms with the heat
+    const from = level / 5, to = n / 5, start = performance.now();
+    Moves.tween(animate ? 700 : 0, (k) => sec.style.setProperty('--p', (from + (to - from) * k).toFixed(3)), Moves.ease.out);
+    // add or take away chillies so the bowl holds exactly n
+    const have = bowl.querySelectorAll('.chilli');
+    for (let i = have.length; i > n; i--) have[i - 1].remove();
+    const r = Moves.rng('bowl' + n);
+    for (let i = have.length; i < n; i++) {
+      const c = document.createElement('div');
+      c.className = 'chilli';
+      c.style.cssText = `--w:${130 + r() * 50}px;--r:${(r() - 0.5) * 120}deg;left:${8 + i * 16 + r() * 6}%;bottom:${6 + (i % 2) * 40}px`;
+      c.innerHTML = `<div data-drop ${i === 4 ? 'data-sparkle="5" data-spark-color="#ffd23f"' : ''} style="--roll-x:${(r() - 0.5) * 120}px;--roll-deg:${(r() - 0.5) * 300}deg;--drop-from:-520px"><img src="../../examples/ember-sauce/img/chilli.png" alt="">${stem}</div>`;
+      bowl.appendChild(c);
+      const d = c.firstChild;
+      if (animate) requestAnimationFrame(() => Moves.play(c)); else d.classList.add('is-in');
+    }
+    level = n;
+  }
+  sec.querySelector('.levels').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (b) setHeat(+b.textContent, true);
+  });
+  // play the first fill when the section comes into view
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setHeat(3, true); } }, { threshold: 0.35 }).observe(sec);
+</script>
+</body>
+</html>

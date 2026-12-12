@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-kind="show" data-family="bold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 2026 at Harbour Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../families/bold.css">
+<link rel="stylesheet" href="../moves/moves.css">
+<!-- Starting file for the stories shape, copied from examples/library-year. Read references/show/stories.md first, then replace every picture, word, colour and font with the subject's own. Pictures point at the example's folder until you replace them. -->
+<style>
+  /* A recap in stories. Each screen is one mood from bold.md (a dark base glowing into a colour),
+     chosen for what the screen says: gold for totals, ember for a streak, teal for places, violet for time. */
+  :root {
+    color-scheme: dark;
+    --f-font-display: 'Rubik', system-ui, sans-serif;
+    --f-font-script: 'Kalam', cursive;
+    --f-font-body: 'Rubik', system-ui, sans-serif;
+    --f-display-case: none;
+    --f-display-weight: 800;
+    --stage: #0b2a30;
+  }
+  body { margin: 0; background: #08090b; color: #fff; font: 400 1rem/1.45 var(--f-font-body); }
+
+  /* the stage: on a desktop the stories sit in a phone-sized frame, the room takes the screen's mood */
+  .stage { min-height: 100dvh; display: grid; place-items: center; gap: 18px; padding: 28px 16px; box-sizing: border-box; position: relative; overflow: hidden; transition: background-color 0.8s ease; background: var(--stage); }
+  .stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 40%, rgba(255, 255, 255, 0.08), transparent 70%), radial-gradient(80% 60% at 50% 120%, rgba(0, 0, 0, 0.6), transparent); }
+  .frame { position: relative; width: min(400px, 92vw, calc((100dvh - 110px) * 0.5625)); aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7); }
+  .m-stories { width: 100%; height: 100%; }
+  .m-stories:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .hint { position: relative; font-size: 0.875rem; color: rgba(255, 255, 255, 0.6); text-align: center; }
+  .hint kbd { font: inherit; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); }
+  .side { position: absolute; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .side:hover { background: rgba(255, 255, 255, 0.22); }
+  .side svg { width: 22px; height: 22px; }
+  @media (max-width: 560px) {
+    .stage { padding: 0; display: block; }
+    .frame { width: 100vw; height: 100dvh; aspect-ratio: auto; border-radius: 0; }
+    .hint, .side { display: none; }
+  }
+
+  /* a screen */
+  .m-story { padding: 54px 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+  .mood { --a: #0b2a30; --b: #1f6f6b;
+    background: radial-gradient(90% 60% at 0% 0%, var(--b), transparent 65%), radial-gradient(80% 70% at 110% 100%, color-mix(in oklab, var(--b) 80%, #fff 0%), transparent 60%), var(--a); }
+  .mood--teal { --a: #0b2a30; --b: #1f6f6b; }
+  .mood--ember { --a: #2a0b06; --b: #e0502a; }
+  .mood--violet { --a: #16113a; --b: #6e55f0; }
+  .mood--gold { --a: #2a1c00; --b: #e9a90c; }
+  .mood--lime { --a: #0f2410; --b: #7cc242; }
+  .who { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 0.9375rem; }
+  .who img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .who .lib { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0b2a30; font: 900 0.9375rem var(--f-font-display); }
+  .s-top { margin-top: auto; }
+  .big { font: 900 clamp(5.5rem, 30cqw, 8rem)/0.85 var(--f-font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .frame { container-type: inline-size; }
+  .say { font: 800 clamp(1.9rem, 9cqw, 2.4rem)/0.98 var(--f-font-display); letter-spacing: -0.02em; margin: 8px 0 0; }
+  .note { font: 700 clamp(1.4rem, 7cqw, 1.75rem)/1.05 var(--f-font-script); rotate: -4deg; margin: 14px 0 0 6px; }
+  .small { font-size: 1rem; color: rgba(255, 255, 255, 0.82); margin: 14px 0 0; max-width: 18rem; }
+  .bg-photo { position: absolute; inset: 0; z-index: -1; }
+  .bg-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .bg-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(11, 42, 48, 0.55), rgba(11, 42, 48, 0.2) 40%, rgba(8, 20, 22, 0.95) 85%); }
+
+  /* screen 2: a shelf with one spine per book */
+  .shelf { display: flex; align-items: flex-end; gap: 2px; height: 120px; margin-top: 26px; padding-bottom: 6px; border-bottom: 4px solid rgba(255, 255, 255, 0.85); }
+  .shelf i { flex: 1; border-radius: 2px 2px 0 0; height: var(--h); background: var(--c); }
+  .shelf i { opacity: 0; transform: translateY(-30px); transition: opacity 0.2s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .shelf.is-in i { opacity: 1; transform: none; }
+
+  /* screen 3: the pile */
+  .pile-photo { position: relative; margin: 22px auto 0; width: 62%; rotate: -4deg; }
+  .pile-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; display: block; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+  .pile-photo .m-tag { position: absolute; right: -16%; bottom: 14%; background: #e9a90c; color: #2a1c00; border-color: #2a1c00; font-weight: 800; }
+
+  /* screen 4: genre rows */
+  .genres { display: grid; gap: 8px; margin-top: 22px; }
+  .genre { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); overflow: hidden; font-weight: 500; }
+  .genre::before { content: ''; position: absolute; inset: 0; width: calc(var(--v) * 100%); background: rgba(255, 255, 255, 0.14); transform-origin: left; transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s; }
+  [data-stagger].is-in .genre::before { transform: scaleX(1); }
+  .genre > * { position: relative; }
+  .genre b { font: 900 1.25rem var(--f-font-display); font-variant-numeric: tabular-nums; }
+  .genre:first-child { background: #fff; color: #0b2a30; }
+  .genre:first-child::before { background: rgba(11, 42, 48, 0.1); }
+
+  /* screen 5: a week of visits */
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 170px; margin-top: 30px; }
+  .week div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; min-height: 0; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.7); }
+  .week i { width: 100%; border-radius: 10px; height: calc(var(--h) * 0.82); flex: none; background: rgba(255, 255, 255, 0.22); transform-origin: bottom; transform: scaleY(0); transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .week .is-top i { background: #fff; }
+  .week .is-top { color: #fff; font-weight: 800; }
+  .week.is-in i { transform: scaleY(1); }
+  .week.is-in div:nth-child(2) i { transition-delay: 0.06s; } .week.is-in div:nth-child(3) i { transition-delay: 0.12s; } .week.is-in div:nth-child(4) i { transition-delay: 0.18s; }
+  .week.is-in div:nth-child(5) i { transition-delay: 0.24s; } .week.is-in div:nth-child(6) i { transition-delay: 0.3s; } .week.is-in div:nth-child(7) i { transition-delay: 0.36s; }
+
+  /* screen 6: the longest book, drawn */
+  .tome { position: relative; width: 58%; margin: 26px auto 0; aspect-ratio: 2 / 3; border-radius: 4px 12px 12px 4px; background: linear-gradient(90deg, #3a1206 0 7%, #7a2410 7% 9%, #8e2c14 9%); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5), inset -6px 0 0 rgba(255, 255, 255, 0.08); color: #f6d58a; display: grid; place-content: center; text-align: center; padding: 18px; box-sizing: border-box; rotate: 5deg; }
+  .tome b { font: 800 1.75rem/0.95 'Rubik'; letter-spacing: -0.01em; }
+  .tome span { font-size: 0.8125rem; margin-top: 10px; opacity: 0.85; }
+  .tome::before, .tome::after { content: ''; position: absolute; left: 14%; right: 8%; height: 2px; background: #f6d58a; opacity: 0.6; }
+  .tome::before { top: 12%; } .tome::after { bottom: 12%; }
+
+  /* screen 7: the streak */
+  .month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 26px; }
+  .month i { aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.14); transform: scale(0.4); opacity: 0; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }
+  .month.is-in i { transform: none; opacity: 1; }
+  .month i.on { background: #c9f27e; box-shadow: 0 0 12px rgba(201, 242, 126, 0.5); }
+
+  /* screen 8: the rank */
+  .medal { position: relative; margin: 34px auto 6px; width: 66%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(circle at 35% 30%, #ffe28a, #e9a90c 55%, #a86f00); color: #2a1c00; box-shadow: 0 0 60px rgba(233, 169, 12, 0.5), inset 0 -10px 20px rgba(0, 0, 0, 0.2); }
+  .medal b { font: 900 4.5rem/0.8 var(--f-font-display); letter-spacing: -0.04em; }
+  .medal span { font-weight: 800; font-size: 1.0625rem; }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; margin-top: 18px; font-weight: 800; font-size: 0.9375rem; }
+
+  /* last screen */
+  .end-actions { display: grid; gap: 10px; margin-top: 26px; position: relative; z-index: 6; }
+  .end-actions .b-btn { justify-content: center; background: #fff; color: #0b2a30; }
+  .end-actions .b-btn--line { background: transparent; color: #fff; }
+  .tap { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .tap { animation: none; } .shelf i, .week i, .month i, .genre::before { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="frame">
+    <div class="m-stories" id="stories" data-auto="6500" aria-roledescription="stories" aria-label="Your year at Harbour Library. Tap or press the right arrow for the next screen.">
+
+      <section class="m-story" style="--bar-fill:#fff;padding-bottom:64px" data-mood="#0b2a30" aria-label="Intro">
+        <div class="bg-photo"><img src="../../examples/library-year/img/reading-room.jpg" alt=""></div>
+        <div class="who"><span class="lib">h</span>Harbour Library</div>
+        <div class="s-top">
+          <p class="say" style="font-size:clamp(2.6rem,13cqw,3.6rem)" data-reveal>noa, this was your 2026</p>
+          <p class="note" style="color:#f6d58a" data-write>at the library</p>
+          <p class="small" data-reveal style="--m-delay:.5s">Every book, every Saturday, every late return we forgave.</p>
+        </div>
+        <p class="tap" aria-hidden="true">tap to start →</p>
+      </section>
+
+      <section class="m-story m-follow" id="s-books" data-mood="#2a0b06" style="--from-base:#120806;--to-base:#2a0b06;--from-glow:#3a1a10;--to-glow:#e0502a;--bar-fill:#ff7a3c" aria-label="Books borrowed">
+        <div class="who"><span class="lib">h</span>Books</div>
+        <div class="s-top">
+          <div class="big m-sweep" data-count="47" data-follow="#s-books" data-duration="1500" style="--sweep-color:#ff7a3c;color:#ff7a3c">0</div>
+          <p class="say">books borrowed</p>
+          <p class="note" style="color:#ffb59c;--m-delay:1.2s" data-write>9 more than 2025!</p>
+          <div class="shelf" id="shelf" data-reveal aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="m-story mood mood--gold" data-mood="#2a1c00" style="--bar-fill:#e9a90c" aria-label="Pages read">
+        <div class="who"><span class="lib">h</span>Pages</div>
+        <div class="pile-photo" data-pop style="--m-delay:.2s">
+          <img src="../../examples/library-year/img/book-pile.jpg" alt="A tall, leaning pile of old books">
+          <span class="m-tag" data-tilt="8" data-pop style="--m-delay:1.4s">1.4 metres</span>
+        </div>
+        <div class="s-top">
+          <div class="big" style="color:#ffd66b;font-size:clamp(4rem,22cqw,6rem)" data-count="14382" data-duration="1600">0</div>
+          <p class="say">pages, stacked taller than the returns desk</p>
+        </div>
+      </section>
+
+      <section class="m-story mood mood--teal" data-mood="#0b2a30" style="--bar-fill:#7fd1c3" aria-label="What you read">
+        <div class="who"><span class="lib">h</span>Shelves</div>
+        <div class="s-top">
+          <p class="say">you kept going back to mysteries</p>
+          <p class="note" style="color:#7fd1c3" data-write>who did it? you did.</p>
+          <div class="genres" data-stagger="110">
+            <div class="genre" style="--v:1"><span>Mystery</span><b>14</b></div>
+            <div class="genre" style="--v:.64"><span>History</span><b>9</b></div>
+            <div class="genre" style="--v:.57"><span>Poetry</span><b>8</b></div>
+            <div class="genre" style="--v:.5"><span>Science</span><b>7</b></div>
+            <div class="genre" style="--v:.36"><span>Cookbooks</span><b>5</b></div>
+            <div class="genre" style="--v:.28"><span>Everything else</span><b>4</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="m-story mood mood--violet" data-mood="#16113a" style="--bar-fill:#b6a6ff" aria-label="When you came">
+        <div class="who"><span class="lib">h</span>Visits</div>
+        <div class="s-top">
+          <p class="say" style="font-size:clamp(2.6rem,13cqw,3.4rem)">saturdays, around 11</p>
+          <p class="small">You came 61 times. Most of them on a Saturday morning, usually just after the coffee cart opened.</p>
+          <div class="week" data-reveal aria-label="Visits by day: Saturday most">
+            <div style="--h:24%"><i></i>M</div><div style="--h:18%"><i></i>T</div><div style="--h:30%"><i></i>W</div><div style="--h:22%"><i></i>T</div>
+            <div style="--h:36%"><i></i>F</div><div class="is-top" style="--h:100%"><i></i>S</div><div style="--h:12%"><i></i>S</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="m-story mood mood--ember" data-mood="#2a0b06" style="--bar-fill:#ff7a3c" aria-label="Longest book">
+        <div class="who"><span class="lib">h</span>The big one</div>
+        <div class="tome" data-pop data-sparkle="5" data-spark-color="#ffd23f" style="--m-delay:.2s"><b>War and Peace</b><span>Leo Tolstoy</span></div>
+        <div class="s-top">
+          <p class="say">1,225 pages in 41 days</p>
+          <p class="note" style="color:#ffb59c" data-write>renewed twice. we noticed.</p>
+        </div>
+      </section>
+
+      <section class="m-story mood mood--lime" data-mood="#0f2410" style="--bar-fill:#c9f27e" aria-label="Reading streak">
+        <div class="who"><span class="lib">h</span>Streak</div>
+        <div class="s-top">
+          <div class="big" style="color:#c9f27e" data-count="23" data-duration="1200">0</div>
+          <p class="say">days in a row with a book out, in July</p>
+          <div class="month" id="month" data-reveal aria-label="July: 23 days in a row"></div>
+        </div>
+      </section>
+
+      <section class="m-story mood mood--gold" data-mood="#2a1c00" style="--bar-fill:#e9a90c" aria-label="Your rank">
+        <div class="who"><span class="lib">h</span>Among 18,400 members</div>
+        <div class="medal" data-pop data-sparkle="6" data-spark-color="#fff3c4" style="--m-delay:.2s"><b>3%</b><span>top borrowers</span></div>
+        <div class="tags">
+          <span class="m-tag" data-tilt="auto" data-pop style="--m-delay:.9s">Saturday regular</span>
+          <span class="m-tag m-tag--pill" data-tilt="auto" data-pop style="--m-delay:1.05s">Poetry every month</span>
+          <span class="m-tag" data-tilt="auto" data-pop style="--m-delay:1.2s">Never once late</span>
+        </div>
+        <p class="note" style="color:#ffd66b;text-align:center;margin-top:auto" data-write>okay, once.</p>
+      </section>
+
+      <section class="m-story mood mood--teal" data-mood="#0b2a30" style="--bar-fill:#7fd1c3" aria-label="See you next year">
+        <div class="bg-photo"><img src="../../examples/library-year/img/aisle.jpg" alt=""></div>
+        <div class="who"><span class="lib">h</span>Harbour Library</div>
+        <div class="s-top">
+          <p class="say" style="font-size:clamp(2.6rem,13cqw,3.6rem)" data-reveal>see you in 2027</p>
+          <p class="note" style="color:#f6d58a" data-write>the mysteries are waiting</p>
+          <div class="end-actions">
+            <a class="b-btn" href="#">Share your year</a>
+            <button class="b-btn b-btn--line" id="replay">Watch it again</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <button class="side" style="left:-70px" aria-label="Previous screen" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="side" style="right:-70px" aria-label="Next screen" id="nextBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <p class="hint">Tap the right side or press <kbd>→</kbd>. Hold to pause. Harbour Library is made up; photos are openly licensed (<a href="../../examples/library-year/img/credits.md" style="color:inherit">credits</a>).</p>
+</main>
+
+<script>
+  // build the shelf (one spine per book) and the July calendar before the kit starts
+  const r = (() => { let a = 7; return () => ((a = (a * 16807) % 2147483647) / 2147483647); })();
+  const spines = ['#ff7a3c', '#ffd66b', '#7fd1c3', '#b6a6ff', '#fff4ea', '#e0502a', '#c9f27e'];
+  const shelf = document.getElementById('shelf');
+  for (let i = 0; i < 47; i++) { const s = document.createElement('i'); s.style.setProperty('--h', 55 + r() * 45 + '%'); s.style.setProperty('--c', spines[Math.floor(r() * spines.length)]); s.style.transitionDelay = (0.5 + i * 0.025) + 's'; shelf.appendChild(s); }
+  const month = document.getElementById('month');
+  for (let d = 1; d <= 31; d++) { const i = document.createElement('i'); if (d >= 6 && d <= 28) i.className = 'on'; i.style.transitionDelay = (0.3 + d * 0.03) + 's'; month.appendChild(i); }
+</script>
+<script src="../moves/moves.js"></script>
+<script>
+  const box = document.getElementById('stories'), stage = document.getElementById('stage');
+  box.addEventListener('storychange', (e) => stage.style.setProperty('--stage', e.detail.story.dataset.mood));
+  document.getElementById('prevBtn').onclick = () => box.querySelector('.m-stories__nav--prev').click();
+  document.getElementById('nextBtn').onclick = () => box.querySelector('.m-stories__nav--next').click();
+  document.getElementById('replay').onclick = (e) => { e.stopPropagation(); box.__go(0); };
+  stage.style.setProperty('--stage', box.querySelector('.m-story').dataset.mood);
+  box.focus({ preventScroll: true });
+</script>
+</body>
+</html>

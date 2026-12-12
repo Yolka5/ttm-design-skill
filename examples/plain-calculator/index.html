@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-kind="use" data-family="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swerve drive speed</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/families/plain.css">
+<link rel="stylesheet" href="../../assets/controls.css">
+<style>
+  .app { max-width: 68rem; margin-inline: auto; padding: var(--space-2xl) max(16px, env(safe-area-inset-right, 0px)) var(--space-3xl) max(16px, env(safe-area-inset-left, 0px)); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm) var(--space-xl); margin-bottom: var(--space-xl); }
+  .top h1 { font-size: var(--text-h1); margin: 0; }
+  .top a { font-size: var(--text-small); color: var(--ink-soft); }
+  .grid { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+  .panel { display: grid; gap: var(--space-lg); padding: var(--space-xl); background: var(--surface-1); border-radius: var(--radius-shell); min-width: 0; }
+  .inp { display: grid; gap: var(--space-xs); font-size: var(--text-small); color: var(--ink-soft); }
+  .answer-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-sm) var(--space-lg); }
+  .answer { font-family: var(--font-voice); font-size: var(--text-display); line-height: 1; font-variant-numeric: tabular-nums; }
+  .unit { font-size: var(--text-h3); color: var(--ink-soft); }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .assume { margin: 0; font-size: var(--text-small); color: var(--ink-soft); }
+  .limit { margin: 0; font-size: 0.9375rem; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart text { font-family: var(--font-work); font-size: 12px; fill: var(--ink-soft); }
+  .chart .lbl { font-size: 12.5px; font-weight: 600; }
+  .chart .grid line { stroke: var(--line); }
+  .chart .axis { stroke: var(--surface-3); }
+  .chart h2 { margin: 0 0 var(--space-sm); font-size: var(--text-h3); }
+  @media (max-width: 799px) { .grid { grid-template-columns: minmax(0, 1fr); } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><h1>Swerve drive speed</h1><a href="../margin-journal/index.html">Another example</a></div>
+  <div class="grid">
+    <section class="panel" aria-label="Inputs">
+      <div class="inp">Drive motor
+        <div class="drop drop--wide" data-drop id="motor">
+          <button class="drop__trigger" type="button"><span class="drop__value">Kraken X60</span></button>
+          <div class="drop__menu">
+            <button class="drop__item" data-value="kraken" aria-selected="true"><span class="drop__text">Kraken X60<span class="drop__desc">6,000 rpm · 7.09 N·m stall</span></span></button>
+            <button class="drop__item" data-value="falcon"><span class="drop__text">Falcon 500<span class="drop__desc">6,380 rpm · 4.69 N·m stall</span></span></button>
+            <button class="drop__item" data-value="neo"><span class="drop__text">NEO<span class="drop__desc">5,676 rpm · 2.6 N·m stall</span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="inp">Module gearing
+        <div class="picks picks--seg" role="radiogroup" aria-label="Module gearing" id="presets">
+          <button class="pick" type="button" role="radio" aria-checked="false" data-ratio="8.14">L1</button>
+          <button class="pick" type="button" role="radio" aria-checked="true" data-ratio="6.75">L2</button>
+          <button class="pick" type="button" role="radio" aria-checked="false" data-ratio="6.12">L3</button>
+        </div>
+      </div>
+      <label class="ctl"><span class="ctl__top"><span class="ctl__name">Gear ratio</span><output class="ctl__val" id="ratio-out"></output></span><input id="ratio" type="range" min="4" max="12" step="0.01" value="6.75"></label>
+      <label class="inp">Wheel diameter
+        <select class="select" id="wheel"><option value="3">3 in</option><option value="4" selected>4 in</option></select>
+      </label>
+      <label class="ctl"><span class="ctl__top"><span class="ctl__name">Robot weight</span><output class="ctl__val" id="mass-out"></output></span><input id="mass" type="range" min="30" max="70" step="1" value="58"></label>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <div class="answer-row"><span class="answer" id="answer">0</span><span class="unit">m/s free speed</span></div>
+      <div class="stats">
+        <div><span class="stat__l">On the field, about</span><span class="stat__v" id="real"></span></div>
+        <div><span class="stat__l">In feet</span><span class="stat__v" id="fts"></span></div>
+        <div><span class="stat__l">Wheel speed</span><span class="stat__v" id="rpm"></span></div>
+      </div>
+      <p class="limit" id="limit"></p>
+      <div class="chart">
+        <h2>Free speed against gear ratio</h2>
+        <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Free speed of each motor across gear ratios"></svg>
+      </div>
+      <p class="assume">Free speed has no load or losses. On the field, plan on about 80% of it. Push force assumes 4 drive motors, 90% gearbox efficiency and a tread friction of 1.1. Check motor numbers against the vendor's sheet before you order.</p>
+    </section>
+  </div>
+</main>
+<script src="../../assets/menu.js"></script>
+<script>
+  const MOTORS = {
+    kraken: { name: 'Kraken X60', rpm: 6000, stall: 7.09, color: 'var(--meaning-a)' },
+    falcon: { name: 'Falcon 500', rpm: 6380, stall: 4.69, color: 'var(--meaning-b)' },
+    neo: { name: 'NEO', rpm: 5676, stall: 2.6, color: 'var(--meaning-c)' },
+  };
+  let motor = 'kraken';
+  const $ = (id) => document.getElementById(id);
+  const IN = 0.0254, G = 9.81, MU = 1.1, EFF = 0.9;
+  const speed = (m, ratio, wheel) => (MOTORS[m].rpm / ratio / 60) * Math.PI * wheel * IN;
+
+  function chart(ratio, wheel) {
+    const W = 640, H = 300, L = 44, R = 92, T = 14, B = 36, x0 = 4, x1 = 12, y1 = 9;
+    const X = (r) => L + ((r - x0) / (x1 - x0)) * (W - L - R);
+    const Y = (v) => T + (1 - v / y1) * (H - T - B);
+    let s = '<g class="grid">';
+    for (let v = 0; v <= y1; v++) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    for (let r = 4; r <= 12; r += 2) s += `<text x="${X(r)}" y="${H - B + 18}" text-anchor="middle">${r}:1</text>`;
+    s += `</g><text x="${L}" y="${H - 4}">Gear ratio</text><text x="${L - 34}" y="${T + 4}" transform="rotate(-90 ${L - 34} ${T + 4})" text-anchor="end">m/s</text>`;
+    s += `<line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+    /* End labels sit at their line's end, pushed apart so they never overlap. */
+    const labels = Object.entries(MOTORS).map(([k, m]) => ({ k, m, y: Y(speed(k, x1, wheel)) + 4 })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 16);
+    const over = labels[labels.length - 1].y - (H - B);
+    if (over > 0) labels.forEach((l) => { l.y -= over; });
+    for (const { k, m, y } of labels) {
+      let d = '';
+      for (let r = x0; r <= x1 + 1e-9; r += 0.1) d += (d ? 'L' : 'M') + X(r).toFixed(1) + ',' + Y(speed(k, r, wheel)).toFixed(1);
+      const on = k === motor;
+      s += `<path d="${d}" fill="none" stroke="${m.color}" stroke-width="${on ? 3 : 1.6}" opacity="${on ? 1 : 0.55}"/>`;
+      s += `<text class="lbl" x="${X(x1) + 8}" y="${y}" style="fill:${m.color}">${m.name}</text>`;
+    }
+    const v = speed(motor, ratio, wheel);
+    s += `<line x1="${X(ratio)}" x2="${X(ratio)}" y1="${T}" y2="${H - B}" stroke="var(--ink-soft)" stroke-dasharray="3 4"/>`;
+    s += `<circle cx="${X(ratio)}" cy="${Y(v)}" r="5.5" fill="${MOTORS[motor].color}" stroke="var(--surface-1)" stroke-width="2"/>`;
+    $('chart').innerHTML = s;
+  }
+
+  function update() {
+    const ratio = +$('ratio').value, wheel = +$('wheel').value, mass = +$('mass').value;
+    const m = MOTORS[motor], v = speed(motor, ratio, wheel);
+    $('ratio-out').textContent = ratio.toFixed(2) + ' : 1';
+    $('ratio').style.setProperty('--p', ((ratio - 4) / 8) * 100 + '%');
+    $('mass-out').textContent = mass + ' kg';
+    $('mass').style.setProperty('--p', ((mass - 30) / 40) * 100 + '%');
+    $('answer').textContent = v.toFixed(2);
+    $('real').textContent = (v * 0.8).toFixed(2) + ' m/s';
+    $('fts').textContent = (v / 0.3048).toFixed(1) + ' ft/s';
+    $('rpm').textContent = Math.round(m.rpm / ratio).toLocaleString('en-US') + ' rpm';
+    const push = (4 * m.stall * ratio * EFF) / ((wheel * IN) / 2), grip = mass * G * MU;
+    $('limit').innerHTML = push > grip
+      ? `<strong>The wheels slip before the motors stall.</strong> Traction limits the push to about ${Math.round(grip).toLocaleString('en-US')} N, so this gearing has torque to spare.`
+      : `<strong>The motors stall before the wheels slip.</strong> They push about ${Math.round(push).toLocaleString('en-US')} N, under the ${Math.round(grip).toLocaleString('en-US')} N the tread could take. A shorter ratio pushes harder.`;
+    document.querySelectorAll('#presets .pick').forEach((p) => p.setAttribute('aria-checked', String(Math.abs(+p.dataset.ratio - ratio) < 0.005)));
+    chart(ratio, wheel);
+  }
+
+  $('motor').addEventListener('change', (e) => { motor = e.detail.value; update(); });
+  $('ratio').addEventListener('input', update);
+  $('wheel').addEventListener('change', update);
+  $('mass').addEventListener('input', update);
+  document.querySelectorAll('#presets .pick').forEach((p) => p.addEventListener('click', () => { $('ratio').value = p.dataset.ratio; update(); }));
+  update();
+</script>
+</body>
+</html>

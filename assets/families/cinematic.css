@@ -1,0 +1,100 @@
+/* Cinematic: night grounds, full-bleed footage, one metal accent, heavy slow motion.
+   Read references/families/cinematic.md first.
+   Show pages: load tokens.css, show.css, then this file (it maps the family onto show.css's --brand-* values).
+   Use pages (dashboards): load tokens.css, this file, then use the .c-* parts below. Add controls.css only if you use its parts;
+   its short class names (.field, .opt, .mark, .tick) will style your own elements with the same names, so name yours differently.
+   Fonts (default pair, swap per subject):
+   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400..600&family=Inter+Tight:wght@200..500&display=swap" rel="stylesheet"> */
+
+:root {
+  color-scheme: dark;
+  --f-ground: #0b0c0e;
+  --f-ground-2: #131417;
+  --f-card: #17181b;
+  --f-ink: #f4f3ef;
+  --f-soft: #a9a9a3;
+  --f-line: rgba(244, 243, 239, 0.1);
+  --f-steel: #8e9291;
+  --f-light: #f1f0ea;
+  --f-light-ink: #121212;
+  --f-accent: #c9a46a;        /* brass: take it from the product's metal or paint */
+  --f-on-accent: #0b0c0e;
+  --f-signal: #f0a03c;        /* dashboards only: a deviation or warning */
+
+  --f-font-display: 'Archivo', system-ui, sans-serif;
+  --f-font-body: 'Instrument Sans', system-ui, sans-serif;
+  --f-font-num: 'Inter Tight', 'Archivo', system-ui, sans-serif;
+
+  --f-radius-card: 22px;
+  --f-radius-media: 14px;
+  --f-radius-control: 999px;
+
+  --m-reveal-dur: 0.85s;
+  --m-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --m-rise: 40px;
+  --glass-bg: rgba(20, 20, 22, 0.6);
+  --glass-blur: 24px;
+  --glass-rim: rgba(255, 255, 255, 0.1);
+
+  /* show.css reads these */
+  --brand-bg: var(--f-ground);
+  --brand-ink: var(--f-ink);
+  --brand-soft: var(--f-soft);
+  --brand-accent: var(--f-accent);
+  --brand-mid: var(--f-steel);
+  --brand-light: var(--f-light);
+  --brand-light-ink: var(--f-light-ink);
+  --font-display: var(--f-font-display);
+
+  /* tokens.css names, for Use parts */
+  --surface-0: var(--f-ground);
+  --surface-1: var(--f-card);
+  --surface-2: #202125;
+  --surface-3: #2a2b30;
+  --ink: var(--f-ink);
+  --ink-soft: var(--f-soft);
+  --line: var(--f-line);
+  --main: var(--f-ink);
+  --on-main: var(--f-ground);
+  --font-voice: var(--f-font-display);
+  --font-work: var(--f-font-body);
+}
+
+/* ---------- dashboard parts (Use pages in this family) ---------- */
+.c-app {
+  min-height: 100dvh; margin: 0;
+  background: var(--f-ground); color: var(--f-ink);
+  font: 400 0.9375rem/1.5 var(--f-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* a map, terrain or footage behind the whole dashboard, darkened so glass reads over it */
+.c-ground { position: fixed; inset: 0; z-index: 0; background-size: cover; background-position: center; filter: grayscale(0.7) brightness(0.42) contrast(1.1); }
+.c-ground::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(11, 12, 14, 0.75) 100%); }
+.c-panel {
+  position: relative; z-index: 1;
+  border-radius: var(--f-radius-card); padding: 20px;
+  background: var(--glass-bg); border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%); backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+.c-num { font: 200 clamp(3rem, 6vw, 5.5rem)/0.95 var(--f-font-num); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.c-num small { font-size: 0.26em; font-weight: 400; letter-spacing: 0; color: var(--f-soft); margin-left: 0.25em; }
+.c-label { font-size: 0.8125rem; color: var(--f-soft); }
+.c-signal { color: var(--f-signal); }
+.c-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
+.c-tab {
+  appearance: none; border: 0; cursor: pointer; padding: 9px 16px; border-radius: 999px;
+  background: transparent; color: var(--f-soft); font: 500 0.875rem/1 var(--f-font-body);
+}
+.c-tab[aria-selected='true'] { background: var(--f-ink); color: var(--f-ground); }
+.c-iconbtn {
+  appearance: none; cursor: pointer; width: 40px; height: 40px; border-radius: 50%;
+  display: inline-grid; place-items: center; color: var(--f-ink);
+  background: var(--glass-bg); border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.c-iconbtn svg { width: 18px; height: 18px; }
+.c-machine { fill: none; stroke: var(--f-ink); stroke-opacity: 0.72; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.c-bar { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.c-bar > i { display: block; height: 100%; width: calc(var(--v, 0.5) * 100%); background: var(--f-ink); border-radius: inherit; }
+.c-bar.is-signal > i { background: var(--f-signal); }
+:where(.c-tab, .c-iconbtn):focus-visible { outline: 2px solid var(--f-accent); outline-offset: 3px; }

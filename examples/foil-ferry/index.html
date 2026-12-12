@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-kind="show" data-family="cinematic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern. Electric ferries that fly.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/show.css">
+<link rel="stylesheet" href="../../assets/families/cinematic.css">
+<style>
+  /* An electric hydrofoil ferry builder. Footage of boats on the water carries the colour;
+     the interface is night, steel and off-white; the one accent is the yellow of the foils. */
+  :root {
+    --f-accent: #e3b23c;
+    --brand-accent: #e3b23c;
+    --brand-accent-deep: #7d5a10;
+    --brand-light-soft: #55554f;
+    --brand-mid-ink: #121212;
+    --display-weight: 700;
+    --font-display: 'Archivo', system-ui, sans-serif;
+  }
+  body.show { font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .s-display, .s-h2, .s-product__name, .s-row__name { font-stretch: 112%; }
+  .s-statement { font-weight: 300; font-stretch: 100%; }
+  .s-nav__brand { font: 700 1.5rem/1 'Archivo', sans-serif; font-stretch: 125%; letter-spacing: -0.01em; }
+
+  .sheet { color: #fff; }
+  .sheet__inner { display: flex; align-items: flex-end; min-height: 100vh; padding-block: 7rem var(--show-band); }
+  .sheet__copy { max-width: 34rem; }
+  .sheet .s-h2 { margin-bottom: 1rem; }
+  .sheet p { margin: 0; color: rgba(255, 255, 255, 0.86); font-size: var(--show-lead); }
+
+  /* the product sequence: one boat drawn in line, the part being talked about in the foil yellow */
+  .s-seq__shot { display: block; }
+  .ferry { width: 100%; height: auto; overflow: visible; }
+  .ferry * { fill: none; stroke: #2a2b2e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.6s ease, stroke-width 0.6s ease; }
+  .ferry .water { stroke: #9a9a94; stroke-width: 1.5; }
+  .ferry .wake { stroke: #b9b9b2; stroke-width: 1.2; }
+  .ferry .win { stroke-width: 1.6; }
+  .ferry .cell { stroke-width: 1; }
+  .ferry .battery *, .ferry .motor * { stroke: #b6b6ae; }
+  .ferry[data-part='foils'] .foil *, .ferry[data-part='power'] .battery *, .ferry[data-part='power'] .motor * { stroke: #b98a1c; stroke-width: 3; }
+  .ferry[data-part='foils'] .hull, .ferry[data-part='foils'] .cabin, .ferry[data-part='power'] .hull, .ferry[data-part='power'] .cabin { stroke: #8f8f88; }
+  .figs { display: flex; gap: 32px; margin-top: 26px; flex-wrap: wrap; }
+  .figs b { display: block; font: 300 clamp(2.4rem, 4vw, 3.4rem)/1 'Archivo', sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .figs b small { font-size: 0.4em; font-weight: 400; color: var(--brand-light-soft); margin-left: 4px; letter-spacing: 0; }
+  .figs > div > span { font-size: 0.9375rem; color: var(--brand-light-soft); }
+
+  .s-band .s-h2 { max-width: 12ch; }
+  .s-row__media { filter: grayscale(0.2); }
+  @media (max-width: 600px) { .s-open .s-media { object-position: 30% 60% !important; } }
+  .routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); margin-top: 2.5rem; }
+  .route { border-top: 1px solid rgba(18, 18, 18, 0.2); padding-top: 18px; }
+  .route b { display: block; font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.05 'Archivo', sans-serif; font-stretch: 112%; }
+  .route p { margin: 10px 0 0; color: var(--brand-light-soft); }
+  .route strong { font-weight: 600; color: var(--brand-light-ink); }
+  @media (max-width: 767px) { .routes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="show">
+
+<header class="s-nav" data-s-nav>
+  <div class="s-wrap s-nav__bar">
+    <a class="s-nav__brand" href="#">Tern</a>
+    <ul class="s-nav__links">
+      <li><a href="#boat">The boat</a></li>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#yard">The yard</a></li>
+    </ul>
+    <a class="btn btn--light" href="#contact">Talk to us</a>
+    <button class="s-nav__menu" type="button" data-s-menu>Menu</button>
+  </div>
+</header>
+<div class="s-nav__sheet" data-s-sheet>
+  <button class="s-nav__menu s-nav__close" type="button" data-s-close style="display:inline-flex">Close</button>
+  <a href="#boat">The boat</a>
+  <a href="#routes">Routes</a>
+  <a href="#yard">The yard</a>
+  <a href="#contact">Talk to us</a>
+</div>
+
+<main>
+  <section class="s-open" data-s-opening data-place="bottom">
+    <img class="s-media" src="img/opening.jpg" alt="A hydrofoil ferry crossing a wide river under a grey sky, its hull lifted clear of the water" style="object-position: 50% 55%">
+    <div class="s-scrim s-scrim--bottom"></div>
+    <div class="s-wrap s-open__copy">
+      <h1 class="s-statement" style="max-width:14ch">Electric ferries that fly over the water.</h1>
+      <div class="s-actions">
+        <a class="btn btn--light" href="#boat">See the boat</a>
+        <a class="btn btn--glass" href="#routes">Where it runs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" style="--count:3">
+    <div class="stack__track">
+      <div class="stack__pin">
+        <article class="sheet">
+          <img class="sheet__media" src="img/speed.jpg" alt="" style="object-position: 30% 60%">
+          <div class="s-scrim s-scrim--bottom"></div>
+          <div class="s-wrap sheet__inner">
+            <div class="sheet__copy">
+              <h2 class="s-h2">It lifts at 18 knots</h2>
+              <p>Under the hull, wings push it clear of the water. Less hull in the water means a fifth of the energy and almost no wake.</p>
+            </div>
+          </div>
+        </article>
+        <article class="sheet" data-from="right">
+          <img class="sheet__media" src="img/deck.jpg" alt="" style="object-position: 50% 50%">
+          <div class="s-scrim s-scrim--bottom"></div>
+          <div class="s-wrap sheet__inner">
+            <div class="sheet__copy">
+              <h2 class="s-h2">Quiet enough to talk</h2>
+              <p>No diesel, no slamming through the chop. Passengers hear each other, and the water.</p>
+            </div>
+          </div>
+        </article>
+        <article class="sheet" data-from="bottom">
+          <img class="sheet__media" src="img/dusk.jpg" alt="" style="object-position: 60% 55%">
+          <div class="s-scrim s-scrim--bottom"></div>
+          <div class="s-wrap sheet__inner">
+            <div class="sheet__copy">
+              <h2 class="s-h2">Charged while you board</h2>
+              <p>Ten minutes at the dock is enough for the next crossing.</p>
+              <div class="s-actions">
+                <a class="btn btn--ghost" href="#routes" aria-label="See the routes"><span>See</span><span class="btn__more" aria-hidden="true"><span> the routes</span></span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-seq" data-beats id="boat">
+    <div class="beats__pin">
+      <article class="s-seq__beat" data-beat>
+        <div class="s-seq__copy">
+          <h2 class="s-h2 beat-part" style="--i:0">Tern 30</h2>
+          <p class="s-lead beat-part" style="--i:1">Thirty passengers, twelve metres, one crew. Built for crossings of up to forty minutes.</p>
+          <div class="figs beat-part" style="--i:2">
+            <div><b><span data-count="30">30</span></b><span>passengers</span></div>
+            <div><b><span data-count="25">25</span><small>kn</small></b><span>cruising speed</span></div>
+          </div>
+        </div>
+        <div class="s-seq__shot" data-ferry="whole" role="img" aria-label="A line drawing of the ferry from the side, flying on its foils"></div>
+      </article>
+      <article class="s-seq__beat" data-beat>
+        <div class="s-seq__copy">
+          <h2 class="s-h2 beat-part" style="--i:0">The foils</h2>
+          <p class="s-lead beat-part" style="--i:1">Three carbon wings under the water. A computer trims them a hundred times a second, so the boat flies level through the waves.</p>
+          <div class="figs beat-part" style="--i:2">
+            <div><b><span data-count="80">80</span><small>%</small></b><span>less energy than a hull</span></div>
+          </div>
+        </div>
+        <div class="s-seq__shot" data-ferry="foils" role="img" aria-label="The same drawing with the three foils and their struts highlighted"></div>
+      </article>
+      <article class="s-seq__beat" data-beat>
+        <div class="s-seq__copy">
+          <h2 class="s-h2 beat-part" style="--i:0">Battery and motors</h2>
+          <p class="s-lead beat-part" style="--i:1">The battery sits low in the hull; two motors live in pods at the bottom of the rear struts, in the cold water that cools them.</p>
+          <div class="figs beat-part" style="--i:2">
+            <div><b><span data-count="10">10</span><small>min</small></b><span>to charge for a crossing</span></div>
+          </div>
+        </div>
+        <div class="s-seq__shot" data-ferry="power" role="img" aria-label="The same drawing with the battery and the two motor pods highlighted"></div>
+      </article>
+      <div class="s-seq__progress"><span style="--n:0"></span><span style="--n:1"></span><span style="--n:2"></span></div>
+    </div>
+  </section>
+
+  <section class="s-band parallax" data-parallax>
+    <img class="parallax__layer" data-parallax-layer src="img/fjord.jpg" alt="" style="object-position: 50% 60%">
+    <div class="s-scrim s-scrim--right"></div>
+    <div class="s-wrap s-band__copy" data-reveal style="display:flex;flex-direction:column;align-items:flex-end;text-align:right">
+      <h2 class="s-h2 reveal-item" style="--i:0">Made for water like this</h2>
+      <p class="s-lead reveal-item" style="--i:1;max-width:26rem">Fjords, lakes and island straits, where a bridge is too long and a diesel ferry too loud.</p>
+    </div>
+  </section>
+
+  <section class="s-chapter" data-tone="light" id="routes" data-reveal>
+    <div class="s-wrap">
+      <h2 class="s-statement reveal-item" style="--i:0;max-width:20ch">Three crossings, <span class="s-accent" style="color:var(--brand-accent-deep)">no diesel</span> since spring.</h2>
+      <div class="routes reveal-item" style="--i:1">
+        <div class="route"><b>Harbour to Holm</b><p><strong>14 minutes</strong>, every half hour. Was 35 minutes by the old boat.</p></div>
+        <div class="route"><b>Lake Vann</b><p><strong>22 minutes</strong> across the lake, with a stop at the school pier.</p></div>
+        <div class="route"><b>The outer islands</b><p><strong>38 minutes</strong>, four islands, one charge at each end.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-chapter" data-tone="mid" id="yard" data-reveal>
+    <div class="s-wrap">
+      <div class="s-rows">
+        <a class="s-row reveal-item" style="--i:0" href="#">
+          <div><h2 class="s-row__name">The yard</h2><p class="s-row__line">Every hull is laid up and finished in one shed by the water.</p></div>
+          <img class="s-row__media" src="img/shed.jpg" alt="A long boat-building shed by the water, photographed in black and white">
+        </a>
+        <a class="s-row reveal-item" style="--i:1" href="#">
+          <div><h2 class="s-row__name">Sea trials</h2><p class="s-row__line">Fifty hours on the water before a boat is handed over.</p></div>
+          <img class="s-row__media" src="img/dusk.jpg" alt="A hydrofoil running fast at dusk past a low green shore" style="object-position: 50% 55%">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-close" id="contact">
+    <div class="s-wrap">
+      <h2 class="s-h2">Tell us about your crossing.</h2>
+      <div class="s-actions">
+        <a class="btn btn--light" href="#">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="s-footer">
+  <div class="s-wrap">
+    <div class="s-footer__top">
+      <a class="s-nav__brand" href="#">Tern</a>
+      <div class="s-footer__cols">
+        <nav class="s-footer__col" aria-label="Boats"><h2>Boats</h2><a href="#boat">Tern 30</a><a href="#routes">Routes</a></nav>
+        <nav class="s-footer__col" aria-label="Company"><h2>Company</h2><a href="#yard">The yard</a><a href="#">Careers</a><a href="img/credits.md">Photo credits</a></nav>
+      </div>
+    </div>
+    <p class="s-footer__small">Tern is a made-up boat builder, built as a worked example for TTM-Design. Its figures are illustrations, not specifications. Photos show real hydrofoils on the Saigon River.</p>
+  </div>
+</footer>
+
+<script>
+  // one drawing of the boat, used three times; data-part says which part to light
+  const ferry = (part) => `<svg class="ferry" data-part="${part}" viewBox="0 0 800 340" aria-hidden="true">
+    <path class="water" d="M0 262 C60 258 120 266 180 262 S300 258 360 262 S480 266 540 262 S660 258 720 262 S780 264 800 262"/>
+    <path class="wake" d="M40 274 C20 274 8 270 0 268 M60 284 C30 284 12 280 0 278"/>
+    <path class="hull" d="M90 172 H690 Q752 174 768 192 L742 214 Q732 222 702 222 H136 Q102 220 90 204 Z"/>
+    <path class="cabin" d="M176 172 L196 112 Q202 100 216 100 H596 Q636 102 656 132 L684 172"/>
+    <path class="cabin" d="M556 100 L572 74 H636 L654 100"/>
+    ${Array.from({ length: 9 }, (_, i) => `<rect class="win cabin" x="${222 + i * 40}" y="120" width="30" height="26" rx="6"/>`).join('')}
+    <g class="foil"><path d="M626 222 V300"/><path d="M584 302 H668 Q676 302 668 306 H592"/><path d="M206 222 V300"/><path d="M276 222 V300"/><path d="M150 302 H332 Q342 302 332 306 H158"/></g>
+    <g class="motor"><path d="M188 296 h36 a6 6 0 0 1 0 12 h-36 a6 6 0 0 1 0 -12z"/><path d="M258 296 h36 a6 6 0 0 1 0 12 h-36 a6 6 0 0 1 0 -12z"/><path d="M182 294 v16 M252 294 v16"/></g>
+    <g class="battery"><rect x="300" y="182" width="250" height="28" rx="4"/>${Array.from({ length: 9 }, (_, i) => `<path class="cell" d="M${325 + i * 25} 186 V206"/>`).join('')}</g>
+  </svg>`;
+  document.querySelectorAll('[data-ferry]').forEach((el) => (el.innerHTML = ferry(el.dataset.ferry)));
+</script>
+<script src="../../assets/motion/motion.js"></script>
+<script src="../../assets/show.js"></script>
+</body>
+</html>

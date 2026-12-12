@@ -34,7 +34,7 @@ When the brand has its own colours and fonts, use them exactly. When it has none
 
 - One display face and one body face. A brand with its own fonts uses them. Without, good free options are Archivo or Inter Tight for force, Instrument Sans or Geist for calm, and Newsreader for an editorial brand.
 - Choose the display weight for the voice: heavy for force, light for calm. Not medium.
-- A handwritten face is for brands that are personal or informal, like TTM. Use it on one word per page.
+- A handwritten face is for brands that are personal or informal. How much depends on the family: one word per page in Cinematic (TTM's "Change"), a script line over the display once or twice per page in Bold, short notes beside hand marks in Editorial, none in Luminous. Whatever the amount, the script contrasts in colour with what it sits on.
 
 ## Voice
 

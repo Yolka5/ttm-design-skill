@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-kind="show" data-family="editorial" data-smooth-wheel="10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin. Books, coffee, and the notes in between.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Hanken+Grotesk:wght@400..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/families/editorial.css">
+<link rel="stylesheet" href="../../assets/moves/moves.css">
+<style>
+  /* Warm cream paper for books and food writing; two pens: a teacher's red and a reader's green. */
+  :root {
+    color-scheme: light;
+    --f-ground: #f5f0e6;
+    --f-ground-2: #e8e2d6;
+    --f-card: #fbf8f2;
+    --f-font-display: 'Fraunces', Georgia, serif;
+    --f-font-body: 'Hanken Grotesk', system-ui, sans-serif;
+    --f-font-note: 'Caveat', cursive;
+    --pen: #d8492f;
+    --pen-2: #3f8a58;
+    --wrap: 78rem;
+    --gut: max(20px, 5vw);
+  }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+  section { position: relative; }
+  .e-display, .e-h2, .e-para { font-variation-settings: 'opsz' 144; font-weight: 300; }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 88px; }
+  .nav__mark { font: italic 300 2rem/1 var(--f-font-display); color: var(--f-ink); text-decoration: none; letter-spacing: -0.02em; }
+  .nav__links { display: flex; gap: 30px; align-items: center; font-weight: 500; }
+  @media (max-width: 720px) { .nav__links .hide-s { display: none; } }
+
+  /* hero: the line, the drawing beside it */
+  .hero { padding: clamp(3rem, 10vh, 7rem) 0 clamp(6rem, 14vh, 10rem); }
+  .hero__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 5vw, 70px); align-items: center; }
+  .hero .e-display { font-size: clamp(3rem, 6.6vw, 6.25rem); }
+  .hero .e-lead { margin: 30px 0 34px; }
+  .hero__actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .hero__draw { position: relative; }
+  .hero__draw svg { width: 100%; height: auto; }
+  .hero__draw .e-note { position: absolute; right: 2%; top: 4%; rotate: 6deg; color: var(--pen-2); font-size: 1.6rem; }
+  @media (max-width: 860px) { .hero__grid { grid-template-columns: 1fr; } .hero__draw { max-width: 420px; justify-self: center; } }
+
+  /* night: the claim, in the serif, with marks */
+  .claim { padding: clamp(7rem, 16vh, 11rem) 0; }
+  .claim .e-para { max-width: 20em; }
+  .claim__foot { display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap; color: var(--f-soft); }
+  .claim__foot b { display: block; font: 300 3.25rem/1 var(--f-font-display); color: var(--f-ink); margin-bottom: 4px; }
+
+  /* the set piece: a page from this week's book, with our notes in the margin */
+  .page { padding: clamp(7rem, 16vh, 11rem) 0; }
+  /* the page as a scroll scene: it stays pinned while the pens mark it, one note at a time,
+     at the speed you scroll. Scroll back and the ink lifts off again. */
+  @media (min-width: 900px) and (min-height: 700px) {
+    .page[data-scene] { padding: 0; }
+    .page .m-pin { display: grid; align-content: center; }
+  }
+  @media (max-width: 899px), (max-height: 699px) {
+    .page[data-scene] { height: auto; }
+    .page .m-pin { position: static; height: auto; overflow: visible; }
+  }
+  .mnote[data-at] { opacity: var(--t); translate: calc((1 - var(--t)) * 22px) 0; }
+  .page__head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 54px; }
+  .page__head p { margin: 0; color: var(--f-soft); max-width: 26rem; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 48px; background: var(--f-card); border-radius: 6px; padding: clamp(28px, 5vw, 72px); box-shadow: 0 1px 0 rgba(34, 33, 30, 0.06), 0 30px 60px -30px rgba(60, 40, 20, 0.25); position: relative; }
+  .sheet::before { content: ''; position: absolute; top: 0; bottom: 0; right: calc(17rem + 24px + clamp(28px, 5vw, 72px)); border-left: 1px solid rgba(216, 73, 47, 0.35); }
+  .sheet .text { font: 300 clamp(1.5rem, 2.5vw, 2.15rem)/1.42 var(--f-font-display); font-variation-settings: 'opsz' 72; letter-spacing: -0.005em; margin: 0; }
+  .sheet .text p { margin: 0 0 0.8em; }
+  .sheet .src { font: 500 0.875rem var(--f-font-body); color: var(--f-soft); }
+  .margin { position: relative; }
+  .mnote { position: absolute; left: 0; right: 0; font: 500 1.85rem/1.02 var(--f-font-note); margin: 0; }
+  .mnote span { display: block; font: 600 0.8125rem/1 var(--f-font-body); margin-bottom: 6px; opacity: 0.75; }
+  .mnote--red { color: var(--pen); }
+  .mnote--green { color: var(--pen-2); }
+  @media (max-width: 900px) {
+    .sheet { grid-template-columns: 1fr; }
+    .sheet::before { display: none; }
+    .margin { display: grid; gap: 22px; }
+    .mnote { position: static; }
+  }
+
+  /* the café: a grey-paper section, a photo and a short menu */
+  .cafe { padding: clamp(7rem, 16vh, 10rem) 0; }
+  .cafe__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .cafe figure { margin: 0; position: relative; }
+  .cafe figure img { width: 100%; border-radius: 20px; display: block; filter: grayscale(1) contrast(1.05); }
+  .cafe figure svg { position: absolute; left: 24%; top: 18%; width: 44%; overflow: visible; }
+  .cafe figure svg path { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; }
+  .cafe figure .e-note { position: absolute; left: 72%; top: 8%; rotate: -5deg; color: var(--pen); }
+  .menu { margin-top: 34px; display: grid; gap: 2px; }
+  .menu div { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--f-line); }
+  .menu b { font: 400 1.375rem var(--f-font-display); }
+  .menu em { flex: 1; font-style: normal; color: var(--f-soft); font-size: 0.9375rem; }
+  .menu span { font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .cafe__grid { grid-template-columns: 1fr; } }
+
+  /* evenings */
+  .evenings { padding: clamp(6rem, 14vh, 9rem) 0; }
+  .ev { display: grid; grid-template-columns: 7rem 1fr auto; gap: 24px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--f-line); }
+  .ev:last-child { border-bottom: 1px solid var(--f-line); }
+  .ev time { font: 300 2rem/1 var(--f-font-display); }
+  .ev time small { display: block; font: 500 0.875rem var(--f-font-body); color: var(--f-soft); margin-top: 6px; }
+  .ev h3 { font: 400 clamp(1.5rem, 2.4vw, 2rem)/1.1 var(--f-font-display); margin: 0 0 6px; }
+  .ev p { margin: 0; color: var(--f-soft); max-width: 34rem; }
+  @media (max-width: 700px) { .ev { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* the journal: the product rising out of the night */
+  .journal { padding: clamp(7rem, 16vh, 10rem) 0 0; overflow: hidden; text-align: center; }
+  .journal .e-h2 { max-width: 16em; margin: 0 auto; }
+  .journal .e-lead { margin: 20px auto 34px; }
+  .journal__card { display: block; margin: 70px auto 0; max-width: 44rem; background: var(--f-ground); color: #22211e; border-radius: 22px 22px 0 0; padding: clamp(28px, 5vw, 56px); text-align: left; text-decoration: none; --m-rise: 110px; }
+  .journal__card small { color: #6e6b63; font-weight: 500; }
+  .journal__card h3 { font: 300 clamp(2rem, 4vw, 3.25rem)/1.05 var(--f-font-display); font-variation-settings: 'opsz' 144; margin: 12px 0 18px; letter-spacing: -0.015em; }
+  .journal__card p { font: 300 1.25rem/1.55 var(--f-font-display); color: #4a4740; margin: 0; }
+
+  /* visit */
+  .visit { padding: clamp(6rem, 14vh, 9rem) 0; }
+  .visit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .visit img { width: 100%; border-radius: 20px; display: block; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1); }
+  .hours { margin: 26px 0 34px; display: grid; grid-template-columns: auto 1fr; gap: 8px 26px; }
+  .hours dt { color: var(--f-soft); }
+  .hours dd { margin: 0; }
+  @media (max-width: 860px) { .visit__grid { grid-template-columns: 1fr; } .visit img { max-width: 420px; } }
+
+  .foot { padding: 40px 0; font-size: 0.875rem; color: var(--f-soft); }
+  .foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="nav__mark" href="#top">Margin</a>
+  <nav class="nav__links" aria-label="Main">
+    <a class="e-link hide-s" href="#page">This week's book</a>
+    <a class="e-link hide-s" href="#cafe">Café</a>
+    <a class="e-link hide-s" href="../margin-journal/index.html">Journal</a>
+    <a class="e-btn" href="#visit">Visit us</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div>
+      <h1 class="e-display" data-reveal>A bookshop for <span data-cycle="curious|restless|careful|slow" data-cycle-colors="#d8492f|#3f8a58|#22211e|#8e5bd9">curious</span> readers.</h1>
+      <p class="e-lead" data-reveal style="--m-delay:.1s">Eleven thousand books, one long table, good coffee, and a staff who write in the margins of everything they read.</p>
+      <div class="hero__actions" data-reveal style="--m-delay:.2s">
+        <a class="e-btn" href="#page">Read this week's page</a>
+        <a class="e-ellipse" href="#visit">Find us</a>
+      </div>
+    </div>
+    <div class="hero__draw" aria-hidden="true">
+      <!-- lamp, book and cup in one ink line; the lamp's light and the steam are the parts that breathe -->
+      <svg class="e-drawing" viewBox="0 0 420 380" data-draw="300" data-draw-gap="60">
+        <path d="M60 350 H380"/>
+        <path d="M92 350 c0 -14 50 -14 50 0"/>
+        <path d="M117 336 L150 210 L210 150"/>
+        <path d="M196 128 l60 -18 l26 72 l-92 18 z" class="fill-paper"/>
+        <path class="m-flicker" d="M236 200 l16 44 M256 196 l34 36 M270 186 l46 22" stroke="#d8492f" stroke-opacity=".8"/>
+        <path d="M190 350 c30 -22 62 -22 92 -4 c30 -18 62 -18 92 4" />
+        <path d="M190 350 l0 -18 c30 -22 62 -22 92 -4 c30 -18 62 -18 92 4 l0 18"/>
+        <path d="M282 346 v-18"/>
+        <path d="M206 324 c18 -10 40 -12 62 -4 M206 312 c18 -10 40 -12 62 -4 M298 320 c20 -8 42 -8 60 2 M298 308 c20 -8 42 -8 60 2" stroke-opacity=".5"/>
+        <path d="M34 300 h44 v30 a14 14 0 0 1 -14 14 h-16 a14 14 0 0 1 -14 -14 z" class="fill-paper"/>
+        <path d="M78 308 h6 a8 8 0 0 1 0 16 h-6"/>
+        <path class="m-breathe" d="M48 290 c-6 -10 6 -14 0 -26"/>
+        <path class="m-breathe m-breathe--2" d="M62 290 c-6 -10 6 -14 0 -26"/>
+      </svg>
+      <span class="e-note" data-reveal style="--m-delay:1.6s">open till late</span>
+    </div>
+  </div>
+</section>
+
+<section class="claim tone-night" data-edge="torn" data-edge-seed="claim">
+  <div class="wrap">
+    <p class="e-para" data-reveal>Plenty of shops sell books. <span class="m-mark" data-mark="underline" data-pen="#d8492f">We read them.</span> Every book on our front table has been read by at least one of us, argued over by two, and <span class="m-mark" data-mark="circle" data-pen="#7fc493">written in</span> by all six.</p>
+    <div class="claim__foot" data-stagger="100">
+      <div><b data-count="11200" data-duration="1400">0</b>books on the shelves</div>
+      <div><b data-count="6">0</b>readers behind the counter</div>
+      <div><b data-count="1">0</b>very long table</div>
+    </div>
+  </div>
+</section>
+
+<section class="page tone-paper" id="page" data-edge="brush" data-edge-seed="page" data-scene="320">
+  <div class="m-pin"><div class="wrap">
+    <div class="page__head">
+      <h2 class="e-h2" data-reveal>This week's page</h2>
+      <p data-reveal>Every Monday we photocopy one page of the book we can't stop talking about, mark it up, and pin it by the door. This is it.</p>
+    </div>
+    <article class="sheet" data-reveal>
+      <div class="text">
+        <p>It is a truth <span class="m-mark" data-mark="underline" data-pen="#d8492f" data-at="0.08,0.24" data-scrub-draw>universally acknowledged</span>, that a single man in possession of a <span class="m-mark" data-mark="circle" data-pen="#3f8a58" data-at="0.34,0.5" data-scrub-draw>good fortune</span>, must be in want of a wife.</p>
+        <p>However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered <span class="m-mark" data-mark="wavy" data-pen="#d8492f" data-at="0.6,0.76" data-scrub-draw>the rightful property</span> of some one or other of their daughters.</p>
+        <span class="src">Jane Austen, Pride and Prejudice, chapter one (1813)</span>
+      </div>
+      <div class="margin" aria-label="Notes from the staff">
+        <p class="mnote mnote--red" style="top:0.2em;rotate:-3deg" data-at="0.2,0.3"><span>Dana</span>The most sarcastic first line in English. Read it out loud.</p>
+        <p class="mnote mnote--green" style="top:4.6em;rotate:2deg" data-at="0.46,0.56"><span>Yoav</span>Fortune first, feelings later. Austen knows exactly who she's talking about.</p>
+        <p class="mnote mnote--red" style="top:10.5em;rotate:-2deg" data-at="0.72,0.82"><span>Dana</span>"property"!! The whole book in one word.</p>
+      </div>
+    </article>
+  </div></div>
+</section>
+
+<section class="cafe tone-grey" id="cafe" data-edge="torn" data-edge-seed="cafe">
+  <div class="wrap cafe__grid">
+    <figure data-reveal>
+      <img src="img/cup-and-book.jpg" alt="A mug of coffee beside an open book with a pencil and two cookies" loading="lazy">
+      <svg viewBox="0 0 100 100" aria-hidden="true" data-draw="600"><path d="M50 6 C78 4 98 26 94 52 C90 80 62 96 38 92 C12 88 2 62 8 38 C14 16 34 6 58 8"/></svg>
+      <span class="e-note" data-reveal style="--m-delay:1.4s">refills are free</span>
+    </figure>
+    <div>
+      <h2 class="e-h2" data-reveal>The café is the reading room</h2>
+      <p class="e-lead" data-reveal>Take any book off the shelf to the long table. Finish it here if you like. We only ask that you don't dog-ear the ones you haven't bought.</p>
+      <div class="menu" data-stagger="80">
+        <div><b>Filter coffee</b><em>Ethiopian, roasted down the road</em><span>₪14</span></div>
+        <div><b>Cardamom latte</b><em>The one everyone orders after asking about it</em><span>₪18</span></div>
+        <div><b>Lemon cake</b><em>Baked by Yoav's mother, honestly</em><span>₪16</span></div>
+        <div><b>A pot of tea</b><em>For a whole chapter</em><span>₪15</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="evenings tone-paper" data-edge="brush" data-edge-seed="eve">
+  <div class="wrap">
+    <h2 class="e-h2" data-reveal style="margin-bottom:40px">Evenings at the long table</h2>
+    <div data-stagger="100">
+      <div class="ev"><time>Dec 17<small>Wednesday, 7 pm</small></time><div><h3>Austen, out loud</h3><p>We read the first three chapters of Pride and Prejudice together, one paragraph each. Bring a pencil.</p></div><a class="e-link" href="#">Save a seat</a></div>
+      <div class="ev"><time>Dec 23<small>Tuesday, 8 pm</small></time><div><h3>Translators' table</h3><p>Two translators, one Hebrew poem, and the twenty ways to say it in English.</p></div><a class="e-link" href="#">Save a seat</a></div>
+      <div class="ev"><time>Jan 4<small>Sunday, 11 am</small></time><div><h3>The slow book club</h3><p>One book a season. This winter: Middlemarch, forty pages a week.</p></div><a class="e-link" href="#">Join the club</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="journal tone-night" data-edge="torn" data-edge-seed="jour">
+  <div class="wrap">
+    <h2 class="e-h2" data-reveal>From the journal, where the margins get longer</h2>
+    <p class="e-lead" data-reveal style="--m-delay:.1s">Once a month one of us writes an essay about a book that changed our mind.</p>
+    <a class="e-ellipse" href="../margin-journal/index.html" data-reveal style="--m-delay:.2s">Read the journal</a>
+    <a class="journal__card" href="../margin-journal/index.html" data-reveal>
+      <small>Essay, December, by Dana Kessler</small>
+      <h3>On reading Middlemarch slowly, and being glad of it</h3>
+      <p>I tried to read Middlemarch three times before I was thirty. Each time I stopped somewhere around Mr. Casaubon, bored and a little ashamed of being bored…</p>
+    </a>
+  </div>
+</section>
+
+<section class="visit tone-paper" id="visit">
+  <div class="wrap visit__grid">
+    <div>
+      <h2 class="e-h2" data-reveal>Come in, <span class="m-mark" data-mark="underline" data-pen="#3f8a58">sit down,</span> stay a while</h2>
+      <dl class="hours" data-reveal>
+        <dt>Where</dt><dd>14 Ha'Nevi'im Street, by the stone steps</dd>
+        <dt>Sunday to Thursday</dt><dd>9 am to 10 pm</dd>
+        <dt>Friday</dt><dd>9 am to 3 pm</dd>
+        <dt>Saturday</dt><dd>After sundown, until midnight</dd>
+      </dl>
+      <a class="e-btn" href="#">Get directions</a>
+    </div>
+    <img src="img/window.jpg" alt="A bookshop's front windows full of books, framed by a painted folk-art border" loading="lazy" data-reveal>
+  </div>
+</section>
+
+<footer class="foot tone-night">
+  <div class="wrap">
+    <span>Margin is a made-up bookshop, built as a worked example for TTM-Design.</span>
+    <span>Photos are openly licensed: <a href="img/credits.md">credits</a>.</span>
+  </div>
+</footer>
+
+<script src="../../assets/moves/moves.js"></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Set these in `assets/tokens.css` for each project. Keep the structure and change the values.
 
+**The family comes first.** Each family file in `references/families/` gives its own palette, type pairs, case rules and handwriting, and its CSS in `assets/families/` sets the shared `--f-*` names (ground, card, ink, soft, line, accent, display, body, script) and maps them onto the token names below. What follows is the base every family builds on: where a family file says otherwise, the family wins. Bold and Cinematic may set display type in capitals; Luminous never uses script; Plain keeps to the default pair.
+
 ## Type
 
 Two faces with two jobs. The serif is the voice: page titles and big moments. The sans is for work: everything you read in detail or operate. The contrast between them does the design work, so never mix them inside one element.
@@ -18,7 +20,7 @@ The default pair is Newsreader and Instrument Sans, both free on Google Fonts. U
 Plain headings are the default, and a serif headline usually needs nothing else. When a heading does need a lift, use one of these once, on the word that matters most.
 
 - **Other typeface:** one word in the serif inside a sans headline.
-- **Handwritten word:** one word in a script face. Only for brands with a human, informal voice.
+- **Handwritten word:** one word in a script face, for brands with a human, informal voice. How much script a page carries depends on the family: Bold writes a whole script line over its display type, Editorial writes notes beside marks, Cinematic allows one word, Luminous and Plain none.
 
 Never put a block of colour behind a heading word. Solid, white and gradient blocks all look stuck on.
 

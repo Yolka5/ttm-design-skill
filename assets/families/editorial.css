@@ -1,0 +1,127 @@
+/* Editorial: paper, ink and a pen. Big light serif, drawings that draw themselves, hand marks.
+   Read references/families/editorial.md first. Load order: tokens.css, this file, moves.css.
+   Fonts (default pair, swap per subject):
+   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..700&display=swap" rel="stylesheet"> */
+
+:root {
+  color-scheme: light dark;
+  --f-ground: #f4f3ee;
+  --f-ground-2: #e6e5e0;   /* grey paper, a quieter section */
+  --f-card: #faf9f6;
+  --f-ink: #22211e;
+  --f-soft: #6e6b63;
+  --f-line: rgba(34, 33, 30, 0.14);
+  --f-accent: #22211e;
+  --f-on-accent: #f4f3ee;
+  --f-night: #0e0e10;
+  --f-night-ink: #f1efea;
+
+  /* pens: one or two per site */
+  --pen: #e0533f;
+  --pen-2: #4f9a68;
+
+  --f-font-display: 'Instrument Serif', 'Newsreader', Georgia, serif;
+  --f-font-body: 'Manrope', system-ui, sans-serif;
+  --f-font-note: 'Caveat', 'Kalam', cursive;   /* short notes beside a mark only */
+
+  --f-radius-card: 20px;
+  --f-radius-control: 999px;
+
+  --m-reveal-dur: 0.5s;
+  --m-reveal-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --m-rise: 16px;
+
+  --surface-0: var(--f-card);
+  --surface-1: var(--f-ground);
+  --surface-2: var(--f-ground-2);
+  --ink: var(--f-ink);
+  --ink-soft: var(--f-soft);
+  --line: var(--f-line);
+  --main: var(--f-accent);
+  --on-main: var(--f-on-accent);
+  --font-voice: var(--f-font-display);
+  --font-work: var(--f-font-body);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --f-ground: #0e0e10; --f-ground-2: #2a2a2e; --f-card: #1b1b1e;
+    --f-ink: #f1efea; --f-soft: #a5a29a; --f-line: rgba(241, 239, 234, 0.14);
+    --f-accent: #f1efea; --f-on-accent: #0e0e10;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--f-ground);
+  color: var(--f-ink);
+  font: 400 1.0625rem/1.6 var(--f-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* section tones: dark to grey to paper is the family's rhythm */
+.tone-paper { background: var(--f-ground); color: var(--f-ink); }
+.tone-grey { background: var(--f-ground-2); color: var(--f-ink); }
+.tone-raised { background: var(--f-card); color: var(--f-ink); }
+.tone-night {
+  background: var(--f-night); color: var(--f-night-ink);
+  --f-ink: var(--f-night-ink); --f-soft: #a5a29a; --f-line: rgba(241, 239, 234, 0.14);
+  --f-accent: var(--f-night-ink); --f-on-accent: var(--f-night); --f-card: #1b1b1e;
+}
+
+/* ---------- type ---------- */
+.e-display {
+  font: 400 clamp(3rem, min(7.5vw, 12vh), 6rem)/1.02 var(--f-font-display);
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.e-display em, .e-para em { font-style: italic; }
+.e-h2 { font: 400 clamp(2.25rem, 4.6vw, 3.75rem)/1.05 var(--f-font-display); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+/* the writing is the image: a whole paragraph in the display serif */
+.e-para { font: 400 clamp(1.75rem, 3.4vw, 3rem)/1.15 var(--f-font-display); letter-spacing: -0.01em; max-width: 22em; margin: 0; text-wrap: pretty; }
+.e-lead { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.55; color: var(--f-soft); max-width: 36rem; }
+.e-note { font: 400 1.375rem/1.1 var(--f-font-note); color: var(--pen); }
+.e-pen { color: var(--pen); }
+.e-pen-2 { color: var(--pen-2); }
+.e-small { font-size: 0.875rem; color: var(--f-soft); }
+
+/* ---------- controls ---------- */
+.e-btn {
+  appearance: none; border: 0; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 0 22px; border-radius: var(--f-radius-control);
+  background: var(--f-accent); color: var(--f-on-accent);
+  font: 600 0.9375rem/1 var(--f-font-body);
+  transition: background-color 0.3s, color 0.3s;
+}
+.e-btn:hover { background: color-mix(in oklab, var(--f-accent) 85%, var(--pen)); }
+/* an outlined ellipse, slightly irregular, like a pen loop */
+.e-ellipse {
+  appearance: none; background: none; cursor: pointer; text-decoration: none; color: inherit;
+  display: inline-grid; place-items: center; padding: 14px 30px;
+  border: 1.5px solid currentColor; border-radius: 52% 48% 50% 50% / 58% 52% 48% 42%;
+  font: 600 0.9375rem/1 var(--f-font-body);
+  transition: border-radius 0.4s cubic-bezier(0.19, 1, 0.22, 1), color 0.3s;
+}
+.e-ellipse:hover { border-radius: 48% 52% 46% 54% / 50% 58% 42% 50%; color: var(--pen); }
+/* a link whose underline draws in */
+.e-link {
+  color: inherit; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  padding-bottom: 2px;
+}
+.e-link:hover { background-size: 100% 1.5px; }
+.e-field {
+  width: 100%; box-sizing: border-box; border: 0; border-bottom: 1.5px solid var(--f-line);
+  background: transparent; color: inherit; font: 400 1.0625rem var(--f-font-body); padding: 12px 0; outline: 0;
+}
+.e-field:focus { border-bottom-color: var(--f-ink); }
+:where(.e-btn, .e-ellipse, .e-link):focus-visible { outline: 2px solid var(--pen); outline-offset: 4px; }
+
+/* ---------- material ---------- */
+.e-card { background: var(--f-card); border-radius: var(--f-radius-card); padding: 28px; }
+.e-drawing { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.e-drawing .fill-paper { fill: var(--f-ground); }
+.e-rule { border: 0; border-top: 1px solid var(--f-line); margin: 0; }

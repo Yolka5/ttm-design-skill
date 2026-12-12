@@ -1,141 +1,152 @@
 ---
 name: ttm-design
-description: A complete web design system for building pages, sites, apps and small interactive tools that look designed rather than generated. It first asks a few questions to understand what the user wants, then sorts the job into a Use page (tools, dashboards, articles, lessons) or a Show page (brand sites, product pages, launches, portfolios) and follows only that side's rules. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including company and brand websites, landing pages, product pages, sections of an existing site, articles, explainers, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts and small visual tools such as engineering or FRC motor calculators, even if they never mention design.
+description: A complete web design system for building pages, sites, phone apps and small interactive tools that look designed rather than generated. It asks a few questions first, then makes three decisions in order, the job (a Use page that people work with or read, or a Show page that makes an impression), the family (the look - Cinematic, Editorial, Bold, Luminous or Plain, or a new one learned from references) and a direction drawn from the subject's own material, and follows only the rules that fit. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including company and brand websites, landing pages, product and launch pages, phone app screens, app showcases, year-in-review stories, sections of an existing site, articles, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts and small tools such as engineering or FRC motor calculators, and also when the user shares sites, screenshots or videos they like and wants that style, even if they never mention design.
 ---
 
 # TTM-Design
 
-One design system for two very different kinds of page. Both share the same tokens and the same taste, but they succeed in opposite ways, so they follow different rules.
+A design system that works like a designer: it finds out what the page is for, chooses a look that suits the subject, and builds that look from the subject's own material, so a page for an egg brand and a page for a telescope never come out the same.
 
-The feel is **calm until it matters**. Most AI-made pages fail by making everything loud at once, so restraint is the point. What "matters" depends on the side: on a Use page almost nothing does, and on a Show page a few big moments carry the whole page.
+The feel underneath every family is **calm until it matters**. Most AI-made pages fail by making everything loud at once. Each family is loud in its own way and in its own places, and quiet everywhere else.
 
-## Start with the brief
+## The order of decisions
 
-Before any code, read `references/brief.md` and do what it says: take in everything the user gave, ask one round of questions whose answers would change the build, then play back in a few lines what you will make. This happens on every job, small ones included, because a first draft built on a guess gets thrown away.
+1. **Brief.** Read `references/brief.md` and do what it says: take in everything the user gave, ask one round of questions, and play back what you will make. Every job, small ones included.
+2. **Job: Use or Show.** This decides the structure: how dense, what leads, how the page moves through its content, how much motion. See below.
+3. **Family.** This decides the look: palette, type, shapes, material, light and motion personality. Read the one family file you choose in `references/families/`. See below.
+4. **Direction.** For Show pages, phone apps and dashboards, read `references/method.md` and write the five-line direction before any code. On Use pages the set piece line is "none": the content leads. Small forms and calculators can skip this step. This step is what keeps pages from looking like templates.
+5. **Build** from the family's kit and the moves library (`references/moves.md`).
+6. **Judge.** Read `references/judge.md`. Check, screenshot, look at scroll and motion frames, score against the family's checklist, fix, look again.
 
-## Use or Show
+When the user brings sites, screenshots or videos and wants that style, or the subject fits none of the families, read `references/extract.md` first. It turns references into a family sheet or a brand sheet that the rest of the steps then use.
 
-Then sort the page. This is the first design decision and it decides every other one.
+## Job: Use or Show
 
 | | Use | Show |
 | --- | --- | --- |
 | Job | Get something done or understood | Make an impression: trust, desire, presence |
-| Examples | Calculators, dashboards, settings, forms, sign-in, docs, articles, explainers, lessons, news | Company and brand sites, product pages, launches, portfolios, team pages, a landing section |
+| Examples | Calculators, dashboards, settings, forms, sign-in, phone apps, docs, articles, lessons, news | Brand and company sites, product and launch pages, portfolios, app showcases, year-in-review stories |
 | Visitor | Comes back, or stays to work or read | Arrives once and decides fast |
 | Success | Clear, correct, quick | Remembered, felt before it is read |
-| Leads with | The answer or the text | One strong image, video or headline |
-| Motion | Feedback only, or none | Scroll-tied story: sheets, reveals, parallax |
-| Buttons | Quiet grey, one bright | Glass pills, uppercase |
-| Colour | Neutral interface, colour only in content | The brand's own, full colour sections |
+| Leads with | The answer, the data or the text | One strong image, video, object or headline |
+| Motion | Feedback and continuity: things respond and flow into each other | Story: scroll-tied reveals, sheets, set pieces |
 | Read | `references/use/` | `references/show/` |
 
 Signs it is **Show**: a company, product or person is the subject; the user talks about how it should feel; there are renders, photos or video; it is the front door of a site. Signs it is **Use**: there are inputs, data or a lot of text; people will return to it; it answers a question.
 
-When the signs point both ways, two tie-breakers settle most cases. If the page has inputs or data to work with, it is Use, even when it belongs to a brand: a sales dashboard for a company, an order form for a product. If its main job is to be looked at once, it is Show, even when it carries some text: a portfolio, a launch page. Ask only when neither settles it, as with "a page for our robotics team", which could be a recruiting site or a team schedule.
+Tie-breakers. If the page has inputs or data to work with, it is Use, even when it belongs to a brand. If its main job is to be looked at once, it is Show, even when it carries some text. Ask only when neither settles it.
 
-Then state the choice in one line before building, and mark it on the page: `<html data-kind="use">` or `<html data-kind="show">`.
+### Shapes
 
-### Within each side
+| Use | File | When |
+| --- | --- | --- |
+| Tool | `use/tool.md` | Anything operated: settings, forms, dashboards, calculators, sims |
+| Read | `use/read.md` | Articles, docs, explainers, lessons, news |
+| Phone app | `use/app.md` | App screens for a phone: tab bar, cards, sheets, onboarding |
 
-- **Use** has two modes. **Tool** (`references/use/tool.md`) for anything operated: apps, settings, forms, sign-in, dashboards, calculators, sims. **Read** (`references/use/read.md`) for anything read: articles, docs, explainers, lessons, news.
-- **Show** has one mode, **Stage**. Read `references/show/stage.md` first, then `art-direction.md` for pictures and video, `brand.md` for the brand's colours, type and voice, and `motion.md` for the scroll patterns.
+| Show | File | When |
+| --- | --- | --- |
+| Scroll story | `show/stage.md` | A brand or product told in a sequence of big screens |
+| Brand world | `show/world.md` | The product's material runs through every section (packaging, food, consumer brands) |
+| Stories | `show/stories.md` | One idea per screen, tapped or swiped: recaps, year in review, onboarding stories |
+| App showcase | `show/showcase.md` | Presenting an app: phones on colour fields, cards floating off them |
 
-Read the files for your side and the files in `references/shared/`. Do not read the other side's files. That is how the two stay apart.
+Show pages also read `show/art-direction.md`, `show/brand.md` and `show/motion.md`. Read your side's files and `references/shared/`. Do not read the other side's files.
 
-## Never mix
+State the job and shape in one line, and mark it: `<html data-kind="use">` or `<html data-kind="show">`.
 
-One page belongs to one side. A site can hold both: TTM's home page is Show, and its order form is Use wearing TTM's colours and fonts.
+## Family
 
-- **A Use page never gets:** sheet stacks, beats, letter reveals, glass pills, uppercase buttons, display type bigger than the page title, smooth wheel, tilted card rows, or full-bleed hero media. Read pages may use the few motions listed in `use/read.md`, no more.
-- **A Show page never gets:** grey quiet buttons, stat tiles, dashboard cards, status banners and badges, dense rows, tabs or segmented pickers as content, sliders, or a narrow article column for the main story.
-- **When a Show page needs a Use part**, like a spec table, an order form or a calculator, give it its own page or a clearly separate block after the story, and build that part by the Use rules in the brand's colours and fonts. A single field and button at the end, like an email sign-up, can stay on the Show page and takes the Show button styles.
+The family is the look. Any job can take any family: a dashboard can be Cinematic, a brand site can be Luminous.
 
-## Building a page
+| Family | Feel | Fits | Read |
+| --- | --- | --- | --- |
+| **Cinematic** | Heavy, confident, media-led. Dark grounds, glass over pictures, slow weighty motion | Machines, vehicles, places, engineering, defence, energy, film | `families/cinematic.md` |
+| **Editorial** | Crafted and human. Paper and ink, a speaking serif, hand-drawn marks and line drawings | Writing, books, culture, magazines, studios, ideas, schools | `families/editorial.md` |
+| **Bold** | Loud, funny and physical. Saturated colour, big display type with a script on top, objects that drop and pop | Food and drink, kids, games, sport, celebrations, consumer products | `families/bold.md` |
+| **Luminous** | Soft, bright and modern. Colour glowing inside cards, frosted glass, springy touch | Health, money, assistants, wellbeing, phones, consumer apps | `families/luminous.md` |
+| **Plain** | Quiet and exact. Grey interface, colour only in content, motion only as feedback | Work tools, settings, admin, calculators, docs | `families/plain.md` |
 
-1. Do the brief, sort the page and mark `data-kind`.
-2. Start from the matching file in `assets/templates/` if there is one.
-3. Set the tokens: type pair, tone steps, up to three meaning colours. See `references/shared/type-and-colour.md`. On a Show page, use the brand's own colours and fonts when it has them.
-4. Decide whether headings need a contrast move. Most do not.
-5. Make images with `scripts/collage.py` if the page has any. See `references/shared/images.md`.
-6. Add only the controls and motion your side allows. Check `references/shared/craft.md` before adding any animation. Write every label and message by `references/shared/writing.md`.
-7. Run `python scripts/check.py page.html` and fix what it finds. Then look at the page yourself at desktop and phone width.
-8. Run `node scripts/shoot.mjs page.html` to screenshot desktop and phone in light and dark, and to catch script errors and sideways scrolling. On Show pages add `--scroll`, since a full-page shot cannot show pinned sections. Look at the screenshots.
-9. For sims, tools and anything else interactive, use every control and finish every task in a real browser, and check the numbers by hand. For Show pages, scroll the whole page slowly and quickly, and check every section at laptop and wide sizes. The scripts cannot tell you that something is wrong.
+How to choose:
 
-**Size the effort to the job.** A quick Use artifact skips steps 4 and 5 and goes straight to a clean result. Do not pull in the motion kit, collages or a design discussion for a small calculator.
+- **Tools that compute or teach are Plain.** Calculators, engineering and FRC tools, lessons and physics explainers stay Plain, even when the user asks for it to "look cool" and even when the subject is a machine. Cinematic's "engineering" means Show pages and monitoring dashboards, not calculators. Make a Plain tool exciting with its content: a live, to-scale drawing of the mechanism that moves with the inputs, a huge answer, a chart that tells the story (`use/tool.md`).
+- **The subject and audience first.** Who is it for and what do they feel about the subject? Breakfast eggs for families want Bold; a blood test wants Luminous; a heavy machine wants Cinematic.
+- **The user's references second.** If they showed sites they love, match the family of those sites.
+- **When two fit,** pick the one that makes the subject more itself, and offer the other as an alternative in the playback.
+- **New projects with a brand:** show the same opening screen in two or three families and let the user pick. Keep that choice for the project.
+- **A brand's own identity wins.** Its colours, fonts and voice go into the family's structure. See `show/brand.md`.
 
-**New projects:** on a real project with its own brand, show a small sample of each contrast move, plus plain headings with none, and let the user pick. Keep that choice for the rest of the project.
+Mark it: `<html data-kind="show" data-family="bold">`.
+
+**Two families in one project** is fine: one main family for the brand, and one for the app side, like a Bold site with a Luminous app. One page always keeps one family. A Use part on a Show page keeps the page's family and takes Use structure.
+
+**None fits?** Write a new family sheet with `references/extract.md` and `families/_format.md`, then carry on.
+
+## Never mix structure
+
+The job decides structure, so these hold in every family:
+
+- **A Use page never gets:** sheet stacks, scroll-pinned story beats, letter-by-letter headline reveals, smooth wheel scrolling, a loader before the content, or full-bleed hero media that pushes the work below the fold.
+- **A Show page never gets:** dense data rows, tabs or segmented pickers as the main content, stat-tile dashboards, status banners, or a narrow article column for the main story.
+- **When a Show page needs a Use part,** like a spec table, an order form or a calculator, give it its own page or a clearly separate block after the story, built by the Use rules in the same family. Mark that block's section with `data-use-part` so `check.py` holds it to Use rules (quiet controls, short transitions) while the rest of the page is checked as Show. A single field and button at the end, like an email sign-up, can stay on the Show page.
 
 ## Every pattern is optional
 
-The patterns here came from specific pages where they worked. They show what good looks like. They are not a checklist.
+The families and moves came from specific pages where they worked. They show what good looks like. They are not a checklist.
 
-Use a pattern only when the content calls for it, and treat a plain page as a good result. Before adding one, ask what it does for the visitor. If the answer is "it looks cool" and they will see it often, leave it out.
+Use a move only when the content calls for it, and treat a calm page as a good result. Before adding one, ask what it does for the visitor. If the answer is "it looks cool" and they will see it often, leave it out. A page gets at most three signature moves and one set piece.
 
-## Decisions for both sides
+## Decisions for every family
 
-- **Sentence case by default.** Uppercase only on Show pills.
-- **One voice per project.** Serif speaks and sans works, and they never mix inside one element. Heavy sans is the option for louder brands. A brand's own fonts win.
-- **At most one contrast move.** Most headings need none. When one helps, set one word in the other typeface, or a handwritten face for an informal brand, once per heading.
-- **Rounded everywhere.**
-- **One bright button per view.** Rank comes from brightness alone, so one main action can stand out.
 - **Sizes come from the steps.** Space, font size and timing use the tokens, never one-off values.
-- **Motion is tied to the visitor.** It follows a press or the scroll position and stops when they stop.
+- **Motion is tied to the visitor.** It follows a press, a drag or the scroll position and stops when they stop. Ambient loops are allowed only on small details inside a drawing or a glow, slow and quiet, like steam over a cup.
+- **One main action per view,** and it is the brightest thing in that view.
+- **Contrast always passes:** 4.5:1 for body text, 3:1 for large text, checked on the brightest part of any picture or glow behind it.
+- **Reduced motion is respected:** with it on, the page still reads top to bottom and every number shows its final value.
+- **Real content.** Real numbers from the user or a source, never invented specs. Real pictures, found or made with `references/shared/images.md`, never empty gradient placeholders.
 
-## Decisions for Use pages
+## Banned in every family
 
-- **The interface never takes colour.** Content, images and data do. A background only moves in answer to something the user did.
-- **Quiet buttons on solid surfaces.** Grey, no border, shadow or gradient.
-- **One selection style.** The chosen item gets a rounded fill one step lighter, on tabs, menus, lists and search alike.
-- **Status colours say one thing each.** Red is delete or error, green is done, yellow is check this. Pale tint to inform, solid fill only on the button that confirms a delete. See `references/shared/type-and-colour.md`.
-- **Depth comes from tone.** Step through the surface colours before reaching for a shadow. Only things that float above content, like menus, get one.
-
-## Decisions for Show pages
-
-- **The surface decides the button, and pills stay pills.** Over media and dark sections, light and ghost pills. On light sections, solid and glass pills. Never a grey quiet button, so the page keeps one voice.
-- **One bold thing per screen.** The image or the headline, not both shouting.
-- **Media carries the page.** Without strong images or video, a calm page with strong type beats empty gradients.
-
-## Banned on both
-
-These read as AI-generated, because they are decoration pretending to be information.
+These read as AI-generated, because they are decoration pretending to be information. No family overrides them.
 
 - Em dashes. Use a comma, a colon or a new sentence.
-- Small titles above headings, like "PLATFORM RATIONALE". Start with the heading.
-- Highlight blocks behind heading words, whether solid, white or gradient. They look stuck on.
-- Tiny numbered labels, unless the order really matters.
+- Small titles above headings, like "PLATFORM RATIONALE" or "RUNWAY AT CURRENT BURN". Start with the heading. A label inside a card that names the card's number is fine in sentence case, like "Runway at current burn", in normal type.
 - Spaced-out mono labels and fake technical readouts, like "TRACK LOCK" or map coordinates used as decoration.
-- Pulsing status dots when nothing is happening.
-- Blinking cursors on text nobody can type in.
+- Tiny numbered labels, unless the order really matters.
+- Highlight blocks behind heading words, whether solid, white or gradient. Hand-drawn underlines, circles and arrows are a different thing and are allowed where the family says so.
+- Pulsing status dots when nothing is happening, and blinking cursors on text nobody can type in.
 - Scrolling that keeps moving after the user stops.
 - A green yes button next to a red no button.
 - Disabled buttons. Keep them live and explain on press.
-- `opacity` on text to make it softer. Use `--ink-soft`.
+- `opacity` on text to make it softer. Use the soft ink token.
 - Title Case on buttons, and the words "successfully", "please" and "click here".
 
 ## What is in here
 
 | Path | Use |
 | --- | --- |
-| `references/brief.md` | The questions to ask before starting. Read first, every time. |
-| `references/shared/` | Type and colour, writing, craft and timing, images. Both sides read these. |
-| `references/use/` | `tool.md` and `read.md`. Use pages only. |
-| `references/show/` | `stage.md`, `art-direction.md`, `brand.md` and `motion.md`. Show pages only. |
-| `assets/tokens.css` | Shared fonts, colours and radii. Always start here. |
-| `assets/controls.css` | Use parts: quiet buttons, selection, dropdowns, inputs, status, rows, sliders, readouts, lesson parts, sign-in shell, reading parts. |
-| `assets/menu.js` | Keyboard, focus and placement for `.drop` menus. Use pages. |
-| `assets/editor.css`, `editor.js` | Editor parts, modelled on Claude's own tools: outline rail, floating dock with popovers and prompt bar, tooltips with shortcut keys, hover handles on tables, the bar over selected text, small menus. Use pages. |
-| `assets/sketch.js` | Redraws any SVG as a hand-drawn sketch. |
-| `assets/decision.css`, `decision.js` | A decision dialog whose frame previews the outcome of the choice under the pointer, with live code rows. Use pages. |
-| `assets/motion/motion.css`, `motion.js` | Show parts: sheets, reveals, parallax, beats, letters, glass pills, glass panels, cards. |
-| `assets/show.css`, `show.js` | Show parts: brand layer, nav and pill nav, openings, statement, product sequence, pill switcher, studio stage, spec strip, compare sheet, card carousel, atmosphere band, mosaic, rows, chapters, closing, footer. |
-| `assets/motion/demo.html` | Working example of every motion pattern. Read it to see the markup. |
-| `assets/templates/` | Starting files for a tool, an editor, a decision dialog, an article, a lesson and a Show page. Copy one instead of starting from nothing. |
-| `assets/originals/` | Exact code from the TTM site the Show patterns came from. Check it when a pattern needs to match precisely. Its colours and fonts stay out. |
-| `assets/image-examples/overview.png` | What the image tool can produce. |
-| `scripts/collage.py` | Cut-outs, tints and backing shapes for images. |
-| `scripts/ground.py` | Puts a render on white onto the page's ground colour with no visible box, or cuts it out with `--transparent`. |
-| `scripts/check.py` | Scans a page for the banned list, weak contrast in its tokens and brand layer, and banned words. |
-| `scripts/shoot.mjs` | Screenshots a page at desktop and phone in light and dark, and reports script errors and sideways scrolling. `--scroll` adds a shot per screen of scrolling. Needs Node 22 and Chrome. |
+| `references/brief.md` | Questions before starting. Read first, every time. |
+| `references/method.md` | From subject to direction: material, family, moves, set piece. |
+| `references/extract.md` | Learning a style from references the user brings. |
+| `references/judge.md` | Checking your own work: scripts, screenshots, motion frames, the family checklist. |
+| `references/moves.md` | The moves library, grouped by what each move does, with the families it suits and how to build it. |
+| `references/families/` | One sheet per family, plus `_format.md` for writing a new one. |
+| `references/shared/` | Type and colour, writing, craft and timing, images and assets. Every page reads these. |
+| `references/use/`, `references/show/` | Structure for each job and shape. |
+| `assets/tokens.css` | The shared token structure. Always start here. |
+| `assets/families/*.css` | Each family's token values and component looks. Load the one you chose after `tokens.css`. |
+| `assets/moves/moves.css`, `moves.js` | Working code for the moves: shaped edges, drawn lines and marks, rolling numbers, light sweeps, glows that follow the pointer, cycling words, dot charts, the floating tab bar, sheets, springs. |
+| `assets/controls.css`, `menu.js`, `editor.*`, `decision.*`, `sketch.js` | Use parts: buttons, inputs, menus, editors, decision dialogs, hand-drawn SVG. |
+| `assets/motion/`, `assets/show.css`, `show.js` | Show parts: sheets, reveals, parallax, pills, nav, openings, product sequence, carousel, footer. |
+| `assets/templates/` | Starting files for each shape. Copy one instead of starting from nothing. |
+| `examples/` | Worked demo pages, one or more per family, each with `why.md` explaining every choice. Open them and screenshot them before building in that family. |
+| `assets/originals/` | Exact code from the TTM site. Its colours and fonts stay out. |
+| `scripts/check.py` | Scans a page for the bans, contrast, family fit and job mixing. |
+| `scripts/shoot.mjs` | Screenshots desktop and phone, light and dark; `--scroll` adds a shot per screen, `--frames` records a motion frame strip, `--steps` shoots each step of stories, tabs or carousels. |
+| `scripts/find_images.py` | Finds and downloads openly licensed photos, writes the credits and a contact sheet to look at. |
+| `scripts/cutout.py` | Cuts an object out of a photo by its colour or a box, for things that drop and float. |
+| `scripts/collage.py`, `ground.py` | Cut-outs, tints, backing shapes, renders onto the page's ground. |
 
 For a single-file artifact, paste only the CSS and JS the page uses into the file, since artifacts cannot link to these files.
+
+If a private `references/library/` folder exists in the installed copy, it holds the user's own reference screenshots and frame sheets. Look at them when working in the matching family, to compare your result, never to copy logos, mascots or layouts.

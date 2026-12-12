@@ -2,13 +2,22 @@
 
 For anything people operate: apps, settings, forms, sign-in, dashboards, calculators and small visual tools. The interface should disappear so the work is what you see.
 
+The structure below holds in every family; the look comes from the family. Most tools are **Plain** (`examples/plain-calculator/`). A monitoring dashboard can be **Cinematic**: a map or footage as the ground, glass panels, huge thin numbers, one signal colour (`examples/windfarm-ops/`, the `.c-*` parts). A phone app has its own file, `app.md`. Calculators, physics lessons and FRC tools stay Plain, also when the user asks for it to look cool.
+
+**When a tool should look exciting,** the excitement comes from the content, never from a family's effects:
+
+- A live, to-scale drawing of the thing being calculated (the arm, the gearbox, the robot from the side) that redraws as the inputs change. Faint copies at fixed time steps show motion; a "Play" button runs it at real speed.
+- The answer set huge, with its unit small, and one honest verdict in words ("Holds with 30% to spare").
+- One accent colour for the answer and one warning colour that appears only when something fails.
+- A chart that shows how the answer changes across the range, labelled in place.
+
 ## The look
 
 - Build depth from `--surface-0` to `--surface-3`, not shadows or borders.
 - Use serif for the page title only. Everything you operate is sans.
 - Keep buttons sentence case with no border, shadow or gradient.
 - Allow one `q-btn--main` per view. Every other button stays grey.
-- Use `.picks` and `.pick` for all selection: tabs, sidebars, menus, lists, segmented toggles. Mark the chosen one with `aria-selected`, `aria-current` or `aria-checked`.
+- Use `.picks` and `.pick` for all selection: tabs, sidebars, menus, lists, segmented toggles. Where the family file gives its own control parts (Cinematic's `.c-tabs`, Luminous's chips), use those instead; the family decides the look, this file the structure. Mark the chosen one with `aria-selected`, `aria-current` or `aria-checked`.
 - Keep colour for meaning in the content, such as a chart series or a warning. A provider logo on a sign-in button works because it is the only colour on screen.
 - Nest radii: `--radius-shell` outside, `--radius-control` inside.
 
@@ -91,6 +100,20 @@ For tools people write or draw in: documents, boards, diagrams, editable tables.
 **Menus anywhere.** `ttmEditor.menu(button, items)` opens the same small menu from any button: items, `'sep'` for a divider, and `danger: true` for the red last item.
 
 Hide these parts on a page people only read. They belong to editing.
+
+## Control-room dashboards
+
+A dashboard over a map or a picture of the real place (a wind farm, a fleet, a rail line) can look like a product shot or like a spreadsheet with a background. What makes the difference:
+
+- **The place is the ground.** A real aerial or satellite picture fills the screen, shifted so the things being watched sit in the open part beside the cards, not under them. Draw the units, lines and routes as SVG on top, in the picture's own coordinates, so they stay attached when it zooms.
+- **Two materials.** A column of solid cards on one side holds the work (filters, totals, the chart, a grid of units). Glass appears only over the picture: the title, a card floating beside the selected unit, zoom buttons, a timetable, a small credit note.
+- **Every card has a drawing.** A line drawing of the unit, a tiny map of where it is, a tick timeline of its day. Cards with only numbers look generated.
+- **The selected thing has a card attached to it,** positioned from the unit's real place on screen (`getScreenCTM`), so picking a unit in the list and on the map are the same act.
+- **Layer chips** switch groups of the map on and off (cables, vessels, wind), and a few round glass buttons zoom.
+- **Charts at their real width.** Draw them with the container's measured width (`ResizeObserver`) rather than stretching a fixed SVG, so lines and labels stay crisp.
+- **Real numbers and plain labels,** one signal colour for what needs attention, and the usual Use limits: transitions of 300ms or less, no scroll effects.
+
+Example: `examples/windfarm-ops/`.
 
 ## Sign-in
 

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-kind="show" data-family="none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moves kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Caveat+Brush&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&family=Geist:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="moves.css">
+<style>
+  body { margin: 0; font: 16px/1.5 Manrope, system-ui, sans-serif; color: #22211e; background: #f4f3ee; }
+  section { padding: 96px 6vw; }
+  h2 { font: 400 clamp(2.4rem, 5vw, 4rem)/1.05 'Instrument Serif', serif; margin: 0 0 24px; }
+  p { max-width: 40rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .yolk { background: #f4b30c; color: #1a1200; }
+  .cream { background: #fbf9f1; color: #1a1200; }
+  .night { background: #0e0e10; color: #f1efea; }
+  .caps { font: 800 clamp(3.5rem, 10vw, 8rem)/0.86 'Big Shoulders Display', sans-serif; text-transform: uppercase; margin: 0; }
+  .script { font: 400 clamp(2.2rem, 5vw, 4rem)/1 'Caveat Brush', cursive; transform: rotate(-6deg); margin: -0.5em 0 0 12%; color: #1a1200; }
+  .card { width: 300px; height: 190px; border-radius: 28px; color: #fff; padding: 22px; box-sizing: border-box; font-family: Geist, sans-serif; }
+  .card b { display: block; font: 300 56px/1 Geist, sans-serif; margin-top: 30px; }
+  .story-box { width: 340px; height: 560px; border-radius: 28px; color: #fff; font-family: Geist, sans-serif; }
+  .m-story { display: grid; place-content: center; text-align: center; padding: 30px; }
+  .m-story .big { font: 800 96px/0.9 'Big Shoulders Display', sans-serif; }
+  .phone { width: 360px; border-radius: 40px; background: #f3f4f6; padding: 24px; font-family: Geist, sans-serif; position: relative; }
+  .pill { border: 0; border-radius: 999px; padding: 14px 22px; background: #111317; color: #fff; font: 500 15px Geist, sans-serif; cursor: pointer; }
+  .m-sheet { background: #fff; padding: 28px; font-family: Geist, sans-serif; }
+  .player { width: 320px; padding: 18px; border-radius: 30px; background: #17191e; color: #f2f3f5; font-family: Geist, sans-serif; }
+  .player { --ug-inset: 34% -8% -12%; --ug-blur: 44px; --ug-strength: .9; }
+  .player__art { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+  .player h3 { margin: 18px 0 2px; font: 500 19px Geist, sans-serif; }
+  .player p { margin: 0 0 16px; color: #9aa0aa; font-size: 14px; }
+  .player .m-comet { --comet: var(--ug-solid, #f5862e); --comet-track: rgba(255,255,255,.12); }
+  .player__btns { display: flex; gap: 10px; margin-top: 18px; }
+  .player__btns button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,.08); color: inherit; font: 500 14px Geist, sans-serif; cursor: pointer; }
+  .player__btns button:hover { background: rgba(255,255,255,.14); }
+  svg.sketch { width: 180px; height: 180px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+</style>
+</head>
+<body class="m-scene">
+
+<section class="cream">
+  <h2>Shaped edges, script over caps, tags</h2>
+  <p class="caps">A fresh look</p>
+  <p class="script" data-write>at an old favourite</p>
+  <div class="row" style="margin-top:40px;font:600 15px Manrope">
+    <span class="m-tag" data-tilt="auto">Calcium</span><span class="m-tag" data-tilt="auto">Iron</span><span class="m-tag m-tag--pill" data-tilt="auto">Vitamin D</span><span class="m-tag" data-tilt="auto">Zinc</span>
+  </div>
+</section>
+<section class="yolk" data-edge="wave"><h2>Wave edge</h2><p>The edge above is drawn in this section's colour.</p></section>
+<section class="cream" data-edge="drip"><h2>Drip edge</h2></section>
+<section class="night" data-edge="torn"><h2>Torn edge, word swap, hand marks</h2>
+  <h2>Made for <span data-cycle="curious|careful|restless" data-cycle-colors="#E0533F|#8E5BD9|#4F9A68">curious</span> readers</h2>
+  <p style="font:400 2.2rem/1.2 'Instrument Serif'">Plenty of shops sell books. <i class="m-mark" data-mark="wavy" data-pen="#E0533F">We read them.</i> And we <span class="m-mark" data-mark="circle" data-pen="#4F9A68">argue about them</span>.</p>
+  <svg class="sketch" viewBox="0 0 120 120" data-draw="0">
+    <path d="M30 60 h52 v34 a12 12 0 0 1 -12 12 h-28 a12 12 0 0 1 -12 -12z"/><path d="M82 68 h8 a9 9 0 0 1 0 18 h-8"/>
+    <path class="m-breathe" d="M44 50 c-6 -8 6 -12 0 -22"/><path class="m-breathe m-breathe--2" d="M58 50 c-6 -8 6 -12 0 -22"/>
+  </svg>
+</section>
+<section class="cream" data-edge="brush">
+  <h2>Glow cards and touch light</h2>
+  <div class="row">
+    <div class="card m-touchlight" data-glow="ember" data-shape="cells" data-base="#E8412C">Complete blood count<b data-count="72" data-suffix=" /100">0</b></div>
+    <div class="card m-touchlight" data-glow="ocean" data-shape="blobs" data-base="#1C5FD4">Iron and vitamins</div>
+    <div class="card" data-glow="violet" data-shape="mist" data-base="#2A1F6B">Night mist</div>
+  </div>
+</section>
+<section class="cream">
+  <h2>Dot charts, comet, orb</h2>
+  <div class="row">
+    <div style="width:280px" data-dots="bars" data-values="3,5,2,7,6,8,4,9,6,7,3,5,8,6" data-color="#5B3FD0"></div>
+    <div style="width:200px" data-dots="spiral" data-total="120" data-values="14" data-label="14 months of runway"></div>
+    <div style="width:220px" data-dots="arc" data-total="36" data-values="14"></div>
+    <div style="width:240px"><div class="m-comet" style="--value:.62"></div></div>
+    <span class="m-orb is-active" style="--orb:40px"></span>
+  </div>
+</section>
+<section class="night">
+  <h2>Underglow from the picture</h2>
+  <p>The glow under the cover takes its two strongest colours from the picture, and slides to the new ones when the track changes. The progress bar picks up the same colour.</p>
+  <div class="row" style="margin-top:56px">
+    <div class="player m-underglow" id="player" data-underglow="#cover">
+      <img id="cover" class="player__art" src="../../examples/ember-sauce/img/chilli-pile.jpg" alt="">
+      <h3 id="track">Red harvest</h3>
+      <p id="artist">The Pickers</p>
+      <div class="m-comet" style="--value:.38"></div>
+      <div class="player__btns"><button data-t="0">Red</button><button data-t="1">Dusk</button><button data-t="2">Sea</button></div>
+    </div>
+  </div>
+</section>
+<section class="cream">
+  <h2>Stories with a rolling number</h2>
+  <div class="row">
+    <div class="m-stories story-box" data-auto="6000">
+      <div class="m-story m-follow" id="s1" style="--from-base:#0a1416;--to-base:#2a0b06;--from-glow:#0b2a30;--to-glow:#e0502a">
+        <div class="big m-sweep" data-count="1339" data-follow="#s1" data-duration="1600" style="--sweep-color:#ff7a3c;color:#ff7a3c">0</div>
+        <div style="font:800 34px/1 'Big Shoulders Display'">puzzles solved</div>
+        <p data-reveal style="--m-delay:1.4s">Top 10% of solvers. Tell everyone you know.</p>
+      </div>
+      <div class="m-story" style="background:#2a1c00">
+        <div class="big" data-count="317" style="color:#f2b705">0</div>
+        <div data-stagger style="display:grid;gap:8px;margin-top:20px;text-align:left">
+          <div style="background:rgba(255,255,255,.08);padding:12px 16px;border-radius:12px">Blitz 317</div>
+          <div style="background:rgba(255,255,255,.08);padding:12px 16px;border-radius:12px">Rapid 44</div>
+          <div style="background:rgba(255,255,255,.08);padding:12px 16px;border-radius:12px">Bullet 1</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:300px;position:relative;width:420px">
+      <div data-drop data-sparkle="5" style="position:absolute;left:40px;bottom:0;width:70px;height:90px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#f3c99b,#c8854a 70%);--roll-x:-80px;--roll-deg:-120deg"></div>
+      <div data-drop style="position:absolute;left:180px;bottom:0;width:70px;height:90px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#f3c99b,#c8854a 70%);--m-delay:.15s;--roll-x:60px;--roll-deg:90deg"></div>
+      <div data-drop style="position:absolute;left:300px;bottom:0;width:70px;height:90px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#f3c99b,#c8854a 70%);--m-delay:.3s"></div>
+    </div>
+  </div>
+</section>
+<section class="cream">
+  <h2>Tab bar, press, sheet, typed placeholder</h2>
+  <div class="phone">
+    <input data-type-placeholder="A booking page for my bike shop|A menu for a ramen bar" style="width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:14px 18px;font:15px Geist;background:#fff">
+    <p><button class="pill m-press" data-sheet-open="sheet1">Open the sheet</button></p>
+    <nav class="m-tabbar m-glass"><button aria-selected="true">Home</button><button>Energy</button><button>Rooms</button><button>Me</button></nav>
+  </div>
+</section>
+<div class="m-sheet" id="sheet1" hidden><h3 style="margin-top:0">Confirm it's you</h3><p>You need a trusted device to continue.</p><button class="pill" data-sheet-close>Done</button></div>
+<script src="moves.js"></script>
+<script>
+{
+  const tracks = [
+    ['../../examples/ember-sauce/img/chilli-pile.jpg', 'Red harvest', 'The Pickers'],
+    ['../../examples/foil-ferry/img/dusk.jpg', 'Last crossing', 'Harbour Lights'],
+    ['../../examples/windfarm-ops/img/sea.jpg', 'North Bank', 'Slow Tide'],
+  ];
+  document.querySelectorAll('.player__btns button').forEach((b) => b.addEventListener('click', () => {
+    const [src, t, a] = tracks[+b.dataset.t];
+    document.getElementById('cover').src = src; document.getElementById('track').textContent = t; document.getElementById('artist').textContent = a;
+  }));
+}
+</script>
+</body>
+</html>

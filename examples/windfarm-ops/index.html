@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" data-kind="use" data-family="cinematic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Bank wind farm. Live map.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Inter+Tight:wght@200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/families/cinematic.css">
+<style>
+  /* An operations screen for an offshore wind farm, in the manner of the best control-room
+     work: a real satellite picture of the estuary as the ground, darkened and drained of most
+     of its colour; a column of solid dark cards; glass only for what floats on the map; light
+     thin numbers with the decimals dimmed; machines as line drawings; small calm type;
+     one orange for anything off plan. Everything is sample data. */
+  :root {
+    color-scheme: dark;
+    --bg: #090a0c; --card: #121316; --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.12);
+    --ink: #e8e9eb; --soft: #8c9098; --dim: #63676e;
+    --ok: #47c389; --off: #f0a03c;
+    --glass: rgba(28, 30, 34, 0.55);
+    --r: 18px; --gap: 10px; --side: min(540px, 40vw);
+    --sans: 'Inter', system-ui, sans-serif; --title: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 13px/1.45 var(--sans); font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+
+  .app { position: relative; height: 100dvh; display: grid; grid-template-columns: var(--side) 1fr; grid-template-rows: 64px 1fr; }
+
+  /* the ground: the estuary from space */
+  .map { position: absolute; inset: 0; overflow: hidden; background: #0d1012; }
+  /* the picture slides right so the Essex coast and the farm sit beside the cards, not under them */
+  .map__layer { position: absolute; inset: 0; transform: translateX(var(--shift, 26%)) scale(var(--z, 1)); transform-origin: 32% 30%; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .map__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: saturate(0.5) brightness(0.52) contrast(1.18); }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .map::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(9, 10, 12, 0.94) 0, rgba(9, 10, 12, 0.6) 30%, transparent 52%), linear-gradient(0deg, rgba(9, 10, 12, 0.7), transparent 30%); }
+  .map g { transition: opacity 0.2s; }
+
+  .cable { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .cable--export { stroke-dasharray: 5 5; stroke-width: 1.6; }
+  .track { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-dasharray: 2 4; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .tb { cursor: pointer; }
+  .tb .dot { fill: #f4f5f6; stroke: rgba(9, 10, 12, 0.6); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .tb.is-stop .dot { fill: #6b6f76; }
+  .tb.is-off .dot { fill: var(--off); }
+  .tb .hit { fill: transparent; }
+  .tb .ring { fill: none; stroke: #fff; stroke-width: 1; opacity: 0; vector-effect: non-scaling-stroke; }
+  .tb .halo { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.7); stroke-dasharray: 2 3; stroke-width: 1; opacity: 0; vector-effect: non-scaling-stroke; }
+  .tb:hover .ring, .tb:focus-visible .ring { opacity: 0.8; }
+  .tb[aria-pressed='true'] .halo, .tb[aria-pressed='true'] .ring { opacity: 1; }
+  .tb:focus { outline: none; }
+  .pin circle { fill: #f4f5f6; }
+  .pin path { fill: none; stroke: #16171a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* top bar */
+  .top { grid-column: 1 / -1; position: relative; z-index: 3; display: flex; align-items: center; gap: 22px; padding: 0 20px; }
+  .logo { width: 30px; height: 30px; flex: none; }
+  .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav button { flex: none; appearance: none; border: 0; background: none; padding: 9px 15px; border-radius: 999px; color: var(--soft); cursor: pointer; white-space: nowrap; font-size: 13px; transition: color 0.15s, background-color 0.15s; }
+  .nav button:hover { color: var(--ink); }
+  .nav button[aria-current='page'] { background: rgba(255, 255, 255, 0.1); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .top__right { margin-left: auto; display: flex; align-items: center; gap: 14px; color: var(--soft); white-space: nowrap; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #3a3d44, #22252a); display: grid; place-items: center; font-size: 12px; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+
+  /* left column of solid cards */
+  .side { position: relative; z-index: 2; overflow-y: auto; padding: 4px 10px 16px 16px; display: grid; gap: var(--gap); align-content: start; scrollbar-width: thin; scrollbar-color: #2a2c31 transparent; }
+  .card { background: var(--card); border-radius: var(--r); padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--line); position: relative; }
+  .card h2 { margin: 0; font: 400 14px/1.3 var(--sans); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .go { width: 22px; height: 22px; display: grid; place-items: center; color: var(--soft); border-radius: 50%; border: 0; background: none; cursor: pointer; padding: 0; }
+  .go:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+  .go svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+  .sub { color: var(--dim); font-size: 12px; }
+
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  .chip { appearance: none; border: 0; cursor: pointer; background: var(--card); color: var(--soft); border-radius: 999px; padding: 11px 8px; box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; transition: color 0.15s, box-shadow 0.15s; }
+  .chip b { font-weight: 400; color: var(--ink); margin-right: 4px; }
+  .chip[aria-pressed='false'], .chip[aria-pressed='false'] b { color: var(--dim); }
+  .chip:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .status { display: grid; grid-template-columns: 1fr auto; align-items: end; min-height: 92px; }
+  .status svg { width: 16px; height: 16px; display: block; margin-bottom: 12px; }
+  .status span { font-size: 14px; }
+  .status b { font: 300 34px/1 var(--title); letter-spacing: -0.02em; }
+
+  .bignum { font: 300 46px/1 var(--title); letter-spacing: -0.03em; margin: 16px 0 4px; }
+  .bignum i { font-style: normal; color: var(--dim); }
+  .bignum small { font: 400 12px var(--sans); color: var(--soft); margin-left: 4px; letter-spacing: 0; }
+  .target { display: flex; justify-content: space-between; color: var(--dim); font-size: 12px; margin: 10px 0 4px; }
+  .chart { display: block; width: 100%; height: 170px; overflow: visible; }
+  .chart text { font: 400 12px var(--sans); fill: var(--dim); }
+  .ranges { position: absolute; right: 50px; top: 13px; display: flex; gap: 2px; }
+  .ranges button { appearance: none; border: 0; background: none; color: var(--dim); cursor: pointer; padding: 4px 9px; border-radius: 999px; font-size: 12px; }
+  .ranges button[aria-selected='true'] { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+
+  /* turbine cards: the machine drawn like the vehicles on a fleet screen */
+  .units { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .unit { padding: 14px 14px 12px; cursor: pointer; overflow: hidden; transition: box-shadow 0.2s; }
+  .unit:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
+  .unit[aria-pressed='true'] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+  .unit[aria-pressed='true']::before { content: ''; position: absolute; inset: 0 0 45% 0; background: url(img/estuary.jpg) 70% 30% / 420% auto; opacity: 0.3; filter: saturate(0.4); -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); pointer-events: none; }
+  .unit > * { position: relative; }
+  .unit h3 { margin: 0; font: 400 14px var(--sans); display: flex; justify-content: space-between; }
+  .unit .when { color: var(--dim); font-size: 12px; }
+  .nacelle { display: block; width: 100%; height: 66px; margin: 10px 0 8px; }
+  .nacelle .ln { fill: none; stroke: #b9bcc2; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+  .nacelle .ln2 { fill: none; stroke: #6e727a; stroke-width: 1; }
+  .nacelle .badge { fill: #2a2c31; stroke: #8c9098; stroke-width: 1; }
+  .nacelle text { font: 500 10px var(--sans); fill: var(--ink); text-anchor: middle; }
+  .unit.is-off .nacelle .hot { stroke: var(--off); }
+  .meta { display: flex; align-items: center; gap: 10px; color: var(--soft); font-size: 12px; }
+  .pill { padding: 3px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(71, 195, 137, 0.45); color: var(--ok); }
+  .pill.is-off { box-shadow: inset 0 0 0 1px rgba(240, 160, 60, 0.5); color: var(--off); }
+  .pill.is-stop { box-shadow: inset 0 0 0 1px var(--line-2); color: var(--soft); }
+  .meta .sig { margin-left: auto; display: flex; gap: 8px; }
+  .meta svg { width: 12px; height: 12px; vertical-align: -2px; margin-right: 3px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+  .mini { display: block; width: 100%; height: 92px; margin: 10px 0 6px; }
+  .mini .grid { stroke: rgba(255, 255, 255, 0.05); }
+  .mini .route { fill: none; stroke: #c9ccd1; stroke-width: 1.2; }
+  .mini .depth { fill: none; stroke: rgba(255, 255, 255, 0.09); }
+  .mini text { font: 400 12px var(--sans); fill: var(--dim); }
+  .tl { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; color: var(--dim); font-size: 12px; }
+  .tl .ticks { height: 14px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 5px); border-radius: 2px; position: relative; }
+  .tl .ticks i { position: absolute; top: -3px; width: 8px; height: 20px; border-radius: 3px; background: #d7d9dd; left: calc(var(--at) * 100% - 4px); }
+
+  /* what floats over the map */
+  .title { position: absolute; z-index: 2; left: calc(var(--side) + 32px); top: 84px; }
+  .title h1 { margin: 0 0 14px; font: 300 clamp(34px, 3.2vw, 48px)/1 var(--title); letter-spacing: -0.03em; }
+  .title .row { display: flex; gap: 8px; }
+  .gbtn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--glass); color: var(--ink); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); transition: background-color 0.15s; }
+  .gbtn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .gbtn:hover { background: rgba(48, 50, 55, 0.7); }
+
+  .float { position: absolute; z-index: 2; width: 172px; padding: 14px 14px 12px; border-radius: 16px; background: rgba(36, 38, 42, 0.5); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 20px 40px -20px rgba(0, 0, 0, 0.6); pointer-events: none; transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), top 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .float h3 { margin: 0; font: 400 13.5px var(--sans); display: flex; justify-content: space-between; }
+  .float .sub { margin-top: 2px; }
+  .float b { display: block; font: 300 30px/1 var(--title); letter-spacing: -0.02em; margin-top: 18px; }
+  .float b i { font-style: normal; color: var(--dim); font-size: 0.7em; }
+
+  .zoom { position: absolute; z-index: 2; left: calc(var(--side) + 32px); bottom: 300px; display: flex; gap: 10px; }
+  .zoom .gbtn { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+
+  .bottom { position: absolute; z-index: 2; left: calc(var(--side) + 24px); right: 16px; bottom: 16px; display: grid; grid-template-columns: 1fr 230px; gap: var(--gap); }
+  .bottom .card { background: rgba(18, 19, 22, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .avail { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 12px; }
+  .avail b { font: 300 40px/1 var(--title); letter-spacing: -0.03em; }
+  .avail b i { font-style: normal; color: var(--dim); }
+  .avail span { color: var(--soft); font-size: 12px; }
+  .strings { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .strings th { font-weight: 400; color: var(--dim); text-align: center; padding: 0 0 8px; }
+  .strings th:first-child { text-align: left; }
+  .strings td { padding: 7px 0; border-top: 1px solid var(--line); text-align: center; color: var(--soft); white-space: nowrap; }
+  .strings td:first-child { text-align: left; color: var(--ink); }
+  .strings td.k { color: #3c3f45; letter-spacing: 2px; font-size: 12px; }
+  .strings td.off { color: var(--off); }
+  .strings .tag { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 12px; margin-right: 8px; color: var(--soft); }
+  .wind b { display: block; font: 300 40px/1 var(--title); letter-spacing: -0.03em; margin: 14px 0 4px; }
+  .wind b i { font-style: normal; color: var(--dim); }
+  .wind b small { font: 400 12px var(--sans); color: var(--soft); letter-spacing: 0; margin-left: 4px; }
+  .compass { display: block; width: 100%; height: 96px; margin-top: 8px; }
+  .compass text { font: 400 12px var(--sans); fill: var(--dim); text-anchor: middle; }
+  .note { position: absolute; z-index: 2; right: 18px; top: 76px; margin: 0; color: var(--dim); font-size: 12px; text-align: right; max-width: 270px; }
+  .note a { color: inherit; }
+
+  .toast { position: fixed; left: 50%; top: 76px; translate: -50% -10px; opacity: 0; z-index: 9; padding: 10px 16px; border-radius: 999px; background: rgba(36, 38, 42, 0.75); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); transition: opacity 0.2s, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+  .toast.is-on { opacity: 1; translate: -50% 0; }
+
+  @media (max-width: 1180px) { .bottom { grid-template-columns: 1fr; } .wind { display: none; } .zoom { bottom: 260px; } .note { display: none; } }
+  @media (max-width: 860px) {
+    body { overflow: auto; }
+    .app { height: auto; grid-template-columns: 1fr; grid-template-rows: 64px 62vh auto; }
+    .map { inset: 64px 0 auto 0; height: 62vh; }
+    .map__layer { --shift: 0%; transform-origin: 46% 32%; }
+    .map::after { background: linear-gradient(0deg, rgba(9, 10, 12, 0.95), transparent 35%); }
+    .title { left: 16px; top: 80px; }
+    .zoom { left: 16px; bottom: auto; top: calc(64px + 62vh - 64px); }
+    .bottom { display: none; }
+    .side { grid-row: 3; overflow: visible; padding: 0 12px 20px; }
+    .top { gap: 12px; padding: 0 12px; }
+    .top__right .clock { display: none; }
+    .chips { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .units { grid-template-columns: 1fr; } .float { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .map__layer, .float { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="map" aria-label="Map of the farm in the outer Thames Estuary">
+    <div class="map__layer" id="layer">
+      <img class="map__img" src="img/estuary.jpg" alt="">
+      <svg id="sea" viewBox="0 0 1200 960" preserveAspectRatio="xMidYMid slice"></svg>
+    </div>
+  </div>
+
+  <header class="top">
+    <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><g stroke="#e8e9eb" stroke-width="2.2" stroke-linecap="round"><path d="M6 14 14 6M6 20 20 6M6 26 26 6M12 26 26 12M18 26 26 18"/></g></svg>
+    <nav class="nav" aria-label="Sections">
+      <button aria-current="page">Live map</button><button>Turbines</button><button>Output</button><button>Weather</button><button>Maintenance</button><button>Vessels</button><button>Crew</button>
+    </nav>
+    <div class="top__right"><span class="clock" id="clock">14:32</span><span class="avatar" aria-label="Signed in as the duty engineer">DE</span></div>
+  </header>
+
+  <aside class="side" aria-label="Farm status">
+    <div class="chips" role="group" aria-label="Show on the map">
+      <button class="chip" aria-pressed="true" data-layer="tb"><b>24</b>Turbines</button>
+      <button class="chip" aria-pressed="true" data-layer="cable"><b>3</b>Strings</button>
+      <button class="chip" aria-pressed="true" data-layer="boat"><b>2</b>Vessels</button>
+      <button class="chip" aria-pressed="true" data-layer="export"><b>1</b>Export</button>
+    </div>
+    <div class="pair">
+      <div class="card status">
+        <div><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#47c389"/><path d="M4.8 8.2 7 10.3l4.2-4.4" fill="none" stroke="#0b0c0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Generating</span></div><b id="n-gen">21</b>
+      </div>
+      <div class="card status">
+        <div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z" fill="#e5484d"/><path d="M8 6v3.6M8 11.6v.1" stroke="#0b0c0e" stroke-width="1.6" stroke-linecap="round"/></svg><span>Stopped</span></div><b id="n-stop">3</b>
+      </div>
+    </div>
+
+    <section class="card" aria-label="Farm output">
+      <h2>Farm output <button class="go" aria-label="Open output"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></button></h2>
+      <div class="ranges" role="tablist" aria-label="Range"><button role="tab" aria-selected="true" data-range="day">Today</button><button role="tab" aria-selected="false" data-range="week">7 days</button></div>
+      <div class="bignum" id="cap">78<i>.3</i><small>% of capacity</small></div>
+      <div class="target"><span>Plan</span><span>above 80%</span></div>
+      <svg class="chart" id="chart" role="img" aria-label="Output through the day against the 80 percent plan"></svg>
+    </section>
+
+    <div class="units" id="units"></div>
+  </aside>
+
+  <div class="title">
+    <h1>North Bank</h1>
+    <div class="row">
+      <button class="gbtn" id="pick" aria-label="Next turbine that needs a look"><svg viewBox="0 0 14 14"><path d="M7 13V6M7 6 3.5 1M7 6l5 2M7 6 2 8.5"/></svg><span id="pick-name">NB-09</span><svg viewBox="0 0 14 14"><path d="m4 6 3 3 3-3"/></svg></button>
+      <button class="gbtn" id="layers"><svg viewBox="0 0 14 14"><path d="M7 2 13 5 7 8 1 5zM1 8l6 3 6-3"/></svg>Seabed</button>
+    </div>
+  </div>
+
+  <div class="float" id="float" aria-live="polite">
+    <h3><span id="f-name">NB-09</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8c9098" stroke-width="1.6" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></h3>
+    <div class="sub" id="f-sub">Gearbox oil 71 °C</div>
+    <b id="f-val">42<i>%</i></b>
+  </div>
+
+  <div class="zoom">
+    <button class="gbtn" id="zin" aria-label="Zoom in"><svg viewBox="0 0 14 14"><path d="M7 3v8M3 7h8"/></svg></button>
+    <button class="gbtn" id="zfit" aria-label="Show the whole farm"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4"/><path d="M7 1v2M7 11v2M1 7h2M11 7h2"/></svg></button>
+    <button class="gbtn" id="zout" aria-label="Zoom out"><svg viewBox="0 0 14 14"><path d="M3 7h8"/></svg></button>
+  </div>
+
+  <p class="note">North Bank is made up; every number is sample data. Ground: the outer Thames Estuary from space, NASA, public domain (<a href="img/credits.md">credits</a>).</p>
+
+  <div class="bottom">
+    <section class="card" aria-label="Output by string">
+      <h2>Output by string <button class="go" aria-label="Open strings"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></button></h2>
+      <div class="avail"><b>96<i>.4</i></b><span>% available, last 24 hours</span></div>
+      <table class="strings" id="strings"></table>
+    </section>
+    <section class="card wind" aria-label="Wind at hub height">
+      <h2>Wind at hub <button class="go" aria-label="Open weather"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></button></h2>
+      <b>12<i>.4</i><small>m/s</small></b>
+      <div class="sub">From the south west, gusting 16</div>
+      <svg class="compass" id="compass" viewBox="0 0 200 96" aria-hidden="true"></svg>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, a = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (parent) parent.appendChild(n); return n; };
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const $ = (id) => document.getElementById(id);
+  const split = (v, d = 1) => { const [a, b] = v.toFixed(d).split('.'); return `${a}<i>.${b}</i>`; };
+
+  /* the farm: 24 turbines in three strings on the sandbanks of the outer estuary.
+     Coordinates are in the satellite picture's own 1200 by 960 frame. */
+  const T = [];
+  for (let s = 0; s < 3; s++) for (let k = 0; k < 8; k++) {
+    T.push({ id: 'NB-' + String(s * 8 + k + 1).padStart(2, '0'), x: 458 + k * 34 + s * 12, y: 236 + s * 52 + k * 8 + (k % 2) * 4, s, out: 62 + rnd() * 30, state: 'run' });
+  }
+  T[8].state = 'off'; T[8].out = 42; T[8].note = 'Gearbox oil 71 °C';
+  T[4].state = 'stop'; T[4].out = 0; T[4].note = 'Blade inspection';
+  T[19].state = 'stop'; T[19].out = 0; T[19].note = 'Vessel alongside';
+  T[7].note = 'Crew transfer vessel nearby';
+  T[13].note = 'Crew on board';
+  const SUB = { x: 432, y: 332 }, LAND = [[432, 332], [404, 318], [378, 300], [356, 290]];
+
+  const sea = $('sea');
+  const layerG = (cls) => el('g', { class: cls }, sea);
+  const gCable = layerG('l-cable'), gExport = layerG('l-export'), gBoat = layerG('l-boat'), gTb = layerG('l-tb');
+  for (let s = 0; s < 3; s++) {
+    const row = T.filter((t) => t.s === s);
+    el('path', { class: 'cable', d: `M${SUB.x} ${SUB.y} ` + row.map((t) => `L${t.x} ${t.y}`).join(' ') }, gCable);
+  }
+  el('path', { class: 'cable cable--export', d: 'M' + LAND.map((p) => p.join(' ')).join(' L') }, gExport);
+  const pin = (x, y, d, parent) => { const p = el('g', { class: 'pin', transform: `translate(${x} ${y})` }, parent); el('circle', { r: 9 }, p); el('path', { d }, p); return p; };
+  pin(SUB.x, SUB.y, 'M-4 3V-3h8v6M-2 -3v-2h4v2', gExport);
+  pin(356, 290, 'M-4 3h8M-3 3v-4l3-2 3 2v4', gExport);
+  el('path', { class: 'track', d: 'M262 452 C330 440 420 430 500 400 S 560 352 572 348' }, gBoat);
+  el('path', { class: 'track', d: 'M262 452 C360 470 520 470 620 430 S 690 330 700 318' }, gBoat);
+  pin(470, 412, 'M-5 1h10l-2 3h-6zM-1 1v-5l3 3', gBoat);
+  pin(612, 304, 'M-5 1h10l-2 3h-6zM-1 1v-5l3 3', gBoat);
+  pin(262, 452, 'M-4 2h8M-2 2V-3l4 2-4 2', gBoat);
+  T.forEach((t, i) => {
+    const n = el('g', { class: 'tb' + (t.state === 'off' ? ' is-off' : t.state === 'stop' ? ' is-stop' : ''), transform: `translate(${t.x} ${t.y})`, tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': `${t.id}, ${t.state === 'run' ? Math.round(t.out) + ' percent' : t.note}` }, gTb);
+    el('circle', { class: 'halo', r: 22 }, n); el('circle', { class: 'ring', r: 8 }, n); el('circle', { class: 'dot', r: 4 }, n); el('circle', { class: 'hit', r: 14 }, n);
+    n.addEventListener('click', () => select(i));
+    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
+    t.node = n;
+  });
+
+  document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
+    const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on);
+    sea.querySelector('.l-' + c.dataset.layer).style.opacity = on ? 1 : 0;
+  }));
+
+  /* zoom: the picture and everything drawn on it scale together */
+  let z = 1; const layer = $('layer');
+  const zoom = (v) => { z = Math.max(1, Math.min(2.4, v)); layer.style.setProperty('--z', z); setTimeout(place, 320); };
+  $('zin').onclick = () => zoom(z + 0.35); $('zout').onclick = () => zoom(z - 0.35); $('zfit').onclick = () => zoom(1);
+
+  /* the glass card that sits beside the chosen turbine */
+  const float = $('float');
+  let cur = 8;
+  function place() {
+    const m = T[cur].node.getScreenCTM(); if (!m) return;
+    float.style.left = Math.min(innerWidth - float.offsetWidth - 16, m.e + 28) + 'px';
+    float.style.top = Math.max(150, m.f - 40) + 'px';
+  }
+
+  /* turbine cards: nacelle drawn like a vehicle side view, the cable route like a bus route */
+  const nacelle = (t) => `<svg class="nacelle" viewBox="0 0 220 66" aria-hidden="true">
+      <path class="ln2" d="M0 58h220"/><path class="ln" d="M150 44v14M144 58h12"/>
+      <path class="ln" d="M60 20h112c10 0 16 6 16 14v6c0 4-3 6-7 6H60c-4 0-6-2-6-6V26c0-4 2-6 6-6Z"/>
+      <path class="ln" d="M54 33c-9 0-16-5-16-12s7-10 16-10"/>
+      <path class="ln" d="M38 21 6 4M38 21 10 50"/><circle class="ln" cx="38" cy="21" r="4"/>
+      <path class="ln2" d="M66 33h20M112 30h10M122 24h26v18h-26zM152 26v14M160 28h14v10h-14z"/>
+      <path class="ln hot" d="M86 26h22v14H86z"/>
+      <circle class="badge" cx="135" cy="33" r="9"/><text x="135" y="36.5">${t.id.slice(3)}</text></svg>`;
+  const mini = (t) => {
+    const W = 220, H = 92, sx = (x) => ((x - 410) / 340) * W, sy = (y) => ((y - 215) / 200) * H;
+    const row = T.filter((u) => u.s === t.s && u.x <= t.x);
+    const d = `M${sx(SUB.x)} ${sy(SUB.y)} ` + row.map((u) => `L${sx(u.x).toFixed(1)} ${sy(u.y).toFixed(1)}`).join(' ');
+    let grid = ''; for (let x = 0; x <= W; x += 22) grid += `<path class="grid" d="M${x} 0V${H}"/>`; for (let y = 0; y <= H; y += 18) grid += `<path class="grid" d="M0 ${y}H${W}"/>`;
+    return `<svg class="mini" viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}
+      <path class="depth" d="M0 70 C50 50 90 80 140 58 S 200 40 220 52"/><path class="depth" d="M0 30 C40 20 100 44 150 22 S 200 10 220 18"/>
+      <path class="route" d="${d}"/><circle cx="${sx(SUB.x)}" cy="${sy(SUB.y)}" r="4" fill="#f4f5f6"/>
+      <g transform="translate(${sx(t.x)} ${sy(t.y)})"><circle r="9" fill="#f4f5f6"/><path d="M0 4V-1M0-1-3-5M0-1l4 1M0-1-4 1" stroke="#16171a" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+      <text x="4" y="${H - 5}">${(Math.hypot(t.x - SUB.x, t.y - SUB.y) * 0.035).toFixed(1)} km of cable</text></svg>`;
+  };
+  const cards = [8, 13, 4, 2];
+  $('units').innerHTML = cards.map((i, n) => {
+    const t = T[i], st = t.state === 'off' ? ['is-off', 'Check'] : t.state === 'stop' ? ['is-stop', 'Stopped'] : ['', 'Online'];
+    return `<div class="card unit ${t.state === 'off' ? 'is-off' : ''}" role="button" tabindex="0" aria-pressed="${i === cur}" data-i="${i}" aria-label="${t.id}, ${st[1]}">
+      <h3>${t.id}<span class="go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg></span></h3>
+      <div class="when">12.12.2026, ${String(9 + n * 2).padStart(2, '0')}:${String(14 + n * 11).padStart(2, '0')}</div>
+      ${nacelle(t)}
+      <div class="meta"><span class="pill ${st[0]}">${st[1]}</span><span class="sig"><span><svg viewBox="0 0 12 12"><path d="M2 8a4 4 0 0 1 8 0M4 8a2 2 0 0 1 4 0"/></svg>SCADA</span><span><svg viewBox="0 0 12 12"><path d="M2 10V8M5 10V6M8 10V4M11 10V2"/></svg>LTE</span></span></div>
+      ${mini(t)}
+      <div class="tl"><span>06:00</span><span class="ticks"><i style="--at:${t.state === 'run' ? 0.62 : t.state === 'off' ? 0.55 : 0.34}"></i></span><span>23:00</span></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.unit').forEach((u) => {
+    u.addEventListener('click', () => select(+u.dataset.i));
+    u.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(+u.dataset.i); } });
+  });
+
+  function select(i) {
+    cur = i; const t = T[i];
+    T.forEach((u, k) => u.node.setAttribute('aria-pressed', k === i));
+    document.querySelectorAll('.unit').forEach((u) => u.setAttribute('aria-pressed', +u.dataset.i === i));
+    $('pick-name').textContent = $('f-name').textContent = t.id;
+    $('f-sub').textContent = t.note || 'Running to plan';
+    $('f-val').innerHTML = `${Math.round(t.out)}<i>%</i>`;
+    place();
+  }
+
+  /* output through the day against the plan */
+  const series = { day: [], week: [] };
+  seed = 3; for (let i = 0; i <= 90; i++) { const h = i / 90; series.day.push(Math.max(30, Math.min(97, 70 + Math.sin(h * 5.2) * 9 + Math.sin(h * 31) * 3 + (rnd() - 0.5) * 9 - (h > 0.12 && h < 0.2 ? 24 : 0) + (h > 0.4 && h < 0.46 ? 12 : 0) + (h > 0.8 && h < 0.86 ? 10 : 0)))); }
+  seed = 9; for (let i = 0; i <= 90; i++) { const h = i / 90; series.week.push(Math.max(30, Math.min(96, 72 + Math.sin(h * 14) * 13 + (rnd() - 0.5) * 8))); }
+  let range = 'day';
+  const chart = $('chart');
+  function draw() {
+    const W = chart.clientWidth, H = 170, R = W - 40, top = 6, bot = H - 24; chart.innerHTML = '';
+    if (!W) return;
+    chart.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const v = series[range], X = (i) => (i / (v.length - 1)) * R, Y = (p) => bot - ((p - 20) / 80) * (bot - top), last = v.length - 1;
+    [100, 75, 50, 25].forEach((p) => { el('text', { x: W, y: Y(p) + 4, 'text-anchor': 'end' }, chart).textContent = p + '%'; });
+    const bands = range === 'day' ? [[0.4, 0.47], [0.79, 0.86]] : [[0.18, 0.25], [0.62, 0.7]];
+    bands.forEach(([a, b]) => el('rect', { x: X(a * last), y: top, width: X(b * last) - X(a * last), height: bot - top, fill: 'rgba(255,255,255,0.05)' }, chart));
+    el('path', { d: `M0 ${Y(80)}H${R}`, stroke: 'rgba(255,255,255,0.35)', 'stroke-dasharray': '4 4', fill: 'none' }, chart);
+    el('path', { d: v.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(p).toFixed(1)}`).join(''), fill: 'none', stroke: '#c9ccd1', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, chart);
+    let off = ''; v.forEach((p, i) => { if (i && p < 56 && v[i - 1] < 60) off += `M${X(i - 1).toFixed(1)} ${Y(v[i - 1]).toFixed(1)}L${X(i).toFixed(1)} ${Y(p).toFixed(1)}`; });
+    if (off) el('path', { d: off, fill: 'none', stroke: '#f0a03c', 'stroke-width': 1.6 }, chart);
+    bands.forEach(([a, b]) => { let best = 0, bi = 0; for (let i = Math.round(a * last); i <= Math.round(b * last); i++) if (v[i] > best) { best = v[i]; bi = i; } el('circle', { cx: X(bi), cy: Y(best), r: 7, fill: 'none', stroke: 'rgba(255,255,255,0.25)' }, chart); el('circle', { cx: X(bi), cy: Y(best), r: 3.2, fill: '#fff' }, chart); });
+    const lab = range === 'day' ? ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    lab.forEach((s, k) => { el('text', { x: (k / (lab.length - 1)) * R, y: H - 4, 'text-anchor': k === 0 ? 'start' : k === lab.length - 1 ? 'end' : 'middle' }, chart).textContent = s; });
+  }
+  const chartWatch = new ResizeObserver(draw); chartWatch.observe(chart);
+  document.querySelectorAll('.ranges button').forEach((b) => b.addEventListener('click', () => {
+    range = b.dataset.range; document.querySelectorAll('.ranges button').forEach((x) => x.setAttribute('aria-selected', x === b));
+    $('cap').innerHTML = split(range === 'day' ? 78.3 : 74.9) + '<small>% of capacity</small>'; draw();
+  }));
+
+  /* output by string, hour by hour, ticks between like a timetable */
+  const hours = ['09', '10', '11', '12', '13', '14'];
+  const rows = [['A', 'NB-01 to 08', [81, 84, 79, 86, 88, 83]], ['B', 'NB-09 to 16', [77, 52, 49, 74, 80, 79]], ['C', 'NB-17 to 24', [84, 86, 88, 85, 82, 87]]];
+  $('strings').innerHTML = `<tr><th>String</th>${hours.map((h) => `<th colspan="2">${h}:00</th>`).join('')}</tr>` +
+    rows.map(([s, name, v]) => `<tr><td><span class="tag">${s}</span>${name}</td>${v.map((x) => `<td class="k">||||</td><td class="${x < 60 ? 'off' : ''}">${x}%</td>`).join('')}</tr>`).join('');
+
+  /* wind dial */
+  const cmp = $('compass');
+  for (let a = 0; a <= 180; a += 6) { const r1 = a % 30 ? 70 : 64, rad = Math.PI - (a / 180) * Math.PI; el('path', { d: `M${100 + Math.cos(rad) * r1} ${92 - Math.sin(rad) * r1}L${100 + Math.cos(rad) * 76} ${92 - Math.sin(rad) * 76}`, stroke: a % 30 ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.45)' }, cmp); }
+  ['W', 'NW', 'N', 'NE', 'E'].forEach((s, k) => { const rad = Math.PI - (k / 4) * Math.PI; el('text', { x: 100 + Math.cos(rad) * 50, y: 96 - Math.sin(rad) * 50 }, cmp).textContent = s; });
+  el('path', { d: 'M100 92 L60 30', stroke: '#f4f5f6', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, cmp);
+  el('circle', { cx: 100, cy: 92, r: 3, fill: '#f4f5f6' }, cmp);
+
+  const look = [8, 4, 19, 13]; let li = 0;
+  $('pick').onclick = () => { li = (li + 1) % look.length; select(look[li]); };
+  const toast = $('toast'); let tt;
+  $('layers').onclick = () => { toast.textContent = 'The seabed layer is not part of this demo'; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 1800); };
+  document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('.nav button').forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'page'); }));
+
+  const clock = () => { $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+  clock(); setInterval(clock, 30000);
+  const gen = T.filter((t) => t.state !== 'stop').length; $('n-gen').textContent = gen; $('n-stop').textContent = T.length - gen;
+  select(8);
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+}
+</script>
+</body>
+</html>

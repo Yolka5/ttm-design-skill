@@ -1,0 +1,24 @@
+/* Plain: the calm working look. Tone steps, quiet controls, colour only in content.
+   Read references/families/plain.md first. Load order: tokens.css, this file, controls.css.
+
+   Plain is what tokens.css already describes, so this file only maps the shared --f-* names
+   onto it (so a page written against --f-* works here) and keeps the moves kit quiet. */
+
+:root {
+  --f-ground: var(--surface-1);
+  --f-ground-2: var(--surface-2);
+  --f-card: var(--surface-0);
+  --f-ink: var(--ink);
+  --f-soft: var(--ink-soft);
+  --f-line: var(--line);
+  --f-accent: var(--main);
+  --f-on-accent: var(--on-main);
+  --f-font-display: var(--font-voice);
+  --f-font-body: var(--font-work);
+  --f-radius-card: 16px;
+  --f-radius-control: 10px;
+
+  --m-reveal-dur: 0.22s;
+  --m-reveal-ease: cubic-bezier(0.2, 0, 0, 1);
+  --m-rise: 0px;
+}

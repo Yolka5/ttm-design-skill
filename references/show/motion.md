@@ -31,6 +31,19 @@ On a Show page, motion is how the story is told, so plan it for the whole page b
 - Pinned scroll has to earn its length. More than about six screens of pinned scroll on one page feels like being held hostage.
 - Motion follows the scroll and stops when the scroll stops. Nothing loops on its own except muted video.
 
+### Control the scroll
+
+A Show page that only reveals blocks as they arrive scrolls like a list, however good each block is. People notice at once. Every Show page needs at least one scene where the scroll is the control: the section pins, and scrolling drives something that belongs to the subject.
+
+- **Pick a thing the scroll can drive.** A clock running through a night shift, a route filling in mile by mile, a convoy of trailers rolling past, an app booking a truck screen by screen, a product taking itself apart. The number from the scroll should mean something in the story.
+- **Build it as a scene.** Moves kit: `<section data-scene="400"><div class="m-pin">` with parts on `data-at="a,b"` (they get `--t`), and a `scene` event for anything CSS can't do. Motion kit: `data-beats` or the sheet stack. A custom pin is fine too: a tall section, a sticky child and one scroll handler that writes a 0 to 1 number.
+- **Tie the beats to the story's own scale.** If a clock runs from 22:00 to 06:40, each beat appears at its own time, not at even fifths of the scroll.
+- **Scrub the small things too.** Between scenes, `data-scrub` gives a section `--s` so a phone can tilt, a picture can drift or a stamp can turn as it passes.
+- **Turn on the smooth wheel** (below) on every Show page, so the scenes glide instead of stepping.
+- **Plan the phone version.** Below about 900px or on short screens, a pinned scene usually becomes a swipe row or plain stacked cards. Never pin something that doesn't fit the screen.
+
+Working examples outside the kit: the three Kestrel Freight sites (a convoy and a live tracker in Bold, a night-run clock in Cinematic, a four-tap booking in Luminous).
+
 ## Patterns
 
 ### Sheet stack
@@ -83,6 +96,9 @@ Add `class="letters"` to a short headline inside a `data-reveal` section or a be
 
 ### Buttons
 
+Every button and link on a Show page answers the pointer, in every family. A page whose buttons sit still under the cursor feels unfinished, even when everything else moves. Each family file has its own hover; use it rather than inventing a new one per page.
+
+
 Pill shape, uppercase, wide letter spacing, frosted glass. On hover the button lifts 3px and grows 2% with a springy curve, and a soft glow follows the pointer. On press it drops back.
 
 | Class | Use on |
@@ -114,7 +130,7 @@ It needs no JS, and touch screens always show the full label.
 
 Add `data-smooth-wheel="12"` to `<html>`. Native mouse wheels move in steps, so scroll-linked motion can look stepped. This eases each step. Touch, keyboard and scrollbar stay native, and it switches off for reduced motion.
 
-Leave it off unless stepped motion is a visible problem, since it takes over wheel input. If you use it, keep the rate between 8 and 16.
+Turn it on for every Show page, at a rate between 8 and 12; the Moves kit has the same switch (`data-smooth-wheel` on `<html>` works with either kit, but load only one of them). Never on Use pages, where people expect the wheel to be exact.
 
 ## Easing and timing
 

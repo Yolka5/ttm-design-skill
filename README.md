@@ -2,12 +2,13 @@
 
 A design skill for Claude that builds web pages that look designed rather than generated.
 
-It starts every job by asking a few questions, then sorts the page into one of two kinds and follows only that kind's rules:
+It starts every job by asking a few questions, then makes three decisions in order:
 
-- **Use pages** are for working or reading: calculators, dashboards, settings, forms, articles, explainers and lessons. They are calm, clear and quick.
-- **Show pages** are for making an impression: brand sites, product pages, launches and portfolios. They lead with strong pictures and tell a story as you scroll.
+1. **The job.** A **Use** page is for working or reading: calculators, dashboards, phone apps, settings, forms, articles and lessons. A **Show** page is for making an impression: brand sites, product and launch pages, app showcases, year-in-review stories. The two never mix on one page.
+2. **The family**, which is the look: **Cinematic** (dark, media-led, glass, heavy motion), **Editorial** (paper and ink, a speaking serif, hand marks), **Bold** (loud colour, big type with a script on top, things that drop and pop), **Luminous** (colour glowing in cards, glass, springy touch) or **Plain** (quiet and exact). New families can be learned from screenshots and videos the user brings.
+3. **A direction** drawn from the subject's own material, so two pages in the same family still come out different.
 
-The two never mix on one page, and a checking script catches it when they do.
+A checking script catches banned patterns, job mixing and moves that do not fit the family.
 
 ## Install
 
@@ -28,21 +29,27 @@ Then ask Claude to build or restyle anything for the web. The skill loads by its
 | `SKILL.md` | The entry point: the brief, Use or Show, the shared decisions and the banned list. |
 | `references/brief.md` | The questions to ask before any work. |
 | `references/shared/` | Type and colour, writing, craft and timing, images. |
-| `references/use/` | Tool and Read modes. |
-| `references/show/` | Stage mode, art direction, brand and motion. |
-| `assets/` | Tokens, controls, the motion kit, Show parts and starter templates. |
+| `references/method.md`, `extract.md`, `judge.md` | From subject to direction; learning a style from references; checking your own work. |
+| `references/families/` | One sheet per family, and the format for writing a new one. |
+| `references/moves.md` | The moves library: edges, marks, rolling numbers, glows, stickers, dot charts, sheets, stories. |
+| `references/use/` | Tool, Read and Phone app shapes. |
+| `references/show/` | Scroll story, Brand world, Stories and App showcase shapes, plus art direction, brand and motion. |
+| `assets/` | Tokens, family styles, the moves kit, controls, the motion kit, Show parts and starter templates. |
+| `examples/` | Worked demos in every family, each with `why.md` explaining every choice. |
 | `assets/decision.*` | A decision dialog whose frame previews each choice's outcome on hover. |
 | `assets/editor.*`, `assets/sketch.js` | Editor parts modelled on Claude's own tools, and a hand-drawn SVG style. |
 | `scripts/check.py` | Checks a page for the banned list, contrast and mixing. Python 3. |
 | `scripts/shoot.mjs` | Screenshots a page at desktop and phone width. Node 22 and Chrome. |
-| `scripts/collage.py`, `scripts/ground.py` | Image tools. Need Pillow, and OpenCV for collages. |
+| `scripts/find_images.py` | Finds openly licensed photos and writes their credits. Python 3 and Pillow. |
+| `scripts/collage.py`, `scripts/ground.py`, `scripts/cutout.py` | Image tools. Need Pillow, and OpenCV for collages and cut-outs. |
 
 ## Credits
 
 - The Show patterns come from the Tomer Tamir Machinery website. Its own colours and fonts stay out of the library.
 - `references/shared/craft.md` adapts Emil Kowalski's design engineering skill ([github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), MIT).
 - The editor parts (`assets/editor.*`) are modelled on how Claude's own Docs and Design tools look and behave. The code and icons are written from scratch, and no Anthropic fonts or assets are included.
-- Principles were studied from NRK, Anduril and Scale. This project is not affiliated with any of them and copies none of their fonts, logos or artwork.
+- The demos use openly licensed photos from Wikimedia Commons and Openverse; each demo's `img/credits.md` names the photographers and licences.
+- Principles were studied from NRK, Anduril, Scale, B-Egg, Ellipsus, SEBTO, ColorOS and a set of app screens the author collected. This project is not affiliated with any of them and copies none of their fonts, logos or artwork.
 
 ## License
 
