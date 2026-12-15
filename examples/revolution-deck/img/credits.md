@@ -11,6 +11,8 @@ Every photograph and scan is in the public domain and comes from Wikimedia Commo
 - `palace.jpg`: Pyotr Novitsky, the Winter Palace after its capture, 26 October 1917 (old style). Source: https://commons.wikimedia.org/wiki/File:After_the_capture_of_the_Winter_Palace_26_October_1917.jpg
 - `pravda.jpg`: the front page of Pravda, 7 (20) April 1917, with Lenin's April Theses. Toned to newsprint. Source: https://commons.wikimedia.org/wiki/File:Pravda_7_(20)_aprile_1917.jpg
 - `order.webp`: the Order of the Red Banner of the RSFSR, 1918, the first Soviet award. Cut out of its white ground. Source: https://commons.wikimedia.org/wiki/File:Orden_Krasnogo_Znameni_RSFSR_1918.jpg
+- `trotsky.webp`: unknown photographer, Leon Trotsky in his army greatcoat, 1920. Cut out of its white ground. Source: https://commons.wikimedia.org/wiki/File:Russisch_communistisch_leider_Leonid_Trotzky_(Trotski,_1879-1940)_in_militaire_jas,_SFA022800069.jpg
+- `typewriter.webp`: an Underwood Standard No. 5 typewriter, from a 1924 advertisement. Cut out and its colour turned down. Source: https://commons.wikimedia.org/wiki/File:Underwood_Standard_Typewriter_No._5_(colored).jpg
 
 ## Map
 

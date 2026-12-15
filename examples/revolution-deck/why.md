@@ -22,7 +22,7 @@ A school talk about Russia from 1914 to 1922, clicked through in front of a room
 | The uprising is the same map, closer, with its own copy of the map inside | The star grows from the white Petrograd marker without a cut, and the slide can later become a print on the desk with the map still in it. |
 | Ruby stars rendered as images, not flat drawings | The video's stars look like glossy objects. A small script lights each facet, so the light slides across them like a photographed ornament. |
 | A sharp 1920 photograph for the title (Goldstein, 5275 px wide) | The first cut-out came from a small scan and looked grainy on a projector. Lenin and the crowd of caps now come from the same large photo. |
-| Real objects on the desk: the 1918 Order of the Red Banner and the Pravda of April 1917 | The video's desk is a pile of real things. These are both from the years the talk covers. |
+| Real objects on the desk: the 1918 Order of the Red Banner, the Pravda of April 1917, an Underwood typewriter and a 1920 print of Trotsky | The video's desk is a pile of real things: a typewriter, clippings, prints and a medal. These all come from the years the talk covers. |
 | The print turning into the flag, the hammer and sickle flying in | The video's last move: the uprising becomes the symbol of the state it made. |
 | Oswald capitals for the title, condensed Archivo for headings and body, white words on red land | Poster type like the video, still readable from the back of the room. |
 
