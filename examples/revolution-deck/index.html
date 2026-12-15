@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-kind="show" data-family="bold" data-shape="deck">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Russian Revolution</title>
+<meta name="claude:search" content="A nine-slide school presentation about the Russian Revolution, rebuilt after a famous PowerPoint template seen in a phone video. A white Communist Manifesto with red portraits of Marx and Engels spins in and opens into the title, Lenin shouting over a Moscow crowd between two ruby stars; the camera pans through red smoke to a red map of Europe in 1914 with Germany and Austria-Hungary in black, war arrows, the Eastern Front creeping and a burst at Tannenberg; it closes on Petrograd for February and the fall of the Tsar, a gold-rimmed star grows out of Petrograd with Lenin in front of it, then the slide pulls back to a print on a dark desk that turns into the red flag, beside the 1918 Order of the Red Banner and the Pravda of April 1917. Every photograph is public domain, from 1875 to 1920.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500..700&family=Archivo:wdth,wght@75..100,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck/deck.css">
+<style>
+  /* A copy of the Revolution template's look: a red land on a pale sea, the enemy in black, red smoke,
+     every photograph in black and white, and white words on red. */
+  :root {
+    --sea: #e9eef4; --red: #e3141d; --red-deep: #a8141b; --black: #1b1d24; --ink: #1c1b1b;
+    --paper: #f4f1ea; --gold: #f2c14e;
+    --font-display: 'Oswald', 'Archivo', system-ui, sans-serif; --font-body: 'Archivo', system-ui, sans-serif;
+  }
+  html, body { margin: 0; background: var(--sea); }
+  .d-deck { --d-ground: var(--sea); --d-ink: var(--ink); --d-font-body: var(--font-body); --d-hint: var(--ink); font-family: var(--font-body); }
+  .d-deck::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2147483500;
+    background: radial-gradient(ellipse 85% 90% at 50% 46%, transparent 48%, rgba(80, 0, 8, .22) 75%, rgba(50, 0, 6, .5));
+    transition: opacity .8s ease;
+  }
+  .d-deck[data-on="book"]::after, .d-deck[data-on="months"]::after, .d-deck[data-on="civil"]::after, .d-deck[data-on="end"]::after { opacity: 0; }
+  /* smoke never sits still */
+  .cloud img { animation: drift 16s ease-in-out infinite alternate; }
+  .cloud:nth-of-type(2n) img { animation-duration: 21s; animation-direction: alternate-reverse; }
+  @keyframes drift { from { transform: translate(-2.5%, 1%) scale(1); } to { transform: translate(2.5%, -1.5%) scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .cloud img { animation: none; } }
+  .d-slide > * { position: absolute; margin: 0; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* the world */
+  .map img, .map svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+  .map .land { fill: var(--red); } .map .key { fill: var(--black); } .map .lakes { fill: var(--sea); }
+  .far .map svg { visibility: hidden; }
+  .cloud { pointer-events: none; } .cloud img { object-fit: fill; }
+  .route { overflow: visible; }
+  .route .band { fill: var(--black); stroke: var(--sea); paint-order: stroke; stroke-linejoin: round; }
+  .route .mark path { fill: #fff; stroke: var(--black); stroke-linejoin: round; }
+  .route .old { opacity: .25; }
+  .route .band.white { fill: #fff; stroke: rgba(60, 0, 0, .35); }
+  /* the Eastern Front of early 1917: it draws itself in on arrival, then keeps creeping */
+  .route .front { fill: none; stroke: var(--black); stroke-width: 18; stroke-linecap: round; stroke-dasharray: 36 24; animation: march 1.8s linear infinite; }
+  .route .front-halo { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+  .route .front-reveal { fill: none; stroke: #fff; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s cubic-bezier(.45, 0, .3, 1); }
+  .d-deck[data-on="background"] .route .front-reveal { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.45, 0, .3, 1) .7s; }
+  @keyframes march { to { stroke-dashoffset: -60; } }
+  /* Tannenberg, 1914: a burst where Russia's first army was destroyed */
+  .route .boom { transform-box: fill-box; transform-origin: center; transform: scale(.4); opacity: 0; transition: transform .3s ease, opacity .3s ease; }
+  .route .boom path { fill: var(--black); stroke: #fff; stroke-linejoin: round; }
+  .d-deck[data-on="background"] .route .boom { transform: scale(1); opacity: 1; transition: transform .8s cubic-bezier(.3, 1.6, .5, 1) 1.9s, opacity .2s linear 1.9s; }
+  @media (prefers-reduced-motion: reduce) { .route .front { animation: none; } }
+
+  /* a stop's words and prints are there only while the camera is on it */
+  .d-slide[data-world] > * { transition: filter .45s ease; }
+  .d-slide[data-world]:not(.here) > * { filter: opacity(0); }
+
+  h1 { font: 700 250px/.82 var(--font-display); text-transform: uppercase; color: var(--red); white-space: nowrap; text-align: center; }
+  h1 span { display: block; font-size: .62em; }
+  h2 { font: 800 92px/.95 var(--font-body); font-stretch: 85%; text-transform: uppercase; color: var(--red); }
+  .body { font-size: var(--d-body); line-height: 1.3; font-weight: 500; color: var(--ink); }
+  .num { font: 700 150px/.85 var(--font-display); color: var(--red); white-space: nowrap; }
+  .num small { font-size: .4em; margin-left: .2em; }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .copy > * { margin: 0; }
+  .copy.land h2, .copy.land .num, .copy.land .body { color: #fff; }
+
+  .pola { background: var(--paper); padding: 14px 14px 54px; box-shadow: 0 18px 40px rgba(0, 0, 0, .4), 0 2px 6px rgba(0, 0, 0, .3); rotate: var(--r, 0deg); }
+  .pola img { filter: grayscale(1) contrast(1.1); }
+
+  /* the opening: a red book on black that opens into the title */
+  .void { inset: 0; background: radial-gradient(ellipse at 55% 50%, #232224, #0b0b0c 70%); }
+  .book { perspective: 2200px; }
+  .cover {
+    position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d;
+    background: #fbfaf7 linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0) 6%, rgba(255, 255, 255, .6) 7%, rgba(0, 0, 0, 0) 11%, rgba(0, 0, 0, 0) 92%, rgba(0, 0, 0, .06));
+    box-shadow: 9px 0 0 -2px #ece9e1, 13px 2px 0 -2px #d9d4c8, 30px 40px 60px rgba(0, 0, 0, .6);
+    display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 34px; box-sizing: border-box; text-align: center;
+    backface-visibility: hidden; border-radius: 3px 8px 8px 3px;
+  }
+  .cover .t { font: 700 66px/.86 var(--font-display); text-transform: uppercase; color: var(--red); letter-spacing: -.01em; }
+  .cover .faces { display: flex; gap: 8px; width: 236px; height: 150px; }
+  .cover .faces img { flex: 1; min-width: 0; object-position: 50% 20%; }
+  .cover .who { font: 700 15px/1.3 var(--font-body); color: var(--red); text-transform: uppercase; }
+
+  /* the uprising: the same map, closer, darkened at the edges */
+  .mapcopy .land { fill: var(--red); } .mapcopy .key { fill: var(--black); } .mapcopy .lakes { fill: var(--sea); }
+  .mapcopy { left: 0; top: 0; width: 1600px; height: 900px; }
+  .shade { inset: 0; background: radial-gradient(ellipse 75% 80% at 58% 52%, rgba(60, 0, 0, 0) 45%, rgba(40, 0, 0, .55) 85%, rgba(20, 0, 0, .8)); }
+  .redcrowd { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.2) brightness(1.2); -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+  .d-slide.held > * { filter: none !important; }
+  .cut { filter: grayscale(1) contrast(1.15); }
+  .melt { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.12);
+    -webkit-mask-image: linear-gradient(transparent, #000 40%, #000 80%, transparent), linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent, #000 40%, #000 80%, transparent), linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-composite: intersect; }
+  .sweep { overflow: visible; } .sweep path { fill: url(#sweepg); filter: drop-shadow(0 6px 10px rgba(80, 0, 0, .35)); }
+
+  /* the desk */
+  .desk { inset: -40px -90px; background-color: #3a3a3b; }
+  .loose { background: var(--paper); padding: 12px 12px 46px; box-shadow: 0 20px 40px rgba(0, 0, 0, .5); rotate: var(--r); }
+  .loose img { filter: grayscale(1) contrast(1.1); }
+  .frame { border: 18px solid var(--paper); border-bottom-width: 74px; box-shadow: 0 30px 60px rgba(0, 0, 0, .55); rotate: var(--r); }
+  .scrap { background: #ece6d8; padding: 22px 26px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45); rotate: var(--r); clip-path: polygon(0 4%, 8% 0, 22% 3%, 40% 0, 61% 2%, 80% 0, 100% 3%, 98% 50%, 100% 97%, 75% 100%, 52% 97%, 30% 100%, 10% 97%, 0 100%, 2% 50%); }
+  .scrap p { margin: 0; font: 700 54px/.95 var(--font-display); text-transform: uppercase; color: var(--ink); }
+  .scrap small { display: block; margin-top: 10px; font: 600 20px/1.2 var(--font-body); color: #4a4744; text-transform: none; }
+  .ondesk h2 { color: #fff; } .ondesk .body { color: #f1efea; } .ondesk .num { color: #fff; }
+  .credits { font-size: var(--d-small); line-height: 1.35; color: #e4e1da; }
+  #uprising { overflow: hidden; }
+  #uprising .flag { opacity: 0; transition: opacity .9s ease; }
+  .flag .piece { transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .flag .trace { stroke-dashoffset: 1; }
+  .d-deck:is([data-on="months"], [data-on="civil"], [data-on="end"]) #uprising.held .flag { opacity: 1; transition-delay: 1s; }
+  .d-deck:is([data-on="months"], [data-on="civil"], [data-on="end"]) #uprising.held .trace { animation: trace 1.1s cubic-bezier(.45, 0, .3, 1) 1.6s both; }
+  .d-deck:is([data-on="months"], [data-on="civil"], [data-on="end"]) #uprising.held .pl { animation: in-left .9s cubic-bezier(.2, 1.2, .35, 1) 2.2s both; }
+  .d-deck:is([data-on="months"], [data-on="civil"], [data-on="end"]) #uprising.held .pr { animation: in-right .9s cubic-bezier(.2, 1.2, .35, 1) 2.45s both; }
+  @keyframes in-left { from { opacity: 0; transform: translate(-260px, 120px) rotate(-120deg) scale(.6); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+  @keyframes in-right { from { opacity: 0; transform: translate(260px, -110px) rotate(140deg) scale(.6); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+  @keyframes trace { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+  /* a newspaper of 1917 on the desk */
+  .paper { box-shadow: 0 16px 34px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .3); rotate: var(--r); }
+  .gem { object-fit: contain; filter: drop-shadow(0 18px 22px rgba(70, 0, 0, .35)); }
+  .medal { object-fit: contain; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, .6)); }
+  [data-enter="bloom"] { --d-anim: bloom; --d-dur: 1300ms; --d-ease: cubic-bezier(.2, 1.15, .35, 1); }
+  @keyframes bloom { from { opacity: 1; transform: scale(.07) rotate(-30deg); filter: brightness(0) invert(1); } 35% { filter: brightness(0) invert(1); } 70% { filter: none; } to { opacity: 1; transform: none; filter: none; } }
+
+  [data-enter="burst"] { --d-anim: burst; --d-dur: 1100ms; --d-ease: cubic-bezier(.2, 1.3, .3, 1); }
+  @keyframes burst { from { opacity: 0; transform: translateY(240px) scale(.4) rotate(-6deg); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+  [data-enter="grow"] { --d-anim: grow; --d-dur: 900ms; --d-ease: cubic-bezier(.2, 1.25, .35, 1); }
+  @keyframes grow { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<main class="d-deck" aria-label="The Russian Revolution, a presentation" aria-roledescription="presentation">
+  <div class="d-world">
+    <!-- the world: the map of 1914, arrows and smoke, in world px (1 px = 1 km) -->
+    <div class="d-layer map" style="left:0;top:0;width:8203px;height:10753px"><img src="img/map-low.png" alt="" id="map-low"></div>
+    <svg class="d-layer route" id="route" style="left:0;top:0" width="8203" height="10753" viewBox="0 0 8203 10753" aria-hidden="true"></svg>
+    <!-- red smoke between the title and the map: the camera pans through it -->
+    <div class="d-layer cloud" style="left:1450px;top:2550px;width:2400px;height:1200px"><img src="img/red4.webp" alt=""></div>
+    <div class="d-layer cloud" style="left:1300px;top:1650px;width:2000px;height:1000px" data-depth="1.7"><img src="img/red2.webp" alt=""></div>
+    <div class="d-layer cloud" style="left:1500px;top:2300px;width:2000px;height:1000px" data-depth="1.8"><img src="img/red1.webp" alt=""></div>
+    <div class="d-layer cloud" style="left:6900px;top:-500px;width:2200px;height:1100px"><img src="img/cloud3.webp" alt=""></div>
+    <div class="d-layer cloud" style="left:2600px;top:3500px;width:2000px;height:1000px"><img src="img/cloud1.webp" alt=""></div>
+
+    <section class="d-slide" id="book" data-appear aria-label="The Communist Manifesto">
+      <div class="void" id="void"></div>
+      <div class="page" data-holds="#title" style="left:647px;top:225px;width:800px;height:450px"></div>
+      <div class="book" style="left:647px;top:225px;width:306px;height:450px" data-enter="spin" data-delay="200">
+        <div class="cover" id="cover">
+          <p class="t">Communist<br>Manifesto</p>
+          <div class="faces"><img src="img/marx.jpg" alt="Karl Marx"><img src="img/engels.jpg" alt="Friedrich Engels"></div>
+          <p class="who">Karl Marx and<br>Friedrich Engels, 1848</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="d-slide" id="title" data-world="120 2380 2.7" aria-label="The Russian Revolution">
+      <div class="cloud" style="left:-300px;top:260px;width:1000px;height:500px;opacity:.55"><img src="img/red2.webp" alt=""></div>
+      <div class="cloud" style="left:1000px;top:240px;width:1000px;height:500px;opacity:.55"><img src="img/red4.webp" alt=""></div>
+      <h1 style="left:0;top:40px;width:1600px"><span>Russian</span>Revolution</h1>
+      <img class="gem" src="img/star-ruby.webp" alt="" style="left:240px;top:380px;width:350px;height:350px;rotate:-14deg">
+      <img class="gem" src="img/star-ruby.webp" alt="" style="left:1020px;top:370px;width:330px;height:330px;rotate:12deg">
+      <img class="melt" src="img/caps.jpg" alt="The crowd listening to Lenin in Moscow, May 1920" style="left:-40px;top:530px;width:1680px;height:400px;object-position:50% 40%">
+      <img class="cut" src="img/lenin-cut.webp" alt="Lenin speaking to the crowd in Moscow, May 1920" style="left:505px;top:285px;width:600px;height:576px;object-fit:contain;-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)">
+      <div class="cloud" style="left:-420px;top:640px;width:1200px;height:520px"><img src="img/red1.webp" alt=""></div>
+      <div class="cloud" style="left:980px;top:650px;width:1100px;height:500px"><img src="img/red3.webp" alt=""></div>
+    </section>
+
+    <section class="d-slide" id="background" data-world="4300 1800 2.9">
+      <div class="copy" style="left:50px;top:50px;width:500px">
+        <h2 data-enter="rise">Background</h2>
+        <p class="body" data-enter="rise" data-delay="150">In 1914 Russia goes to war against Germany and Austria-Hungary. By 1917 millions of its soldiers are dead, wounded or captured, and the cities are running out of bread.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="february" data-world="6000 1150 1.15">
+      <figure class="pola" style="left:70px;top:520px;width:430px;height:332px;--r:-4deg" data-enter="settle" data-delay="350"><img src="img/feb.jpg" alt="Women marching in Petrograd on International Women's Day, 1917"></figure>
+      <div class="copy land" style="left:1040px;top:40px;width:520px">
+        <h2 data-enter="rise">February 1917</h2>
+        <p class="body" data-enter="rise" data-delay="150">On International Women's Day, women queuing for bread march through Petrograd. Strikes spread, and the soldiers sent to stop them join the crowds.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="tsar" data-world="6123 1192 1">
+      <figure class="pola" style="left:590px;top:70px;width:330px;height:376px;--r:3deg" data-enter="settle" data-delay="350"><img src="img/tsar.jpg" alt="Tsar Nicholas II, photographed around 1909" style="object-position:50% 20%"></figure>
+      <div class="copy land" style="left:1040px;top:80px;width:520px">
+        <h2 data-enter="rise">The Tsar falls</h2>
+        <p class="num" data-enter="rise" data-delay="150"><span data-count="304" data-delay="150">304</span><small>years</small></p>
+        <p class="body" data-enter="rise" data-delay="300">of Romanov rule end on 15 March 1917, when Nicholas II gives up the throne. A Provisional Government takes over.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="uprising" data-world="6113 1152 1" aria-label="Red uprising">
+      <svg class="mapcopy" data-mapcopy aria-hidden="true"></svg>
+      <img class="redcrowd" src="img/caps.jpg" alt="" style="left:-40px;top:560px;width:1680px;height:340px;object-position:50% 30%">
+      <div class="shade"></div>
+      <div style="left:20px;top:60px;width:820px;height:820px"><img class="gem" src="img/star-gold.webp" alt="" style="position:absolute;inset:0;rotate:-8deg" data-enter="bloom"></div>
+      <svg class="sweep" style="left:470px;top:40px;width:500px;height:232px" viewBox="0 0 560 260" data-enter="write" data-delay="900" aria-hidden="true">
+        <defs><linearGradient id="sweepg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".55" stop-color="#ffd6d8" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs>
+        <path d="M10 230 C 120 60, 330 20, 470 90 L 488 62 L 548 150 L 446 160 L 462 130 C 340 70, 160 100, 46 246 Z"/>
+      </svg>
+      <img class="cut" src="img/lenin-bust.webp" alt="Lenin, photographed in 1920" style="left:210px;top:270px;width:520px;height:694px;object-fit:contain;object-position:50% 0" data-enter="burst" data-delay="500">
+      <div class="cloud" style="left:-240px;top:700px;width:1000px;height:420px"><img src="img/cloud2.webp" alt="" style="opacity:.85"></div>
+      <div class="cloud" style="left:560px;top:740px;width:900px;height:380px"><img src="img/cloud4.webp" alt="" style="opacity:.75"></div>
+      <div class="copy land" style="left:1000px;top:130px;width:560px">
+        <h2 data-enter="rise" data-delay="700">Red uprising</h2>
+        <p class="body" data-enter="rise" data-delay="850">On 7 November 1917, Lenin's Bolsheviks take the Winter Palace in Petrograd and overthrow the Provisional Government. Russia's old calendar ran 13 days behind, so it is still called the October Revolution.</p>
+      </div>
+      <!-- once this slide is a print on the desk, it turns into the flag -->
+      <svg class="flag" style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 720 405" data-flag role="img" aria-label="A red flag with a gold star, hammer and sickle"></svg>
+    </section>
+
+    <section class="d-slide" id="months" data-appear data-group="desk" aria-label="The first months">
+      <div class="desk"></div>
+      <figure class="loose" style="left:-50px;top:690px;width:400px;height:296px;--r:-7deg"><img src="img/palace.jpg" alt="The Winter Palace on the morning after its capture, 26 October 1917"></figure>
+      <img class="medal" src="img/order.webp" alt="The Order of the Red Banner, the first Soviet award, created in 1918" style="left:90px;top:50px;width:150px;height:188px;rotate:-12deg">
+      <div class="print" data-holds="#uprising" style="left:820px;top:90px;width:720px;height:405px;--r:3deg"></div>
+      <div class="frame" style="left:802px;top:72px;width:720px;height:405px;--r:3deg;transform-origin:378px 220.5px"></div>
+      <div class="copy ondesk" style="left:90px;top:270px;width:640px">
+        <h2 data-enter="rise" data-delay="300">The first months</h2>
+        <p class="body" data-enter="rise" data-delay="450">Land goes to the peasants and factories to workers' committees. In January 1918 the elected assembly is shut down, and in March Russia makes peace with Germany.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="civil" data-rel="#months" data-at="1.05 0" data-appear data-group="desk" aria-label="Civil war">
+      <div class="desk"></div>
+      <figure class="paper" style="left:930px;top:40px;width:430px;height:589px;--r:4deg" data-enter="settle" data-delay="300"><img src="img/pravda.jpg" alt="The front page of Pravda, 7 (20) April 1917, with Lenin's April Theses"></figure>
+      <div class="scrap" style="left:820px;top:650px;width:430px;--r:-3deg" data-enter="settle" data-delay="550"><p>Peace, land, bread</p><small>The Bolsheviks' slogan in 1917</small></div>
+      <div class="copy ondesk" style="left:90px;top:150px;width:640px">
+        <h2 data-enter="rise">Civil war</h2>
+        <p class="num" data-enter="rise" data-delay="150">1918 to 1922</p>
+        <p class="body" data-enter="rise" data-delay="300">Trotsky's Red Army fights the Whites and their foreign allies across the old empire. The Reds win, and on 30 December 1922 the Soviet Union is founded.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="end" data-rel="#civil" data-at="1.05 0" data-appear data-group="desk" aria-label="Questions">
+      <div class="desk"></div>
+      <figure class="loose" style="left:1080px;top:90px;width:400px;height:456px;--r:-6deg"><img src="img/tsar.jpg" alt="" style="object-position:50% 20%"></figure>
+      <figure class="loose" style="left:1240px;top:430px;width:420px;height:324px;--r:8deg"><img src="img/feb.jpg" alt=""></figure>
+      <img class="medal" src="img/order.webp" alt="" style="left:870px;top:560px;width:150px;height:188px;rotate:16deg">
+      <div class="copy ondesk" style="left:110px;top:260px;width:760px">
+        <h2 data-enter="rise" style="font-size:150px">Questions?</h2>
+        <p class="body" data-enter="rise" data-delay="150">Thank you for listening.</p>
+      </div>
+      <p class="credits" style="left:110px;top:700px;width:760px" data-enter="fade" data-delay="600">Photographs by John Mayall, William Hall, Boissonnas and Eggler, Pyotr Novitsky, Grigory Goldstein and unknown photographers, 1875 to 1920, with Pravda of April 1917 and the Order of the Red Banner of 1918, all public domain, from Wikimedia Commons. Coastlines from Natural Earth.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* This deck's own parts, run before deck.js:
+   1. data-world="x y scale" centres a slide on that world point.
+   2. The flag and the desk, drawn once.
+   3. The book opening, the arrows of the war, and which slide's words show. */
+(() => {
+  const P = {"petrograd":[5743.3,1172.0],"moscow":[6303.2,1501.0],"berlin":[4811.7,2100.3],"vienna":[5041.1,2569.5],"paris":[4009.1,2466.6],"london":[3874.6,2154.5],"warsaw":[5332.3,2100.9],"tarnow":[5360.5,2345.1],"riga":[5456.4,1560.3],"liege":[4260.5,2292.9],"marne":[4094.0,2465.4]};
+  const W0 = 1600, H0 = 900;
+  const deck = document.querySelector('.d-deck');
+  const slides = [...document.querySelectorAll('.d-world > .d-slide')];
+  deck.dataset.on = (slides.find(x => '#' + x.id === location.hash) || slides[0]).id;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+  // 1. slides placed on the map
+  slides.forEach(s => {
+    if (!s.dataset.world) return;
+    const [cx, cy, sc, r = 0] = s.dataset.world.split(/\s+/).map(Number);
+    s.dataset.at = `${(cx - W0 / 2 * sc) / W0} ${(cy - H0 / 2 * sc) / H0} ${sc} ${r}`;
+  });
+
+  // 2. the flag and the desk, drawn once
+  // the flag on the print: red, a gold star drawn round a hammer and sickle that fly in
+  document.querySelectorAll('[data-flag]').forEach(s => {
+    const gold = '#f4c542';
+    const bg = el('radialGradient', { id: 'flagbg', cx: '50%', cy: '45%', r: '70%' }, el('defs', {}, s));
+    el('stop', { offset: '0', 'stop-color': '#e3262d' }, bg); el('stop', { offset: '1', 'stop-color': '#a8141b' }, bg);
+    el('rect', { width: 720, height: 405, fill: 'url(#flagbg)' }, s);
+    let d = ''; for (let i = 0; i < 10; i++) { const a = (-90 + 36 * i) * Math.PI / 180, q = i % 2 ? 66 : 168; d += (i ? 'L' : 'M') + (360 + q * Math.cos(a)).toFixed(1) + ' ' + (216 + q * Math.sin(a)).toFixed(1); }
+    el('path', { d: d + 'Z', fill: 'none', stroke: gold, 'stroke-width': 9, 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': '1 1', class: 'trace' }, s);
+    const em = el('g', { transform: 'translate(360 222) scale(.95)', fill: gold }, s);
+    const sickle = el('g', { class: 'piece pl' }, em);
+    el('path', { d: 'M-40 30 A 56 56 0 1 1 52 -30 A 46 46 0 1 0 -30 22 Z' }, sickle);
+    el('path', { d: 'M-44 24 L-28 36 L-48 60 L-62 48 Z' }, sickle);
+    const hammer = el('g', { class: 'piece pr' }, em);
+    el('rect', { x: -5, y: -6, width: 10, height: 96, transform: 'translate(-22 -18) rotate(-42.4)' }, hammer);
+    el('rect', { x: -24, y: -24, width: 48, height: 20, rx: 2, transform: 'translate(-22 -18) rotate(-42.4)' }, hammer);
+  });
+
+  // the desk, painted once and shared
+  function rng(seed) { return () => ((seed = Math.imul(seed ^ (seed >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; }
+  {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), R = rng(7);
+    c.width = c.height = 400;
+    x.fillStyle = '#7a7a7a'; x.fillRect(0, 0, 400, 400);
+    for (let i = 0; i < 60; i++) {
+      const cx = R() * 400, cy = R() * 400, r = 20 + R() * 90, g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      const v = R() > .5 ? 255 : 0;
+      g.addColorStop(0, `rgba(${v},${v},${v},${.05 + R() * .06})`); g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+      x.fillStyle = g; x.fillRect(0, 0, 400, 400);
+    }
+    const img = x.getImageData(0, 0, 400, 400);
+    for (let i = 0; i < img.data.length; i += 4) { const n = (R() - .5) * 40; img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n; }
+    x.putImageData(img, 0, 0);
+    const url = `url(${c.toDataURL()})`;
+    const light = 'radial-gradient(ellipse 70% 75% at 55% 42%, #6b6b6c, #353536 55%, #121213)';
+    document.querySelectorAll('.desk').forEach(dk => { dk.style.backgroundImage = `${url}, ${light}`; dk.style.backgroundBlendMode = 'overlay, normal'; });
+  }
+
+  // the uprising carries its own piece of the map: the same spot, so the change is unseen
+  const copies = [...document.querySelectorAll('[data-mapcopy]')].map(m => {
+    const [cx, cy, sc] = m.closest('.d-slide').dataset.world.split(/\s+/).map(Number);
+    m.setAttribute('viewBox', `${cx - W0 / 2 * sc} ${cy - H0 / 2 * sc} ${W0 * sc} ${H0 * sc}`);
+    m.setAttribute('preserveAspectRatio', 'none');
+    el('rect', { x: 0, y: 0, width: 8203, height: 10753, fill: '#e9eef4' }, m);
+    el('image', { href: 'img/map-low.png', x: 0, y: 0, width: 8203, height: 10753, preserveAspectRatio: 'none' }, m);
+    return m;
+  });
+
+  // 3. the war's arrows and the white stars, drawn while the camera travels to the map
+  const LEGS = [
+    { to: 'background', segs: [
+      { pts: ['liege', 'marne'], w: 70, bend: -.25 },
+      { pts: ['tarnow', [5700, 2250]], w: 80, bend: .15 },
+      { pts: [[5180, 1850], 'riga'], w: 60, bend: -.2 } ],
+      marks: [['berlin', 52], ['vienna', 52], ['paris', 52], ['london', 52], ['moscow', 60], ['petrograd', 60, 1]] },
+    // February: the rising spreads from Petrograd to Moscow
+    { to: 'february', segs: [{ pts: ['petrograd', 'moscow'], w: 60, bend: -.2, white: true }], marks: [] },
+  ];
+  const FRONT = [[5423.4, 1548.4], [5488.6, 1566.7], [5624.8, 1650.7], [5674.5, 1765.5], [5668.8, 1901.5], [5680.4, 2068.2], [5652.5, 2224.5], [5696.6, 2352.6], [5742.4, 2486.1], [5813.6, 2587.3], [5878.9, 2689.3], [5958.5, 2777.1]];
+  const TANNENBERG = [5255.7, 1967.5];
+  const svg = document.getElementById('route');
+  const pt = p => typeof p === 'string' ? P[p] : p;
+  const defs = el('defs', {}, svg);
+  function curve(seg) {
+    const [a, b] = seg.pts.map(pt), dx = b[0] - a[0], dy = b[1] - a[1], k = seg.bend || 0, out = [];
+    const c = [(a[0] + b[0]) / 2 - dy * k, (a[1] + b[1]) / 2 + dx * k];
+    for (let i = 0; i <= 60; i++) { const t = i / 60, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); }
+    return out;
+  }
+  const d = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const starPath = r => { let s = ''; for (let i = 0; i < 10; i++) { const a = (-90 + 36 * i) * Math.PI / 180, q = i % 2 ? r * .42 : r; s += (i ? 'L' : 'M') + (q * Math.cos(a)).toFixed(1) + ' ' + (q * Math.sin(a)).toFixed(1); } return s + 'Z'; };
+  let maskId = 0;
+  const legs = LEGS.map(leg => {
+    const g = el('g', { class: 'leg' }, svg);
+    const segs = leg.segs.map(seg => {
+      const pts = curve(seg), w = seg.w, len = [0];
+      for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = len[len.length - 1], head = Math.min(2.2 * w, L * .4);
+      const nrm = i => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+      let base = len.findIndex(v => v >= L - head); if (base < 1) base = 1;
+      const left = [], right = [];
+      for (let i = 0; i <= base; i++) { const u = len[i] / (L - head), hw = .5 * (.5 + .5 * u) * w, n = nrm(i); left.push([pts[i][0] + n[0] * hw, pts[i][1] + n[1] * hw]); right.push([pts[i][0] - n[0] * hw, pts[i][1] - n[1] * hw]); }
+      const nb = nrm(base), B = pts[base], tip = pts[pts.length - 1], hh = 1.1 * w, id = 'm' + (maskId++), pad = 3 * w;
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const m = el('mask', { id, maskUnits: 'userSpaceOnUse', x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, width: Math.max(...xs) - Math.min(...xs) + 2 * pad, height: Math.max(...ys) - Math.min(...ys) + 2 * pad }, defs);
+      const reveal = el('path', { d: d(pts), fill: 'none', stroke: '#fff', 'stroke-width': 3 * w, pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 }, m);
+      const sg = el('g', { mask: `url(#${id})` }, g);
+      el('path', { class: seg.white ? 'band white' : 'band', d: d([...left, [B[0] + nb[0] * hh, B[1] + nb[1] * hh], tip, [B[0] - nb[0] * hh, B[1] - nb[1] * hh], ...right.reverse()]) + 'Z', 'stroke-width': .3 * w }, sg);
+      sg.style.display = 'none';
+      return { L, reveal, sg };
+    });
+    const total = segs.reduce((a, s) => a + s.L, 0) || 1;
+    let acc = 0; segs.forEach(s => { s.a = acc / total; acc += s.L; s.b = acc / total; });
+    const marks = leg.marks.map(([name, r, key]) => { const [x, y] = P[name], mg = el('g', { class: 'mark' }, key ? svg : g); el('path', { d: starPath(r), 'stroke-width': r * .12 }, mg); return { mg, x, y, key }; });
+    return { g, k: slides.findIndex(s => s.id === leg.to), segs, marks };
+  });
+
+  {
+    const g = el('g', { class: 'leg' }, svg), xs = FRONT.map(p => p[0]), ys = FRONT.map(p => p[1]);
+    const m = el('mask', { id: 'frontm', maskUnits: 'userSpaceOnUse', x: Math.min(...xs) - 80, y: Math.min(...ys) - 80, width: Math.max(...xs) - Math.min(...xs) + 160, height: Math.max(...ys) - Math.min(...ys) + 160 }, defs);
+    el('path', { class: 'front-reveal', d: d(FRONT), 'stroke-width': 80, pathLength: 1 }, m);
+    const fg = el('g', { mask: 'url(#frontm)' }, g);
+    el('path', { class: 'front-halo', d: d(FRONT) }, fg); el('path', { class: 'front', d: d(FRONT) }, fg);
+    let bp = ''; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, q = i % 2 ? 34 : 78; bp += (i ? 'L' : 'M') + (TANNENBERG[0] + q * Math.cos(a)).toFixed(1) + ' ' + (TANNENBERG[1] + q * Math.sin(a)).toFixed(1); }
+    el('path', { d: bp + 'Z', 'stroke-width': 8 }, el('g', { class: 'boom' }, g));
+  }
+
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const smooth = (a, b, t) => { const x = clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const here = (s, on) => { if (s) s.classList.toggle('here', on); };
+
+  // the book: the cover swings open and the page widens while the camera dives into it
+  const book = slides.findIndex(s => s.id === 'book'), title = slides[book + 1];
+  const cover = document.getElementById('cover'), voidEl = document.getElementById('void');
+  const PG = { x: 647, y: 225, w: 800, h: 450, c: 306 };
+  function openBook(f) {
+    const u = smooth(0, .55, f), ang = -178 * u;
+    cover.style.transform = `rotateY(${ang}deg)`;
+    const edge = Math.max(0, PG.c * Math.cos(ang * Math.PI / 180)), hole = PG.c + (PG.w - PG.c) * smooth(.15, .7, f);
+    if (f <= 0) { voidEl.style.clipPath = ''; title.style.clipPath = 'inset(0 100% 0 0)'; return; }
+    const x0 = PG.x, x1 = PG.x + hole, y0 = PG.y, y1 = PG.y + PG.h;
+    voidEl.style.clipPath = `polygon(evenodd, -10% -10%, 110% -10%, 110% 110%, -10% 110%, -10% -10%, ${x0}px ${y0}px, ${x1}px ${y0}px, ${x1}px ${y1}px, ${x0}px ${y1}px, ${x0}px ${y0}px)`;
+    title.style.clipPath = f >= 1 ? '' : `inset(0 ${(1 - hole / PG.w) * 100}% 0 ${edge / PG.w * 100}%)`;
+  }
+
+  deck.addEventListener('deck:move', e => {
+    const { from, to, t } = e.detail, at = from + (to - from) * t;
+    const sc = i => +(slides[i].dataset.at || '0 0 1').split(' ')[2] || 1;
+    deck.classList.toggle('far', t < 1 && slides[to].dataset.at && slides[from].dataset.at && sc(to) / sc(from) > 2.5);
+    openBook(clamp01(at - book));
+    deck.dataset.on = slides[t > .5 ? to : from].id;
+    const up = slides.findIndex(s => s.id === 'uprising');
+    slides[up].classList.toggle('held', at > up + .05);
+    if (from !== to && t < 1) here(slides[from], false);
+    const early = (from === book && to === book + 1) ? .2 : .85;
+    if (t >= early) { slides.forEach(s => s !== slides[to] && s.classList.remove('here')); here(slides[to], true); }
+    for (const leg of legs) {
+      const f = clamp01(at - (leg.k - 1));
+      for (const s of leg.segs) {
+        const u = clamp01((f - s.a) / (s.b - s.a || 1));
+        s.sg.style.display = u > 0 ? '' : 'none';
+        s.reveal.setAttribute('stroke-dashoffset', 1 - u);
+      }
+      const m = smooth(.82, 1, f);
+      for (const mk of leg.marks) { mk.mg.setAttribute('transform', `translate(${mk.x} ${mk.y}) scale(${m}) rotate(${(1 - m) * -144})`); mk.mg.style.display = m > 0 ? '' : 'none'; if (!mk.key) mk.mg.style.opacity = 1 - smooth(leg.k, leg.k + .6, at); }
+      leg.g.classList.toggle('old', at - leg.k > 1.5);
+    }
+  });
+
+  // the vector map goes inline; Petrograd, where the camera gets close, gets a small sharp copy on top
+  const low = document.getElementById('map-low');
+  fetch('img/map.svg').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    low.insertAdjacentHTML('afterend', t);
+    const big = low.nextElementSibling;
+    big.querySelectorAll('use').forEach(u => u.removeAttribute('fill'));
+    const box = [5100, 800, 1600, 900];
+    const patch = el('svg', { viewBox: box.join(' '), width: box[2], height: box[3], 'aria-hidden': 'true' });
+    patch.style.cssText = `left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;height:${box[3]}px`;
+    el('use', { href: '#land', class: 'land' }, patch); el('use', { href: '#land', class: 'key', 'clip-path': 'url(#cp)' }, patch); el('use', { href: '#lakes', class: 'lakes' }, patch);
+    big.after(patch);
+    copies.forEach(m => { el('use', { href: '#land', class: 'land' }, m); el('use', { href: '#land', class: 'key', 'clip-path': 'url(#cp)' }, m); el('use', { href: '#lakes', class: 'lakes' }, m); });
+  }).catch(() => { const i = new Image(); i.src = 'img/map.svg'; i.alt = ''; low.after(i); });
+})();
+</script>
+<script src="../../assets/deck/deck.js"></script>
+</body>
+</html>

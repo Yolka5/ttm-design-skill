@@ -1,6 +1,6 @@
 ---
 name: ttm-design
-description: A complete web design system for building pages, sites, phone apps and small interactive tools that look designed rather than generated. It asks a few questions first, then makes three decisions in order, the job (a Use page that people work with or read, or a Show page that makes an impression), the family (the look - Cinematic, Editorial, Bold, Luminous or Plain, or a new one learned from references) and a direction drawn from the subject's own material, and follows only the rules that fit. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including company and brand websites, landing pages, product and launch pages, phone app screens, app showcases, year-in-review stories, sections of an existing site, articles, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts and small tools such as engineering or FRC motor calculators, and also when the user shares sites, screenshots or videos they like and wants that style, even if they never mention design.
+description: A complete web design system for building pages, sites, phone apps and small interactive tools that look designed rather than generated. It asks a few questions first, then makes three decisions in order, the job (a Use page that people work with or read, or a Show page that makes an impression), the family (the look - Cinematic, Editorial, Bold, Luminous or Plain, or a new one learned from references) and a direction drawn from the subject's own material, and follows only the rules that fit. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including company and brand websites, landing pages, product and launch pages, phone app screens, app showcases, year-in-review stories, presentations and slide decks for a talk, sections of an existing site, articles, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts and small tools such as engineering or FRC motor calculators, and also when the user shares sites, screenshots or videos they like and wants that style, even if they never mention design.
 ---
 
 # TTM-Design
@@ -25,7 +25,7 @@ When the user brings sites, screenshots or videos and wants that style, or the s
 | | Use | Show |
 | --- | --- | --- |
 | Job | Get something done or understood | Make an impression: trust, desire, presence |
-| Examples | Calculators, dashboards, settings, forms, sign-in, phone apps, docs, articles, lessons, news | Brand and company sites, product and launch pages, portfolios, app showcases, year-in-review stories |
+| Examples | Calculators, dashboards, settings, forms, sign-in, phone apps, docs, articles, lessons, news | Brand and company sites, product and launch pages, portfolios, app showcases, year-in-review stories, presentations |
 | Visitor | Comes back, or stays to work or read | Arrives once and decides fast |
 | Success | Clear, correct, quick | Remembered, felt before it is read |
 | Leads with | The answer, the data or the text | One strong image, video, object or headline |
@@ -34,7 +34,7 @@ When the user brings sites, screenshots or videos and wants that style, or the s
 
 Signs it is **Show**: a company, product or person is the subject; the user talks about how it should feel; there are renders, photos or video; it is the front door of a site. Signs it is **Use**: there are inputs, data or a lot of text; people will return to it; it answers a question.
 
-Tie-breakers. If the page has inputs or data to work with, it is Use, even when it belongs to a brand. If its main job is to be looked at once, it is Show, even when it carries some text. Ask only when neither settles it.
+Tie-breakers. A presentation given to a room is Show, deck shape, even when it teaches; the same material read alone is a Read page. If the page has inputs or data to work with, it is Use, even when it belongs to a brand. If its main job is to be looked at once, it is Show, even when it carries some text. Ask only when neither settles it.
 
 ### Shapes
 
@@ -50,6 +50,7 @@ Tie-breakers. If the page has inputs or data to work with, it is Use, even when 
 | Brand world | `show/world.md` | The product's material runs through every section (packaging, food, consumer brands) |
 | Stories | `show/stories.md` | One idea per screen, tapped or swiped: recaps, year in review, onboarding stories |
 | App showcase | `show/showcase.md` | Presenting an app: phones on colour fields, cards floating off them |
+| Deck | `show/deck.md` | A talk clicked through in front of a room: one world, slides as camera stops, things that carry over |
 
 Show pages also read `show/art-direction.md`, `show/brand.md` and `show/motion.md`. Read your side's files and `references/shared/`. Do not read the other side's files.
 
@@ -138,6 +139,7 @@ These read as AI-generated, because they are decoration pretending to be informa
 | `assets/moves/moves.css`, `moves.js` | Working code for the moves: shaped edges, drawn lines and marks, rolling numbers, light sweeps, glows that follow the pointer, cycling words, dot charts, the floating tab bar, sheets, springs. |
 | `assets/controls.css`, `menu.js`, `editor.*`, `decision.*`, `sketch.js` | Use parts: buttons, inputs, menus, editors, decision dialogs, hand-drawn SVG. |
 | `assets/motion/`, `assets/show.css`, `show.js` | Show parts: sheets, reveals, parallax, pills, nav, openings, product sequence, carousel, footer. |
+| `assets/deck/deck.css`, `deck.js` | The deck engine: slides placed in one world, a camera that pans, rises and zooms between them, carry-over of keyed things, builds, entrances, clicker keys. |
 | `assets/templates/` | Starting files for each shape. Copy one instead of starting from nothing. |
 | `examples/` | Worked demo pages, one or more per family, each with `why.md` explaining every choice. Open them and screenshot them before building in that family. |
 | `assets/originals/` | Exact code from the TTM site. Its colours and fonts stay out. |
@@ -145,6 +147,7 @@ These read as AI-generated, because they are decoration pretending to be informa
 | `scripts/shoot.mjs` | Screenshots desktop and phone, light and dark; `--scroll` adds a shot per screen, `--frames` records a motion frame strip, `--steps` shoots each step of stories, tabs or carousels. |
 | `scripts/find_images.py` | Finds and downloads openly licensed photos, writes the credits and a contact sheet to look at. |
 | `scripts/cutout.py` | Cuts an object out of a photo by its colour or a box, for things that drop and float. |
+| `scripts/star3d.py` | Renders a glossy faceted star (ruby, optional gold or steel rim) as a transparent image, for decks and badges. |
 | `scripts/collage.py`, `ground.py` | Cut-outs, tints, backing shapes, renders onto the page's ground. |
 
 For a single-file artifact, paste only the CSS and JS the page uses into the file, since artifacts cannot link to these files.

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-kind="show" data-family="cinematic" data-shape="deck">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo 11</title>
+<meta name="claude:search" content="A nine-slide presentation about the Apollo 11 Moon landing, told as one camera journey through space. Click or press the arrow keys to move: the camera pans to the crew, rises with the launch, flies to the Moon, zooms into the landing site and pulls back to a photo on a desk. A worked example of a cinematic, Prezi-like or Keynote Magic Move style slide deck built in HTML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Sans:wght@400..600&family=Inter+Tight:wght@200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck/deck.css">
+<style>
+  /* Cinematic, set for a dark room: near-black space, the photographs carry the colour,
+     one gold taken from the mission patch for numbers. */
+  :root {
+    --ground: #07080a;
+    --ink: #f4f3ef;
+    --soft: #b9b8b2;
+    --gold: #e6b450;
+    --desk: #141317;
+    --paper: #efece4;
+    --font-display: 'Archivo', system-ui, sans-serif;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+    --font-num: 'Inter Tight', 'Archivo', system-ui, sans-serif;
+  }
+  html, body { margin: 0; background: var(--ground); }
+  .d-deck { --d-ground: var(--ground); --d-ink: var(--ink); --d-font-body: var(--font-body); font-family: var(--font-body); }
+
+  .d-slide > * { position: absolute; margin: 0; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .title { font: 800 164px/.88 var(--font-display); font-stretch: 112%; letter-spacing: -.01em; white-space: nowrap; }
+  h2 { font: 700 var(--d-h2)/.95 var(--font-display); font-stretch: 112%; letter-spacing: -.005em; }
+  .lead { font-size: var(--d-lead); line-height: 1.2; color: var(--soft); }
+  .body { font-size: var(--d-body); line-height: 1.38; color: var(--soft); }
+  .body b { color: var(--ink); font-weight: 600; }
+  /* a slide's words live in one placed block and flow, so a heading that wraps pushes the rest down */
+  .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+  .copy > * { margin: 0; }
+  .copy h2 + * { margin-top: 6px; }
+  .stat { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 -6px; }
+  .num { font: 250 var(--d-number)/1 var(--font-num); color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .unit { font: 400 52px/1 var(--font-body); color: var(--soft); }
+
+  /* the mission patch: the deck's mark, big on the first and last slide, small in between */
+  .patch { width: 600px; height: 600px; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .55)); }
+  .patch.small { width: 112px; height: 112px; filter: none; }
+  .photo { border-radius: 14px; overflow: hidden; background: #1a1b1f; }
+  .cut { object-fit: contain; }
+  .print { box-shadow: 0 0 0 16px var(--paper), 0 34px 60px rgba(0, 0, 0, .55); background: var(--paper); }
+
+  /* the room between slides */
+  .stars { background-size: 1100px 1100px; }
+  .sky { background: linear-gradient(to bottom, transparent 0%, transparent 36%, #0b1f3b 58%, #173f72 80%, #2a68ad 100%); }
+  .desk {
+    left: -500px; top: -400px; width: 3900px; height: 1700px;
+    background:
+      radial-gradient(ellipse 34% 40% at 24% 46%, rgba(255, 220, 170, .11), transparent 70%),
+      radial-gradient(ellipse 30% 40% at 68% 46%, rgba(255, 220, 170, .08), transparent 70%),
+      var(--desk);
+  }
+
+  .names { list-style: none; padding: 0; display: grid; gap: 26px; margin-top: 18px !important; }
+  .names b { display: block; font: 700 46px/1.1 var(--font-display); font-stretch: 108%; color: var(--ink); }
+  .names span { font-size: 32px; color: var(--soft); }
+
+  .shade { inset: 0; background: linear-gradient(90deg, rgba(4, 5, 7, .9) 0%, rgba(4, 5, 7, .72) 34%, rgba(4, 5, 7, 0) 62%); }
+  .quote { margin-top: 40px !important; font: 300 44px/1.2 var(--font-display); font-stretch: 105%; color: var(--ink); }
+  .quote cite { display: block; margin-top: 18px; font: 400 28px/1 var(--font-body); font-style: normal; color: var(--soft); }
+  .credit { font-size: 22px; line-height: 1.4; color: #8f8e88; }
+
+  #launch .body, #launch .lead { color: #e4e6ea; }
+  .eagle { mix-blend-mode: screen; }
+</style>
+</head>
+<body>
+<main class="d-deck" aria-label="Apollo 11, a presentation" aria-roledescription="presentation">
+  <div class="d-world">
+    <div class="d-layer stars" data-depth=".35" style="left:-1400px;top:-2600px;width:10600px;height:5000px"></div>
+    <div class="d-layer sky" style="left:3480px;top:-1400px;width:2000px;height:2400px"></div>
+
+    <section class="d-slide" id="title" data-at="0 0" aria-label="Apollo 11">
+      <div class="patch" data-key="patch" data-enter="spin" style="left:110px;top:190px;width:520px;height:520px;--from-x:-700px;--from-y:-560px"><img class="cut" src="img/patch.png" alt="The Apollo 11 mission patch: an eagle landing on the Moon with Earth behind"></div>
+      <h1 class="title" data-enter="rise" data-delay="1500" style="left:690px;top:330px">Apollo 11</h1>
+      <p class="lead" data-enter="rise" data-delay="1750" style="left:696px;top:500px;width:700px">The first people to walk on the Moon, July 1969</p>
+    </section>
+
+    <section class="d-slide" id="crew" data-rel="#title" data-at="1.15 0">
+      <div class="patch small" data-key="patch" style="left:90px;top:70px"><img class="cut" src="img/patch.png" alt=""></div>
+      <div class="photo" style="left:760px;top:140px;width:740px;height:581px"><img src="img/crew.jpg" alt="Armstrong, Collins and Aldrin in their spacesuits"></div>
+      <div class="copy" style="left:110px;top:250px;width:600px">
+        <h2 data-enter="rise">Three men</h2>
+        <ul class="names">
+          <li data-step="1" data-enter="rise"><b>Neil Armstrong</b><span>commander, first out</span></li>
+          <li data-step="2" data-enter="rise"><b>Buzz Aldrin</b><span>flew the lander with him</span></li>
+          <li data-step="3" data-enter="rise"><b>Michael Collins</b><span>stayed in orbit, alone</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="d-slide" id="launch" data-rel="#crew" data-at="1.15 0">
+      <div class="patch small" data-key="patch" style="left:90px;top:70px"><img class="cut" src="img/patch.png" alt=""></div>
+      <div class="photo" style="left:900px;top:0;width:700px;height:900px;border-radius:0"><img src="img/launch.jpg" alt="The Saturn V rocket lifting off its pad in clouds of smoke" style="object-position:50% 30%"></div>
+      <div class="copy" style="left:110px;top:230px;width:700px">
+        <h2 data-enter="rise">Launch</h2>
+        <p class="lead" data-enter="rise" data-delay="150">16 July 1969, 9:32 in the morning, Florida</p>
+        <div class="stat" data-enter="rise" data-delay="300"><b class="num" data-count="111" data-delay="300">111</b><span class="unit">metres</span></div>
+        <p class="body" data-enter="rise" data-delay="450">The Saturn V stood taller than a 30-storey building.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="trip" data-rel="#launch" data-at="0 -1.3">
+      <div class="patch small" data-key="patch" style="left:90px;top:70px"><img class="cut" src="img/patch.png" alt=""></div>
+      <div class="earth" data-key="earth" style="left:930px;top:120px;width:540px;height:666px"><img class="cut" src="img/earth.png" alt="Earth seen from Apollo 11 on the way to the Moon"></div>
+      <div class="copy" style="left:110px;top:220px;width:760px">
+        <h2 data-enter="rise">Three days to the Moon</h2>
+        <div class="stat" data-enter="rise" data-delay="200"><b class="num" data-count="384000" data-delay="200">384,000</b><span class="unit">km</span></div>
+        <p class="body" data-enter="rise" data-delay="350">They reached orbit around the Moon on 19 July.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="landing" data-rel="#trip" data-at="1.35 0">
+      <div class="patch small" data-key="patch" style="left:90px;top:70px"><img class="cut" src="img/patch.png" alt=""></div>
+      <div class="earth" data-key="earth" style="left:700px;top:44px;width:104px;height:128px"><img class="cut" src="img/earth.png" alt=""></div>
+      <div class="moon" style="left:780px;top:0;width:900px;height:900px">
+        <img class="cut" src="img/moon.png" alt="The full Moon">
+        <div id="tranquility" style="position:absolute;left:598px;top:432px;width:64px;height:36px"></div>
+      </div>
+      <div class="copy" style="left:110px;top:210px;width:600px">
+        <h2 data-enter="rise">The Eagle lands</h2>
+        <p class="body" data-enter="rise" data-delay="150">20 July. Armstrong and Aldrin flew the lander down while Collins waited above.</p>
+      </div>
+      <div class="eagle" data-enter="fly" data-delay="200" style="left:150px;top:610px;width:340px;height:282px;--from-x:560px;--from-y:-480px;--from-r:14deg;--from-s:.45;--d-dur:2400ms"><img class="cut" src="img/eagle.jpg" alt="The lunar module Eagle in orbit, legs down"></div>
+    </section>
+
+    <section class="d-slide" id="step" data-in="#tranquility" data-appear data-group="surface">
+      <div class="photo" data-key="surface" style="left:0;top:0;width:1600px;height:900px;border-radius:0"><img src="img/aldrin.jpg" alt="Buzz Aldrin standing on the Moon, photographed by Neil Armstrong" style="object-position:50% 9%"></div>
+      <div class="shade"></div>
+      <div class="copy" style="left:100px;top:150px;width:480px">
+        <h2 data-enter="rise">First steps</h2>
+        <p class="body" data-enter="rise" data-delay="150">21 July, just before 3 in the morning, UTC. Armstrong stepped down first, then took this photo of Aldrin.</p>
+        <blockquote class="quote" data-step="1" data-enter="rise">“That's one small step for man, one giant leap for mankind.”<cite>Neil Armstrong</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="d-slide" id="left" data-rel="#step" data-at="1 0" data-appear data-group="surface" style="background:var(--ground)">
+      <div class="photo" data-key="surface" style="left:110px;top:140px;width:620px;height:620px"><img src="img/bootprint.jpg" alt="A bootprint in the grey lunar dust"></div>
+      <div class="copy" style="left:820px;top:150px;width:680px">
+        <h2 data-enter="rise">What they left</h2>
+        <p class="body" data-enter="rise" data-delay="150">Two and a half hours outside. A flag, a plaque, a mirror that scientists still bounce lasers off, and bootprints with no wind to blow them away.</p>
+        <p class="body" data-step="1" data-enter="rise">They brought home <b>21.5 kg</b> of Moon rock and dust.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="home" data-appear data-group="home" aria-label="Home">
+      <div class="desk"></div>
+      <div class="patch small" data-key="patch" style="left:90px;top:70px"><img class="cut" src="img/patch.png" alt=""></div>
+      <div class="print" data-holds="#left" style="left:110px;top:200px;width:760px;height:427.5px;--r:-3deg"></div>
+      <div class="print" data-enter="settle" data-delay="150" style="left:1030px;top:70px;width:400px;height:400px;--r:4deg;--from-r:9deg"><img src="img/home.jpg" alt="The crew smiling through the window of their quarantine trailer"></div>
+      <div class="copy" style="left:1000px;top:540px;width:540px">
+        <h2 data-enter="rise" data-delay="300">Home</h2>
+        <p class="body" data-enter="rise" data-delay="450">Splashdown on 24 July, then 21 days in quarantine, in case of germs from the Moon.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="end" data-rel="#home" data-at="1 0" data-appear data-group="home">
+      <div class="patch" data-key="patch" style="left:170px;top:150px"><img class="cut" src="img/patch.png" alt="The Apollo 11 mission patch"></div>
+      <div class="copy" style="left:860px;top:300px;width:700px">
+        <h2 data-enter="rise" data-delay="200" style="font-size:132px">Thank you</h2>
+        <p class="lead" data-enter="rise" data-delay="400">Questions?</p>
+      </div>
+      <p class="credit" data-enter="fade" data-delay="700" style="left:866px;top:790px;width:700px">Photographs: NASA. Full Moon: Gregory H. Revera, CC BY-SA 3.0.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+  // a fixed starfield, the same on every visit: dots of a few sizes, a few bright ones
+  (() => {
+    let seed = 11;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const c = document.createElement('canvas');
+    c.width = c.height = 1100;
+    const g = c.getContext('2d');
+    for (let i = 0; i < 520; i++) {
+      const r = rnd() < .04 ? 1.1 + rnd() * .9 : .35 + rnd() * .7;
+      g.fillStyle = `rgba(255,255,255,${.25 + rnd() * .6})`;
+      g.beginPath(); g.arc(rnd() * 1100, rnd() * 1100, r, 0, 7); g.fill();
+    }
+    document.querySelector('.stars').style.backgroundImage = `url(${c.toDataURL()})`;
+  })();
+</script>
+<script src="../../assets/deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Napoleon: pick a palette</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600..700&family=Archivo:wdth,wght@100,500..900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 28px; background: #2a2b2f; font-family: 'Archivo', sans-serif; color: #eee; }
+  .row { display: grid; grid-template-columns: 220px 800px 800px; gap: 20px; align-items: center; margin-bottom: 28px; }
+  .name { font: 800 30px/1.05 'Archivo'; }
+  .name small { display: block; margin-top: 10px; font: 500 16px/1.35 'Archivo'; color: #bbb; }
+  .card { width: 800px; height: 450px; overflow: hidden; position: relative; }
+  .stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform: scale(.5); transform-origin: 0 0; background: var(--sea); overflow: hidden; }
+  .stage > * { position: absolute; margin: 0; }
+  .map { left: 0; top: 0; width: 1600px; height: 900px; }
+  .map .land { fill: var(--land); } .map .key { fill: var(--key); } .map .lakes { fill: var(--sea); }
+  .cloud { opacity: var(--cloud, .95); }
+  .vig { inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--vig, rgba(40, 0, 8, .28))); }
+  h1 { font: 700 290px/.8 'Oswald'; text-transform: uppercase; color: var(--head); letter-spacing: -.01em; }
+  h2 { font: 800 76px/.95 'Archivo'; text-transform: uppercase; color: var(--head); }
+  p.b { font: 500 36px/1.3 'Archivo'; color: var(--ink); }
+  .cut { filter: grayscale(1) contrast(1.15); }
+
+  .revolution { --sea: #eef0f4; --land: #d3202b; --key: #1c1d26; --head: #d3202b; --ink: #1c1d26; --star: #d3202b; --star2: #9e1019; --mark: #fff; --arrow: #1c1d26; }
+  .tricolore { --sea: #f4f0e8; --land: #233c8f; --key: #d72631; --head: #233c8f; --ink: #172352; --star: #d72631; --star2: #9a1420; --mark: #fff; --arrow: #d72631; --vig: rgba(10, 20, 60, .25); }
+  .ink { --sea: #ece5d6; --land: #1e1c1a; --key: #c62a2a; --head: #c62a2a; --ink: #1e1c1a; --star: #c62a2a; --star2: #8c1515; --mark: #ece5d6; --arrow: #c62a2a; --vig: rgba(30, 20, 10, .3); }
+  .night { --sea: #0d1322; --land: #c39a4b; --key: #f3ead2; --head: #f3ead2; --ink: #e9e1cb; --star: #c39a4b; --star2: #8a6a2c; --mark: #0d1322; --arrow: #e0473f; --cloud: .28; --vig: rgba(0, 0, 0, .45); }
+</style>
+</head>
+<body>
+<div id="rows"></div>
+<script>
+const P = [
+  ['revolution', 'Revolution red', 'Red land, pale sky, France in near-black. The video\'s own colours.'],
+  ['tricolore', 'Tricolore', 'French blue land, red for France and his marches, warm paper sea.'],
+  ['ink', 'Ink and bone', 'Black land on bone paper, France and the routes in red. A war poster.'],
+  ['night', 'Imperial night', 'A dark sea, gold land, France in ivory, red routes.'],
+];
+// a faceted star: each point has a light half and a dark half
+function star(cx, cy, r, a = 'var(--star)', b = 'var(--star2)', turn = 0) {
+  let s = '';
+  for (let k = 0; k < 5; k++) {
+    const ang = (o) => (turn - 90 + 72 * k + o) * Math.PI / 180;
+    const O = [cx + r * Math.cos(ang(0)), cy + r * Math.sin(ang(0))];
+    const L = [cx + .42 * r * Math.cos(ang(-36)), cy + .42 * r * Math.sin(ang(-36))];
+    const R = [cx + .42 * r * Math.cos(ang(36)), cy + .42 * r * Math.sin(ang(36))];
+    s += `<path d="M${cx} ${cy}L${L}L${O}Z" fill="${b}"/><path d="M${cx} ${cy}L${O}L${R}Z" fill="${a}"/>`;
+  }
+  return s;
+}
+// the Europe view: world px, 1 px = 1 km
+const V = { x: 4000 - 2160, y: 2620 - 1215, w: 4320, h: 2430 };
+const W = (x, y) => [(x - V.x) / 2.7, (y - V.y) / 2.7];
+const paris = W(4009, 2467), aj = W(4446, 3270), aus = W(5064, 2464);
+function title(p) {
+  return `<div class="stage">
+    <img class="cloud" src="img/cloud4.webp" style="left:-200px;top:520px;width:1100px;height:550px">
+    <img class="cloud" src="img/cloud2.webp" style="left:900px;top:560px;width:1000px;height:500px">
+    <svg style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 1600 900">${star(330, 520, 210, undefined, undefined, -8)}${star(1250, 470, 260, undefined, undefined, 10)}${star(1500, 760, 120)}</svg>
+    <h1 style="left:0;width:1600px;top:60px;text-align:center">Napoleon</h1>
+    <img class="cut" src="img/study-cut.webp" style="left:690px;top:150px;width:216px;height:750px;object-fit:contain">
+    <img class="cloud" src="img/cloud3.webp" style="left:200px;top:700px;width:1200px;height:600px">
+    <div class="vig"></div>
+  </div>`;
+}
+function map(p) {
+  const mx = (paris[0] + aus[0]) / 2, my = Math.min(paris[1], aus[1]) - 90;
+  return `<div class="stage">
+    <svg class="map" viewBox="${V.x} ${V.y} ${V.w} ${V.h}"><use href="#land" class="land"/><use href="#land" class="key" clip-path="url(#fr)"/><use href="#lakes" class="lakes"/></svg>
+    <img class="cloud" src="img/cloud1.webp" style="left:-160px;top:640px;width:900px;height:450px">
+    <img class="cloud" src="img/cloud3.webp" style="left:1150px;top:-120px;width:800px;height:400px">
+    <svg style="left:0;top:0;width:1600px;height:900px;overflow:visible" viewBox="0 0 1600 900">
+      <path d="M${paris[0] + 30} ${paris[1] - 20} Q ${mx} ${my} ${aus[0] - 40} ${aus[1] - 8}" fill="none" stroke="var(--arrow)" stroke-width="22" stroke-linecap="round" opacity=".9"/>
+      <path d="M${aus[0] - 10} ${aus[1] - 2} l -50 -36 l 6 64 z" fill="var(--arrow)" opacity=".9"/>
+      ${star(aj[0], aj[1], 34, 'var(--mark)', 'var(--mark)')}${star(aus[0], aus[1], 30, 'var(--mark)', 'var(--mark)')}
+      ${star(paris[0], paris[1], 40, 'var(--star)', 'var(--star2)')}
+    </svg>
+    <div style="left:80px;top:250px;width:470px">
+      <h2>Born on Corsica</h2>
+      <p class="b" style="margin-top:22px">Ajaccio, 15 August 1769. France took the island the year before.</p>
+    </div>
+    <div class="vig"></div>
+  </div>`;
+}
+fetch('img/map.svg').then(r => r.text()).then(t => {
+  const holder = document.createElement('div'); holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  holder.innerHTML = t; document.body.prepend(holder);
+  const s = holder.querySelector('svg'); s.querySelector('#land').removeAttribute('fill'); s.querySelector('#lakes').removeAttribute('fill');
+  document.getElementById('rows').innerHTML = P.map(([k, n, d], i) => `<div class="row ${k}"><div class="name">${i + 1}. ${n}<small>${d}</small></div><div class="card">${title()}</div><div class="card">${map()}</div></div>`).join('');
+});
+</script>
+</body>
+</html>

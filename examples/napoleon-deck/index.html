@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-kind="show" data-family="bold" data-shape="deck" data-palette="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Napoleon</title>
+<meta name="claude:search" content="A twelve-slide presentation about Napoleon Bonaparte, told as one camera journey over a flat poster map of Europe with France picked out in a second colour. Arrows draw his marches as the camera follows them, from Corsica to Italy and Egypt, over the Alps, to Austerlitz, Moscow and back, to Elba, Waterloo and St Helena. The camera dives into the Alps, where Napoleon on his horse bursts out of a Legion of Honour star, and the last view pulls back into a print on a desk. Two palettes: ink and bone, and imperial night. A worked example of a map-led, Prezi-like slide deck built in HTML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600..700&family=Archivo:wdth,wght@75..100,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck/deck.css">
+<style>
+  /* Bold, set like a war poster after the Russian Revolution deck: a flat map in one strong colour,
+     France picked out in a second, his marches drawn as arrows, every picture in black and white.
+     Two palettes; press P to switch. */
+  [data-palette="ink"] {
+    --sea: #ece5d6; --land: #1e1c1a; --key: #c62a2a;
+    --head: #c62a2a; --ink: #1e1c1a;            /* words on the sea */
+    --head-land: #c62a2a; --on-land: #ece5d6;   /* words on the land */
+    --head-key: #ece5d6; --on-key: #ece5d6;     /* words on France */
+    --mark: #ece5d6; --mark-edge: #1e1c1a; --mark-key: #1e1c1a;
+    --arrow: #c62a2a; --arrow-edge: #ece5d6; --retreat: #ece5d6;
+    --em-a: #d8352e; --em-a2: #b3231f; --em-b: #1e1c1a; --em-rim: #ece5d6; --em-c: #ece5d6; --em-ring: #1e1c1a; --em-n: #c62a2a;
+    --paper: #f3eee3; --cloud: .96; --vig: rgba(40, 24, 10, .32); --desk: #2a2a2b;
+    --sweep: rgba(236, 229, 214, .82);
+  }
+  [data-palette="night"] {
+    --sea: #0d1322; --land: #c39a4b; --key: #f3ead2;
+    --head: #f3ead2; --ink: #e6dcc3;
+    --head-land: #0d1322; --on-land: #0d1322;
+    --head-key: #0d1322; --on-key: #0d1322;
+    --mark: #0d1322; --mark-edge: #f3ead2; --mark-key: #e0473f;
+    --arrow: #e0473f; --arrow-edge: #0d1322; --retreat: #f3ead2;
+    --em-a: #f8f1de; --em-a2: #ddd2b6; --em-b: #0d1322; --em-rim: #c39a4b; --em-c: #c39a4b; --em-ring: #0d1322; --em-n: #0d1322;
+    --paper: #f3ead2; --cloud: .3; --vig: rgba(0, 0, 0, .5); --desk: #1c1d22;
+    --sweep: rgba(243, 234, 210, .7);
+  }
+  :root { --font-display: 'Oswald', 'Archivo', system-ui, sans-serif; --font-body: 'Archivo', system-ui, sans-serif; }
+  html, body { margin: 0; background: var(--sea); }
+  .d-deck {
+    --d-ground: var(--sea); --d-ink: var(--ink); --d-font-body: var(--font-body);
+    --d-hint: var(--ink);
+    font-family: var(--font-body);
+  }
+  /* darker edges on the screen, like the poster decks */
+  .d-deck::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2147483500;
+    background: radial-gradient(ellipse at 50% 45%, transparent 52%, var(--vig));
+  }
+
+  .d-slide > * { position: absolute; margin: 0; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* the map and the marches live in the world, under every slide */
+  .map img, .map svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+  .map .land { fill: var(--land); } .map .key { fill: var(--key); } .map .lakes { fill: var(--sea); }
+  .far .map svg { visibility: hidden; }   /* during a long zoom out the small map picture stands in */
+  .cloud { opacity: var(--cloud); pointer-events: none; }
+  .cloud img { object-fit: fill; }
+  .route { overflow: visible; }
+  .route .band { fill: var(--arrow); stroke: var(--arrow-edge); paint-order: stroke; stroke-linejoin: round; }
+  .route .dash { fill: none; stroke: var(--arrow); stroke-linecap: butt; }
+  .route .retreat .band { fill: var(--retreat); stroke: var(--arrow); }
+  .route .mark path { fill: var(--mark); stroke: var(--mark-edge); stroke-linejoin: round; }
+  .route .mark.key path { fill: var(--mark-key); }
+  .route .old { opacity: .22; }
+
+  /* a stop's words and prints are there only while the camera is on it */
+  .d-slide[data-world] > * { transition: filter .45s ease; }
+  .d-slide[data-world]:not(.here) > * { filter: opacity(0); }
+
+  /* words: red on the sea, light on the land, as the Revolution deck sets them */
+  h1 { font: 700 290px/.8 var(--font-display); text-transform: uppercase; color: var(--head); letter-spacing: -.01em; white-space: nowrap; }
+  h2 { font: 800 92px/.95 var(--font-body); font-stretch: 88%; text-transform: uppercase; color: var(--head); }
+  .body { font-size: var(--d-body); line-height: 1.3; font-weight: 500; color: var(--ink); }
+  .num { font: 700 130px/.9 var(--font-display); color: var(--head); white-space: nowrap; }
+  .num small { font-size: .45em; margin-left: .15em; }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .copy > * { margin: 0; }
+  .copy.land h2, .copy.land .num { color: var(--head-land); } .copy.land .body { color: var(--on-land); }
+  .copy.key h2, .copy.key .num { color: var(--head-key); } .copy.key .body { color: var(--on-key); }
+
+  /* prints: black and white paintings in a paper border */
+  .pola { background: var(--paper); padding: 14px 14px 54px; box-shadow: 0 18px 40px rgba(0, 0, 0, .4), 0 2px 6px rgba(0, 0, 0, .3); rotate: var(--r, 0deg); }
+  .pola img, .cut { filter: grayscale(1) contrast(1.12); }
+
+  /* the Legion of Honour star he founded */
+  .emblem { overflow: visible; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .35)); }
+  .route { transition: opacity .5s; } .burst .route { opacity: 0; }
+  .emblem .a { fill: var(--em-a); } .emblem .b { fill: var(--em-a2); } .emblem .wreath { fill: var(--em-b); stroke: var(--em-rim); stroke-width: .025; }
+  .emblem .rim { fill: none; stroke: var(--em-rim); stroke-linejoin: round; }
+  .emblem .ball { fill: var(--em-rim); }
+  .emblem .c { fill: var(--em-c); stroke: var(--em-ring); }
+  .emblem text { fill: var(--em-n); font: 700 1px var(--font-display); text-anchor: middle; dominant-baseline: central; }
+  .sweep { overflow: visible; }
+  .sweep path { fill: var(--sweep); }
+
+  /* the desk at the end */
+  .desk { inset: 0; background-color: var(--desk); }
+  .frame { border: 18px solid var(--paper); border-bottom-width: 74px; box-shadow: 0 30px 60px rgba(0, 0, 0, .55); rotate: var(--r); }
+  .loose { background: var(--paper); padding: 12px 12px 44px; box-shadow: 0 20px 40px rgba(0, 0, 0, .5); rotate: var(--r); }
+  #end h2 { color: #f3ead2; font-size: 108px; }
+  #end .body { color: #e9e4d6; }
+  .credits { font-size: var(--d-small); line-height: 1.35; color: #c9c4b6; }
+
+  [data-enter="burst"] { --d-anim: burst; --d-dur: 1100ms; --d-ease: cubic-bezier(.2, 1.3, .3, 1); }
+  @keyframes burst { from { opacity: 0; transform: translateY(260px) scale(.35) rotate(-8deg); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+  [data-enter="grow"] { --d-anim: grow; --d-dur: 900ms; --d-ease: cubic-bezier(.2, 1.25, .35, 1); }
+  @keyframes grow { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<main class="d-deck" aria-label="Napoleon, a presentation" aria-roledescription="presentation">
+  <div class="d-world">
+    <!-- the world: the map, his marches and clouds, in world px (1 px = 1 km) -->
+    <div class="d-layer map" style="left:0;top:0;width:8203px;height:10753px"><img src="img/map-low-ink.png" alt="" id="map-low"></div>
+    <svg class="d-layer route" id="route" style="left:0;top:0" width="8203" height="10753" viewBox="0 0 8203 10753" aria-hidden="true"></svg>
+    <div class="d-layer cloud" style="left:2100px;top:4250px;width:1700px;height:850px"><img src="img/cloud1.webp" alt=""></div>
+    <div class="d-layer cloud" style="left:6900px;top:650px;width:2200px;height:1100px"><img src="img/cloud3.webp" alt=""></div>
+    <div class="d-layer cloud" style="left:-600px;top:5600px;width:3400px;height:1700px"><img src="img/cloud4.webp" alt=""></div>
+    <div class="d-layer cloud" style="left:200px;top:7900px;width:2400px;height:1200px"><img src="img/cloud2.webp" alt=""></div>
+
+    <section class="d-slide" id="title" data-world="1750 2620 1.7" aria-label="Napoleon">
+      <svg class="emblem" style="left:120px;top:300px;width:420px;height:420px" viewBox="-1 -1 2 2" data-enter="grow" data-delay="200" data-emblem="-12" aria-hidden="true"></svg>
+      <svg class="emblem" style="left:1060px;top:250px;width:480px;height:480px" viewBox="-1 -1 2 2" data-enter="grow" data-delay="350" data-emblem="14" aria-hidden="true"></svg>
+      <h1 style="left:0;width:1600px;top:60px;text-align:center" data-enter="rise">Napoleon</h1>
+      <img class="cut" src="img/study-cut.webp" alt="Napoleon standing, from a painting by Jacques-Louis David" style="left:690px;top:150px;width:216px;height:750px;object-fit:contain" data-enter="rise" data-delay="500">
+      <div class="cloud" style="left:-260px;top:600px;width:1200px;height:600px"><img src="img/cloud4.webp" alt=""></div>
+      <div class="cloud" style="left:860px;top:640px;width:1100px;height:550px"><img src="img/cloud3.webp" alt=""></div>
+      <p class="body" style="left:1080px;top:770px;width:460px;text-align:right" data-enter="rise" data-delay="900"><b>1769 to 1821.</b> Born on one island, died on another.</p>
+    </section>
+
+    <section class="d-slide" id="corsica" data-world="3800 2600 2.7">
+      <div class="copy" style="left:70px;top:200px;width:600px">
+        <h2 data-enter="rise">Born on Corsica</h2>
+        <p class="body" data-enter="rise" data-delay="150">Ajaccio, 15 August 1769. France had taken the island from Genoa only the year before.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="general" data-world="3986 3600 3.48">
+      <div class="copy" style="left:50px;top:70px;width:440px">
+        <h2 data-enter="rise">A young general</h2>
+        <p class="body" data-enter="rise" data-delay="150">At 24 his guns win back Toulon from the British. In 1796 he beats the Austrians in Italy, and in 1798 he sails to Egypt with 167 scholars.</p>
+      </div>
+      <figure class="pola" style="left:540px;top:610px;width:400px;height:238px;--r:4deg" data-enter="settle" data-delay="400"><img src="img/sphinx.jpg" alt="Bonaparte on horseback before the Sphinx, painted by Jean-Léon Gérôme"></figure>
+    </section>
+
+    <section class="d-slide" id="alps" data-world="4538 2827 0.7">
+      <svg class="emblem" style="left:170px;top:90px;width:700px;height:700px" viewBox="-1 -1 2 2" data-enter="grow" data-emblem="8" aria-hidden="true"></svg>
+      <svg class="sweep" style="left:600px;top:80px;width:560px;height:260px" viewBox="0 0 560 260" data-enter="write" data-delay="700" aria-hidden="true">
+        <path d="M10 230 C 120 60, 330 20, 470 90 L 488 62 L 548 150 L 446 160 L 462 130 C 340 70, 160 100, 46 246 Z"/>
+      </svg>
+      <img class="cut" src="img/alps-cut.webp" alt="Napoleon on a rearing horse, from Napoleon Crossing the Alps by Jacques-Louis David" style="left:90px;top:-20px;width:860px;height:1000px;object-fit:contain;object-position:50% 100%" data-enter="burst" data-delay="250">
+      <div class="cloud" style="left:-200px;top:660px;width:1000px;height:500px"><img src="img/cloud2.webp" alt=""></div>
+      <div class="cloud" style="left:760px;top:700px;width:1100px;height:520px"><img src="img/cloud1.webp" alt=""></div>
+      <div class="copy land" style="left:1030px;top:50px;width:480px">
+        <h2 data-enter="rise" data-delay="500">Over the Alps</h2>
+        <p class="body" data-enter="rise" data-delay="650">He takes power in 1799. In May 1800 he leads an army over the Great St Bernard Pass. David paints a rearing horse; he really rode a mule.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="emperor" data-world="4300 2500 2.2">
+      <figure class="pola" style="left:60px;top:120px;width:560px;height:350px;--r:-3deg" data-enter="settle" data-delay="200"><img src="img/coronation.jpg" alt="The Coronation of Napoleon, painted by Jacques-Louis David"></figure>
+      <div class="copy land" style="left:970px;top:210px;width:560px">
+        <h2 data-enter="rise">Emperor, 1804</h2>
+        <p class="body" data-enter="rise" data-delay="150">Notre-Dame, 2 December 1804. The Pope has come from Rome, but Napoleon puts the crown on his own head.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="austerlitz" data-world="5200 2400 2.0">
+      <div class="copy land" style="left:890px;top:50px;width:560px">
+        <h2 data-enter="rise">Austerlitz, 1805</h2>
+        <p class="body" data-enter="rise" data-delay="150">One year to the day after the crowning, he beats the emperors of Russia and Austria in a single battle.</p>
+      </div>
+      <figure class="pola" style="left:70px;top:590px;width:500px;height:248px;--r:-3deg" data-enter="settle" data-delay="400"><img src="img/austerlitz.jpg" alt="The Battle of Austerlitz, painted by François Gérard"></figure>
+    </section>
+
+    <section class="d-slide" id="russia" data-world="5700 1900 2.34">
+      <div class="copy land" style="left:290px;top:510px;width:640px">
+        <h2 data-enter="rise">Russia, 1812</h2>
+        <p class="num" data-enter="rise" data-delay="150"><span data-count="400000" data-delay="150">400,000</span>+</p>
+        <p class="body" data-enter="rise" data-delay="300">soldiers cross into Russia in June. In September they reach Moscow.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="retreat" data-world="5650 1950 2.34">
+      <figure class="pola" style="left:70px;top:90px;width:470px;height:358px;--r:-4deg" data-enter="settle" data-delay="400"><img src="img/retreat.jpg" alt="Napoleon's Retreat from Moscow, painted by Adolph Northen"></figure>
+      <div class="copy land" style="left:330px;top:570px;width:640px">
+        <h2 data-enter="rise">The retreat</h2>
+        <p class="body" data-enter="rise" data-delay="150">Moscow burns. After five weeks he turns back into the winter. Most of his army never comes home.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="elba" data-world="4400 2928 1.2">
+      <div class="copy land" style="left:890px;top:50px;width:640px">
+        <h2 data-enter="rise">Elba, 1814</h2>
+        <p class="num" data-enter="rise" data-delay="150"><span data-count="224" data-delay="150">224</span><small>km²</small></p>
+        <p class="body" data-enter="rise" data-delay="300">Beaten, he is sent to rule this island. Ten months later he escapes.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="waterloo" data-world="4100 2646 1.6">
+      <div class="copy land" style="left:1050px;top:50px;width:480px">
+        <h2 data-enter="rise">Waterloo, 1815</h2>
+        <p class="body" data-enter="rise" data-delay="150">He lands in France on 1 March and is in Paris by 20 March. On 18 June, Wellington and Blücher beat him at Waterloo.</p>
+      </div>
+      <figure class="pola" style="left:1010px;top:590px;width:540px;height:246px;--r:3deg" data-enter="settle" data-delay="400"><img src="img/waterloo.jpg" alt="The Battle of Waterloo, painted by William Sadler"></figure>
+    </section>
+
+    <section class="d-slide" id="helena" data-world="4000 6000 10.15">
+      <figure class="pola" style="left:1010px;top:300px;width:420px;height:312px;--r:4deg" data-enter="settle" data-delay="500"><img src="img/helena.jpg" alt="Napoleon on St Helena, a watercolour by Franz Xaver Sandmann"></figure>
+      <div class="copy" style="left:50px;top:50px;width:440px">
+        <h2 data-enter="rise">St Helena</h2>
+        <p class="num" data-enter="rise" data-delay="150"><span data-count="7200" data-delay="150">7,200</span><small>km</small></p>
+        <p class="body" data-enter="rise" data-delay="300">from Paris, in the South Atlantic. He lands in October 1815 and dies there on 5 May 1821.</p>
+      </div>
+    </section>
+
+    <section class="d-slide" id="end" data-appear aria-label="Questions">
+      <div class="desk" id="desk"></div>
+      <figure class="loose" style="left:-90px;top:40px;width:470px;height:294px;--r:9deg"><img class="cut" src="img/coronation.jpg" alt=""></figure>
+      <figure class="loose" style="left:1330px;top:-60px;width:420px;height:208px;--r:-11deg"><img class="cut" src="img/austerlitz.jpg" alt=""></figure>
+      <svg class="emblem" style="left:1300px;top:600px;width:240px;height:240px" viewBox="-1 -1 2 2" data-emblem="-18" aria-hidden="true"></svg>
+      <div class="print" id="print" data-holds="#helena" style="left:640px;top:110px;width:800px;height:450px;--r:-4deg"></div>
+      <div class="frame" style="left:622px;top:92px;width:800px;height:450px;--r:-4deg;transform-origin:418px 243px"></div>
+      <div class="copy" style="left:110px;top:640px;width:620px">
+        <h2 data-enter="rise" data-delay="300">Questions?</h2>
+        <p class="body" data-enter="rise" data-delay="450">Thank you for listening.</p>
+      </div>
+      <p class="credits" style="left:110px;top:822px;width:1150px" data-enter="fade" data-delay="800">Paintings by Jacques-Louis David, Jean-Léon Gérôme, François Gérard, Adolph Northen, William Sadler and Franz Xaver Sandmann. Coastlines from Natural Earth. All in the public domain.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* This deck's own parts, run before deck.js:
+   1. data-world="x y scale turn" centres a slide on that world point.
+   2. The marches: arrows on the map that draw while the camera moves to their slide.
+   3. The Legion of Honour stars, the desk, and the palette switch (P). */
+(() => {
+  const P = {"ajaccio":[4446.4,3269.6],"toulon":[4223.5,3125.7],"malta":[4942.3,3941.9],"alexandria":[6409.8,4308.9],"frejus":[4291.3,3095.4],"paris":[4009.1,2466.6],"stbernard":[4341.6,2826.8],"austerlitz":[5063.8,2464.1],"kovno":[5481.8,1785.2],"vilna":[5573.8,1794.8],"smolensk":[5998.5,1699.4],"borodino":[6204.5,1558.4],"moscow":[6302.8,1500.0],"fontainebleau":[4028.6,2520.1],"elba":[4579.0,3175.4],"golfejuan":[4318.8,3081.4],"grenoble":[4223.6,2895.1],"waterloo":[4178.4,2280.7],"rochefort":[3716.6,2756.2],"plymouth":[3574.2,2231.9],"madeira":[2067.0,3892.8],"helena":[2600.0,9352.6],"nice":[4335.7,3067.8],"milan":[4496.6,2879.0],"arcole":[4659.8,2893.3]};
+  const W0 = 1600, H0 = 900;
+  const root = document.documentElement, deck = document.querySelector('.d-deck');
+  const slides = [...document.querySelectorAll('.d-world > .d-slide')];
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+  // the palette: ?palette=night, or press P while presenting
+  const pick = new URLSearchParams(location.search).get('palette');
+  if (pick === 'night' || pick === 'ink') root.dataset.palette = pick;
+  const low = document.getElementById('map-low');
+  const paint = () => { low.src = `img/map-low-${root.dataset.palette}.png`; };
+  paint();
+  addEventListener('keydown', e => { if (e.key === 'p' || e.key === 'P') { root.dataset.palette = root.dataset.palette === 'ink' ? 'night' : 'ink'; paint(); } });
+
+  // 1. slides placed on the map
+  slides.forEach(s => {
+    if (!s.dataset.world) return;
+    const [cx, cy, sc, r = 0] = s.dataset.world.split(/\s+/).map(Number);
+    s.dataset.at = `${(cx - W0 / 2 * sc) / W0} ${(cy - H0 / 2 * sc) / H0} ${sc} ${r}`;
+  });
+
+  // the Legion of Honour star: five forked arms with a ball on every point, and an N in the middle
+  function emblem(svg, turn) {
+    const g = el('g', { transform: `rotate(${turn})` }, svg);
+    el('circle', { class: 'wreath', r: .56 }, g);
+    for (let k = 0; k < 5; k++) {
+      const a = el('g', { transform: `rotate(${72 * k})` }, g);
+      const L = [[0, -.08], [-.17, -.3], [-.36, -.95], [0, -.8]], R = [[0, -.08], [0, -.8], [.36, -.95], [.17, -.3]];
+      const d = q => 'M' + q.map(p => p.join(' ')).join('L') + 'Z';
+      el('path', { class: 'a', d: d(L) }, a); el('path', { class: 'b', d: d(R) }, a);
+      el('path', { class: 'rim', d: 'M-.17 -.3L-.36 -.95L0 -.8L.36 -.95L.17 -.3', 'stroke-width': .02 }, a);
+      el('circle', { class: 'ball', cx: -.36, cy: -.95, r: .05 }, a); el('circle', { class: 'ball', cx: .36, cy: -.95, r: .05 }, a);
+    }
+    el('circle', { class: 'c', r: .3, 'stroke-width': .06 }, g);
+    const t = el('text', { y: .02, transform: 'scale(.4)' }, g); t.textContent = 'N';
+  }
+  document.querySelectorAll('[data-emblem]').forEach(s => emblem(s, +s.dataset.emblem));
+
+  // 2. the marches: each leg draws while the camera travels to its slide
+  const LEGS = [
+    { to: 'corsica', marks: [['ajaccio', 60, 1]] },
+    { to: 'general', segs: [
+      { pts: ['nice', 'milan', 'arcole'], w: 34 },
+      { pts: ['toulon', 'malta', 'alexandria'], w: 44, sea: 1 } ], marks: [['toulon', 36], ['arcole', 36], ['malta', 30], ['alexandria', 48, 1]] },
+    { to: 'alps', segs: [
+      { pts: ['alexandria', [5300, 3700], 'frejus'], w: 44, sea: 1 },
+      { pts: ['frejus', 'paris'], w: 22, bend: -.12 },
+      { pts: ['paris', 'stbernard'], w: 22, bend: .15 } ] },
+    { to: 'emperor', marks: [['paris', 60, 1]] },
+    { to: 'austerlitz', segs: [{ pts: ['paris', 'austerlitz'], w: 40, bend: -.16 }], marks: [['austerlitz', 50, 1]] },
+    { to: 'russia', segs: [{ pts: ['kovno', 'vilna', 'smolensk', 'borodino', 'moscow'], w: 90 }], marks: [['moscow', 64, 1]] },
+    { to: 'retreat', segs: [{ pts: [[6280, 1580], [6020, 1830], [5780, 1940], [5470, 1910]], w: 70, retreat: 1 }] },
+    { to: 'elba', segs: [
+      { pts: ['fontainebleau', 'frejus'], w: 20, bend: .1 },
+      { pts: ['frejus', 'elba'], w: 16, sea: 1, bend: .2 } ], marks: [['elba', 30, 1]] },
+    { to: 'waterloo', segs: [
+      { pts: ['elba', 'golfejuan'], w: 16, sea: 1, bend: -.2 },
+      { pts: ['golfejuan', 'grenoble', 'paris'], w: 22 },
+      { pts: ['paris', 'waterloo'], w: 26, bend: .2 } ], marks: [['waterloo', 40, 1]] },
+    { to: 'helena', segs: [
+      { pts: ['waterloo', 'rochefort'], w: 30, bend: .1 },
+      { pts: ['rochefort', 'plymouth'], w: 34, sea: 1, bend: .3 },
+      { pts: ['plymouth', [3000, 3000], 'madeira', [2050, 6500], 'helena'], w: 190, sea: 1 } ], marks: [['helena', 280, 1]] },
+  ];
+  const svg = document.getElementById('route');
+  const pt = p => typeof p === 'string' ? P[p] : p;
+  const defs = el('defs', {}, svg);
+  function curve(seg) {
+    const ps = seg.pts.map(pt), out = [];
+    if (ps.length === 2) {
+      const [a, b] = ps, dx = b[0] - a[0], dy = b[1] - a[1], k = seg.bend || 0;
+      const c = [(a[0] + b[0]) / 2 - dy * k, (a[1] + b[1]) / 2 + dx * k];
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60, u = 1 - t;
+        out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]);
+      }
+      return out;
+    }
+    const q = [ps[0], ...ps, ps[ps.length - 1]];
+    for (let i = 1; i < q.length - 2; i++) {
+      const [p0, p1, p2, p3] = [q[i - 1], q[i], q[i + 1], q[i + 2]];
+      for (let j = 0; j < 30; j++) {
+        const t = j / 30, t2 = t * t, t3 = t2 * t;
+        out.push([0, 1].map(d => .5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3)));
+      }
+    }
+    out.push(ps[ps.length - 1]);
+    return out;
+  }
+  const d = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const starPath = r => { let s = ''; for (let i = 0; i < 10; i++) { const a = (-90 + 36 * i) * Math.PI / 180, q = i % 2 ? r * .42 : r; s += (i ? 'L' : 'M') + (q * Math.cos(a)).toFixed(1) + ' ' + (q * Math.sin(a)).toFixed(1); } return s + 'Z'; };
+
+  let maskId = 0;
+  const legs = LEGS.map(leg => {
+    const g = el('g', { class: 'leg' }, svg);
+    const segs = (leg.segs || []).map(seg => {
+      const pts = curve(seg), w = seg.w;
+      const len = [0];
+      for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = len[len.length - 1], head = Math.min(2.2 * w, L * .4);
+      const nrm = i => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+      let base = len.findIndex(v => v >= L - head); if (base < 1) base = 1;
+      const left = [], right = [];
+      for (let i = 0; i <= base; i++) {
+        const u = len[i] / (L - head), hw = .5 * (.5 + .5 * u) * w, n = nrm(i);
+        left.push([pts[i][0] + n[0] * hw, pts[i][1] + n[1] * hw]);
+        right.push([pts[i][0] - n[0] * hw, pts[i][1] - n[1] * hw]);
+      }
+      const nb = nrm(base), B = pts[base], tip = pts[pts.length - 1], hh = 1.1 * w;
+      const id = 'm' + (maskId++), pad = 3 * w;
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const m = el('mask', { id, maskUnits: 'userSpaceOnUse', x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, width: Math.max(...xs) - Math.min(...xs) + 2 * pad, height: Math.max(...ys) - Math.min(...ys) + 2 * pad }, defs);
+      const reveal = el('path', { d: d(pts), fill: 'none', stroke: '#fff', 'stroke-width': 3 * w, pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 }, m);
+      const sg = el('g', { mask: `url(#${id})`, class: seg.retreat ? 'retreat' : '' }, g);
+      const headPts = [[B[0] + nb[0] * hh, B[1] + nb[1] * hh], tip, [B[0] - nb[0] * hh, B[1] - nb[1] * hh]];
+      if (seg.sea) {
+        el('path', { class: 'dash', d: d(pts.slice(0, base + 1)), 'stroke-width': .42 * w, 'stroke-dasharray': `${1.1 * w} ${.7 * w}` }, sg);
+        el('path', { class: 'band', d: d(headPts) + 'Z', 'stroke-width': .16 * w }, sg);
+      } else {
+        el('path', { class: 'band', d: d([...left, ...headPts, ...right.reverse()]) + 'Z', 'stroke-width': .3 * w }, sg);
+      }
+      sg.style.display = 'none';
+      return { L, reveal, sg, w };
+    });
+    const total = segs.reduce((a, s) => a + s.L, 0) || 1;
+    let acc = 0;
+    segs.forEach(s => { s.a = acc / total; acc += s.L; s.b = acc / total; });
+    const marks = (leg.marks || []).map(([name, r, key]) => {
+      const [x, y] = P[name];
+      const mg = el('g', { class: 'mark' + (key ? ' key' : '') }, g);
+      el('path', { d: starPath(r), 'stroke-width': r * .12 }, mg);
+      return { mg, x, y, r };
+    });
+    const k = slides.findIndex(s => s.id === leg.to);
+    return { g, k, segs, marks, s0: +slides[k].dataset.at.split(' ')[2] };
+  });
+
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const smooth = (a, b, t) => { const x = clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  // which slide's words show: the one we leave fades at once, the next one near the end of the move
+  const here = (s, on) => { if (!s) return; s.classList.toggle('here', on); const h = s.querySelector('[data-holds]'); if (h) here(document.querySelector(h.dataset.holds), on); };
+  // old marches dim; anything drawn for a much wider or much closer view steps aside
+  let now = 0, camS = 1;
+  const alpsAt = slides.findIndex(s => s.id === 'alps');
+  function shade() {
+    for (const leg of legs) {
+      const old = now - leg.k > .99;
+      leg.g.classList.toggle('old', old);
+      const o = smooth(.25, .5, camS / leg.s0) * (1 - smooth(5, 8, camS / leg.s0));
+      for (const s of leg.segs) s.sg.style.opacity = o * (1 - smooth(3, 4, s.w / (camS * 24)));
+      for (const mk of leg.marks) mk.mg.style.opacity = o * (1 - smooth(3, 4, mk.r / (camS * 30)));
+    }
+  }
+  deck.addEventListener('deck:camera', e => { camS = e.detail.s; shade(); });
+  deck.addEventListener('deck:move', e => {
+    const { from, to, t } = e.detail, at = from + (to - from) * t;
+    now = at;
+    const sc = i => +(slides[i].dataset.at || '0 0 1').split(' ')[2] || 1;
+    deck.classList.toggle('far', t < 1 && sc(to) / sc(from) > 2.5);
+    deck.classList.toggle('burst', to === alpsAt && t > .6);
+    if (from !== to && t < 1) here(slides[from], false);
+    if (t >= .85) { slides.forEach(s => s !== slides[to] && s.classList.remove('here')); here(slides[to], true); }
+    for (const leg of legs) {
+      const f = clamp01(at - (leg.k - 1));
+      for (const s of leg.segs) {
+        const u = clamp01((f - s.a) / (s.b - s.a || 1));
+        s.sg.style.display = u > 0 ? '' : 'none';
+        s.reveal.setAttribute('stroke-dashoffset', 1 - u);
+      }
+      const m = smooth(.82, 1, f);
+      for (const mk of leg.marks) {
+        mk.mg.setAttribute('transform', `translate(${mk.x} ${mk.y}) scale(${m})`);
+        mk.mg.style.display = m > 0 ? '' : 'none';
+      }
+    }
+    shade();
+  });
+
+  // the vector map goes inline, coloured by the palette. A browser draws one layer this big at a
+  // capped resolution, so the Alps, where the camera gets close, get a small sharp copy on top.
+  fetch('img/map.svg').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    low.insertAdjacentHTML('afterend', t);
+    const big = low.nextElementSibling;
+    big.querySelectorAll('use').forEach(u => u.removeAttribute('fill'));
+    const box = [3800, 2400, 1500, 900];
+    const patch = el('svg', { viewBox: box.join(' '), width: box[2], height: box[3], 'aria-hidden': 'true' });
+    patch.style.cssText = `left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;height:${box[3]}px`;
+    el('use', { href: '#land', class: 'land' }, patch); el('use', { href: '#land', class: 'key', 'clip-path': 'url(#fr)' }, patch); el('use', { href: '#lakes', class: 'lakes' }, patch);
+    big.after(patch);
+  }).catch(() => {
+    const i = new Image(); i.src = 'img/map.svg'; i.alt = ''; low.after(i);
+  });
+
+  // 3. the desk, painted once
+  function rng(seed) { return () => ((seed = Math.imul(seed ^ (seed >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; }
+  const desk = document.getElementById('desk');
+  if (desk) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), R = rng(7);
+    c.width = c.height = 400;
+    x.fillStyle = '#808080'; x.fillRect(0, 0, 400, 400);
+    for (let i = 0; i < 60; i++) {
+      const cx = R() * 400, cy = R() * 400, r = 20 + R() * 90, g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      const v = R() > .5 ? 255 : 0;
+      g.addColorStop(0, `rgba(${v},${v},${v},${.05 + R() * .06})`); g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+      x.fillStyle = g; x.fillRect(0, 0, 400, 400);
+    }
+    const img = x.getImageData(0, 0, 400, 400);
+    for (let i = 0; i < img.data.length; i += 4) { const n = (R() - .5) * 40; img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n; }
+    x.putImageData(img, 0, 0);
+    desk.style.backgroundImage = `url(${c.toDataURL()})`;
+    desk.style.backgroundBlendMode = 'overlay';
+    // a hole in the desk where the print is, so the map shows through it
+    const pr = document.getElementById('print'), a = -4 * Math.PI / 180;
+    const cx = pr.offsetLeft + 400, cy = pr.offsetTop + 225;
+    const corner = (dx, dy) => `${cx + dx * Math.cos(a) - dy * Math.sin(a)}px ${cy + dx * Math.sin(a) + dy * Math.cos(a)}px`;
+    desk.style.clipPath = `polygon(evenodd, -10% -10%, 110% -10%, 110% 110%, -10% 110%, -10% -10%, ${corner(-400, -225)}, ${corner(400, -225)}, ${corner(400, 225)}, ${corner(-400, 225)}, ${corner(-400, -225)})`;
+  }
+})();
+</script>
+<script src="../../assets/deck/deck.js"></script>
+</body>
+</html>

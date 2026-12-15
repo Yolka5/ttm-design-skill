@@ -1,0 +1,114 @@
+/* Deck: a presentation as one world and a camera. Read references/show/deck.md first.
+   Load after the family file. Every slide is a 1600 x 900 stage, laid out in plain px;
+   deck.js places the slides in the world and moves the camera between them.
+
+   <main class="d-deck">
+     <div class="d-world">
+       <div class="d-layer" data-depth=".4" style="left:..;top:..;width:..;height:.."></div>  material between slides
+       <section class="d-slide" id="title" data-at="0 0">...</section>
+       <section class="d-slide" id="crew" data-rel="#title" data-at="1.1 0">...</section>
+     </div>
+   </main> */
+
+@property --r { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --s { syntax: '<number>'; inherits: false; initial-value: 1; }
+
+.d-deck {
+  /* Type for a room, not a screen: sizes are stage px on the 1600 x 900 slide. */
+  --d-title: 180px;
+  --d-h2: 104px;
+  --d-number: 150px;
+  --d-lead: 46px;
+  --d-body: 36px;
+  --d-small: 28px;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--d-ground, #000);
+  color: var(--d-ink, #f4f3ef);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.d-deck.is-idle { cursor: none; }
+
+.d-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.d-slide { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 50% 50%; }
+.d-layer { position: absolute; pointer-events: none; }
+
+/* Things that rotate or scale on the stage do it with --r and --s, so deck.js can measure them. */
+[data-key], [data-holds], .d-obj { rotate: var(--r); scale: var(--s); }
+
+/* Carry-over: copies of a keyed thing fly between its place on two slides. */
+.d-fly { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2147483000; pointer-events: none; }
+.d-flyer { position: absolute; }
+.d-flyer > * { position: absolute !important; left: 0 !important; top: 0 !important; margin: 0 !important; transform-origin: 0 0; }
+
+/* Entrances play when the camera has settled on the slide, once. */
+.d-slide [data-enter], .d-slide [data-step] { opacity: 0; }
+.d-slide.is-in [data-enter]:not([data-step]),
+.d-slide.is-in [data-step].is-built {
+  animation: var(--d-anim, d-fade) var(--d-dur, 900ms) var(--d-ease, cubic-bezier(.16, 1, .3, 1)) var(--d-delay, 0ms) both;
+}
+[data-enter="fade"] { --d-anim: d-fade; }
+[data-enter="rise"] { --d-anim: d-rise; }
+[data-enter="pop"] { --d-anim: d-pop; --d-ease: cubic-bezier(.34, 1.56, .64, 1); --d-dur: 700ms; }
+[data-enter="drop"] { --d-anim: d-drop; --d-dur: 1200ms; --d-ease: linear; }
+[data-enter="settle"] { --d-anim: d-settle; --d-dur: 1000ms; }
+[data-enter="fly"] { --d-anim: d-fly; --d-dur: 1600ms; --d-ease: cubic-bezier(.22, .8, .25, 1); }
+[data-enter="spin"] { --d-anim: d-spin; --d-dur: 1800ms; --d-ease: cubic-bezier(.2, .75, .2, 1); }
+[data-enter="write"] { --d-anim: d-write; --d-dur: 1300ms; --d-ease: cubic-bezier(.45, 0, .4, 1); }
+
+@keyframes d-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes d-rise { from { opacity: 0; transform: translateY(var(--from-y, 48px)); } to { opacity: 1; transform: none; } }
+@keyframes d-pop { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+@keyframes d-settle {
+  from { opacity: 0; transform: translateY(-40px) scale(1.14) rotate(var(--from-r, 5deg)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes d-drop {
+  0% { opacity: 1; transform: translateY(var(--from-y, -1100px)) rotate(var(--from-r, -8deg)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  55% { transform: none; animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  72% { transform: translateY(-34px) rotate(calc(var(--from-r, -8deg) * -.15)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  86% { transform: none; animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  93% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes d-fly {
+  from { opacity: 1; transform: translate(var(--from-x, -1400px), var(--from-y, -400px)) rotate(var(--from-r, -30deg)) scale(var(--from-s, .7)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes d-spin {
+  0% { opacity: 0; transform: perspective(1800px) translate(var(--from-x, -900px), var(--from-y, -600px)) rotateY(-540deg) rotateZ(var(--from-r, -60deg)) scale(.12); }
+  10% { opacity: 1; }
+  100% { opacity: 1; transform: perspective(1800px) translate(0, 0) rotateY(0deg) rotateZ(0deg) scale(1); }
+}
+@keyframes d-write {
+  from { opacity: 1; clip-path: inset(-25% 100% -25% -5%); }
+  to { opacity: 1; clip-path: inset(-25% -5% -25% -5%); }
+}
+
+/* A hint for the first few seconds, then never again. Screen px, not stage px. */
+.d-hint {
+  position: fixed;
+  right: 20px;
+  bottom: 16px;
+  z-index: 2147483600;
+  font: 500 14px/1.3 var(--d-font-body, system-ui, sans-serif);
+  color: var(--d-hint, rgba(244, 243, 239, .72));
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+.d-hint.is-gone { opacity: 0; }
+.d-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d-slide.is-in [data-enter]:not([data-step]),
+  .d-slide.is-in [data-step].is-built { animation: d-fade 200ms linear both; }
+}
+
+@media print {
+  .d-deck { position: static; overflow: visible; }
+}
