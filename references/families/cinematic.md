@@ -89,6 +89,8 @@ Uses: sheet stack, parallax band, product sequence, glass pills and panels, poin
 
 Never: stickers, script over display, hand marks, colour glows, bounce on content, dot-matrix charts as decoration.
 
+Interaction parts (`interaction.md`): dark and slow, about 1.2 times the default durations, no overshoot on content. Frosted glass over media for menus and panels; morphs, travelling pills, rolling thin numbers, charts in reading order, machine-work panels and chips with deep tints all fit. Liquid joins only on one hero control. No bloom menus with bounce, no washes, no bent space on Use pages.
+
 ## Allowed here
 
 - **Uppercase on pills,** because they read as labels on equipment.

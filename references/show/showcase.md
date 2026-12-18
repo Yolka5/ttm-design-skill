@@ -28,6 +28,7 @@ Take the habit of showing the real interface. Leave behind fake phone screenshot
 - **Breakout cards** overlap the phone by about a quarter of their width, never cover its main content, and tilt a few degrees with scroll.
 - **The phone frame is simple:** a rounded rectangle with a thin bezel, scaled by the viewport height so it fits a laptop screen. No photoreal device mockups with reflections.
 - **On phones,** the phone frame goes away and the app's cards stand on the colour fields by themselves.
+- **Features show interaction, not only screens.** A feature card can play the app's real interaction once as it scrolls into view (a send becoming "Sent, Undo", a tab pill sliding, a badge budding off an island), built by `interaction.md`, at a size where it reads from across the room.
 
 ## Families
 

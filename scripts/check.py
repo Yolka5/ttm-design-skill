@@ -241,10 +241,19 @@ def side_problems(parts, css):
         if any("data-scene" in a for c, a, _ in parts.found):
             problems.append("pinned scroll scene on a Use page. Use pages scroll normally")
         for selector, body in RULE.findall(css):
-            for m in re.finditer(r"transition[^;]*?(\d*\.?\d+)(ms|s)\b", body):
-                ms = float(m.group(1)) * (1000 if m.group(2) == "s" else 1)
-                if ms > 300 and "@media" not in selector:
-                    problems.append(f"{int(ms)}ms transition on a Use page: {selector.strip()[:60]}. Keep interface motion under 300ms")
+            for m in re.finditer(r"transition\s*:([^;]*)", body):
+                decl = m.group(1)
+                # Linear motion stands for time or progress (hold rings, upload fills, undo timers)
+                # and lasts as long as the time it stands for, so it has no cap.
+                if "linear" in decl:
+                    continue
+                ms = 0
+                for item in decl.split(","):  # the first time in each item is its duration, the second a delay
+                    t = re.search(r"(\d*\.?\d+)(ms|s)\b", item)
+                    if t:
+                        ms = max(ms, float(t.group(1)) * (1000 if t.group(2) == "s" else 1))
+                if ms > 450 and "@media" not in selector:
+                    problems.append(f"{int(ms)}ms transition on a Use page: {selector.strip()[:60]}. Keep interface motion under 300ms, up to 450ms for a shape changing size; linear progress is exempt")
                     break
     return problems
 

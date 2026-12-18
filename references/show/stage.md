@@ -81,6 +81,8 @@ From Rivian and Arc. All in `assets/show.css` and `assets/show.js`, shown workin
 
 A spec table, an order form, a contact form or a calculator is Use work. Give it its own page, or a clearly separate block near the end, built by the Use rules in the brand's colours and fonts. A single field and a pill at the end, like an email sign-up, can stay.
 
+Interaction parts on a Show page are few and large: the nav opening from its pill (pattern 2 in `interaction.md`), big numbers that change in place (pattern 6), a gallery that bends (pattern 16). Dense control groups belong in the Use block.
+
 ## Without real media
 
 Show pages need strong images. Use the user's own pictures, `scripts/collage.py` for cut-outs, or ask for some. If there are none, a calm page with strong type beats a stack of empty gradients, which always look like placeholders.

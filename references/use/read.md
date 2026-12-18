@@ -61,4 +61,4 @@ The writing rules in `references/shared/writing.md` apply here most of all: plai
 
 ## Motion
 
-Sticky labels, colour shifts between sections and one short parallax are enough. No pinned sections, sheet stacks or letter reveals. If an article seems to need them, it is really a Show page, so go back to the brief and ask.
+Sticky labels, colour shifts between sections and one short parallax are enough. The outline rail's current item is one highlight that travels (`interaction.md` pattern 3), and sources cited in the text can be chips coloured by source (pattern 18). No pinned sections, sheet stacks or letter reveals. If an article seems to need them, it is really a Show page, so go back to the brief and ask.

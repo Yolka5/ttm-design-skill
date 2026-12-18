@@ -82,8 +82,8 @@ Springy, responsive and continuous. Nothing jumps; things flow into what they be
 
 | What | How |
 | --- | --- |
-| Press | Scale to .96 in 120ms, release with an overshoot spring `cubic-bezier(.34,1.56,.64,1)` over 380ms |
-| Selection pill | Slides between tab items, 360ms, same overshoot spring |
+| Press | Scale to .96 in 120ms, release over 240ms with `cubic-bezier(.22,1,.36,1)`, which settles without overshoot |
+| Selection pill | Slides between tab items, 300ms, the same settling curve. Overshoot (`cubic-bezier(.34,1.56,.64,1)`) only for a reward: a badge popping in, a success tick |
 | Sheets | Rise from their trigger (the input, the button), 420ms `cubic-bezier(.32,.72,0,1)`, with the page behind scaling to .96 and dimming |
 | Tab swap | Pages slide sideways 320ms with the content fading in the direction of travel |
 | Morph | Typed text lifts out of the input and becomes the message bubble; a card expands into its own screen |
@@ -105,6 +105,8 @@ Springy, responsive and continuous. Nothing jumps; things flow into what they be
 Uses: texture inside cards, glow sets, glass with contour glow, touch light, underglow, comet trail, assistant orb, dot charts, floating tab bar, rising sheet, morph into bubble, squish press, gesture-speed springs, rolling numbers, drawing that draws itself (for empty states), app showcase.
 
 Never: torn or brushed edges, hand marks, script fonts, uppercase, sheet stacks, percentage loaders. Smooth wheel only on Show pages (rate 10), never inside the app itself.
+
+Interaction parts (`interaction.md`): the home family of most of the patterns, at the default settings. Springs, frosted or refractive glass over colour, one glow per screen, liquid joins on a single hero control, rolling numbers, sheets from their trigger, buttons that carry the action. Bent space only on Show pages.
 
 ## Allowed here
 

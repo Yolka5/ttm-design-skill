@@ -101,6 +101,8 @@ Uses: shaped section edges, script over display type, type filled with pictures,
 
 Never: frosted glass, contour glow, thin serif display type, dot charts, hand editing marks (those are Editorial), sheet stacks.
 
+Interaction parts (`interaction.md`): chunky, quick and physical. Overshoot is allowed on pops and landings, menus bloom with a bounce, liquid joins are thick, a win gets a burst that never repeats the same way. Buttons carry their whole action with a fat fill or a ring. No glass, and the facts block stays on the quiet setting.
+
 ## Allowed here
 
 - **All-caps display headlines,** because loud packaging-style type is the family's voice.

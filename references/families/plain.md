@@ -45,6 +45,8 @@ Quiet grey buttons on solid surfaces with no border, shadow or gradient; one bri
 
 Uses: almost none. A rolling number for a result that matters, a drawing that draws itself in an empty state, the decision dialog's consequence glow on a rare important choice.
 
+Interaction parts (`interaction.md`) are feedback, so Plain takes them at the quiet setting: panels that grow from their trigger (150 to 250ms), a highlight that slides between tabs and rows, rows that fold away with undo, counts and totals that change in place, buttons that show working and done, value controls with threshold colour, and every craft rule. No liquid joins, glass, glows, bloom menus, washes or bent space. Everything finishes within 400ms.
+
 Never: glass, glows, edges, stickers, script, sheets, parallax, loaders.
 
 ## Allowed here

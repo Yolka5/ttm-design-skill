@@ -37,7 +37,9 @@ Leave behind status bars drawn into the page, fake notifications, and charts tha
 - **Numbers roll** the first time a screen opens, not every time it is scrolled.
 - **Dark and light** both work; follow the phone's setting.
 - **On a desktop,** show the app inside `.l-phone` on a soft glow stage, sized by the viewport height. At 480px and below the frame goes away and the app fills the screen.
+- **Short laptop screens.** At 1366 by 768 the frame shrinks to about 300 by 650 and its scrollbar is hidden, so anything below the fold looks missing. Keep the screen's main action (pay, start, save, the keypad's last row) in a sticky bottom bar inside `.l-phone__screen`, and let only the content above it scroll. Check the first screen at 1366 by 768 before calling it done.
 - **Real data or plain sample data,** with a line in the footer saying which.
+- **Controls behave by `interaction.md`.** Things open from what was pressed (pattern 2), tabs have one travelling pill (pattern 3), lists fold and undo (pattern 7), saves and sends carry their own progress and success (pattern 13), payments are deliberate (pattern 12). Liquid joins and bloom menus only on one hero control.
 
 ## Families
 

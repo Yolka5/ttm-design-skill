@@ -92,6 +92,8 @@ Uses: torn or brushed edges, hand marks (underline, circle, arrow, bracket), dra
 
 Never: glass, glows, gradients, bounce, rolling numbers with sweeps, stickers, percentage loaders, all-caps display type.
 
+Interaction parts (`interaction.md`): the ink setting. A travelling highlight is an ink underline that redraws under the current item; menus grow from their trigger with a fade, no blur; rows fade and fold; success is a drawn tick; numbers change with a short fade, no roll. Chips are pale ink tints. No liquid joins, glass, bloom menus, washes or bent space.
+
 ## Allowed here
 
 - **Hand-drawn underlines, circles and arrows on key words,** at most one per paragraph and three per screen, because they are the brand's own editing hand.

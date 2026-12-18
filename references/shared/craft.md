@@ -25,9 +25,11 @@ Then ask what it is for: showing where something came from, showing a state chan
 | Tooltips, small popovers | 125 to 200ms |
 | Dropdowns, selects | 150 to 250ms |
 | Modals, drawers | 200 to 500ms |
+| A trigger growing into its panel, a card expanding | 300 to 450ms on a spring, content 80 to 150ms after |
+| Things that stand for time or progress (hold rings, uploads, countdowns) | Linear, as long as the time they stand for |
 | Scroll-tied and marketing motion | Can be longer |
 
-Keep interface animation under 300ms on both sides: buttons, menus, dialogs. Exits are faster than entrances. Scroll-tied motion on Show pages has no duration, since it follows the scroll, and its hover and card timings are in `references/show/motion.md`.
+Keep interface animation under 300ms on both sides: buttons, menus, dialogs. A thing that changes its own size (a pill becoming a panel) may take up to 450ms, because the eye is following it; duration grows with the size of what moves (`interaction.md`). Exits are faster than entrances. Scroll-tied motion on Show pages has no duration, since it follows the scroll, and its hover and card timings are in `references/show/motion.md`.
 
 ## Easing
 
@@ -45,7 +47,9 @@ Keep interface animation under 300ms on both sides: buttons, menus, dialogs. Exi
 - Anything opened from the keyboard opens instantly.
 - Once one tooltip is open, the next opens instantly.
 - Use transitions for anything that can be interrupted. Keyframes restart from zero.
-- Stagger items by 30 to 80ms, and never block interaction during it.
+- Stagger items by 20 to 60ms, never more than about 400ms in total, and never block interaction during it.
+- Springs that move position or size settle with a damping ratio of 0.85 to 1.0. Visible overshoot is a reward (a check, a badge, a landing), not a habit.
+- Container first, content second: the shape moves, then its content fades in. On close, content leaves first.
 - If a crossfade looks wrong, add a blur of about 2px during it.
 - Keep hover effects behind `@media (hover: hover) and (pointer: fine)`.
 - Animate only `transform`, `opacity` and `clip-path`.

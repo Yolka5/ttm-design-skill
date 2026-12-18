@@ -84,6 +84,7 @@ Choose each move for what it means, use at most three kinds in one deck, and do 
 - **No scroll.** The camera is the deck's scene, so the scroll rules in `show/motion.md` (pinned scenes, smooth wheel) do not apply here.
 - **Credit the pictures** on the last slide.
 - **When the user needs a PowerPoint file,** this shape is the wrong tool: make a .pptx, where Morph gives the carry-over, and keep the same world, material and moves.
+- **Charts and numbers on slides** build in reading order (`interaction.md` pattern 11) and change in place between slides (pattern 6), so a keyed number carries over and only its digits roll.
 
 ## Families
 

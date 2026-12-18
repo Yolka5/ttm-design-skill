@@ -30,6 +30,7 @@ Take the idea that the page is made of the product. Leave behind making every se
 - **Script on display type** only where the family says so, once or twice per page, in a colour that contrasts with the display under it.
 - **Physical motion:** drops, bounces and pops are tied to arriving in view or to a press, and they settle. Nothing loops except a small detail, like steam.
 - **Quiet rooms.** Between the loud sections, at least one section of plain text on the ground colour.
+- **Controls in a brand world** (the nav, an order block, a flavour picker) behave by `interaction.md` at the family's setting, and take the world's material where it fits: a flavour picker's travelling highlight can be a drip, not a pill.
 
 ## Families
 

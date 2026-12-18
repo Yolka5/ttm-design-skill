@@ -2,6 +2,8 @@
 
 A move is one designed thing a page does: an edge, a way of setting type, a drawing, a light, a motion. The library below is grouped by what each move does, not by the site it came from. Each entry gives its job, the families that use it, where it came from, and how to build it.
 
+How controls behave (menus, tabs, sliders, lists, buttons, toasts, charts) is in `interaction.md`, not here. A move is about the subject; an interaction part is about the control.
+
 Rules for using moves are in `method.md`: at most three signature moves per page, each about the subject, repeated rather than multiplied, plus one set piece. A working example of every kit move is in `assets/moves/demo.html`. Open it before using a move you haven't used.
 
 **Kit:** `assets/moves/moves.css` and `moves.js`. Load them after `tokens.css` and the family file. Every move is switched on by a class or a data attribute, plays once when it scrolls into view, and shows its final state under reduced motion. `Moves.play(el)` runs the moves inside an element by hand.
@@ -90,6 +92,8 @@ Always give a dot chart `data-label` describing its value in words.
 | **Stories** | One idea per screen, tapped through | B, L | `.m-stories` holding `.m-story` screens. Progress bars, tap zones and arrow keys are added for you. `data-auto="6000"` advances on its own and pauses while held. Moves inside each screen replay when it is shown. See `show/stories.md`. |
 
 ## App feel
+
+These are the app-scale moves. The full rules for morphs, travelling pills, sheets and presses are in `interaction.md` patterns 2, 3 and 13; the rows below are the kit's ready-made versions.
 
 | Move | Job | Families | Build |
 | --- | --- | --- | --- |

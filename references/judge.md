@@ -48,6 +48,7 @@ Open the family file and answer its checklist honestly, one line each. Then answ
 - Is anything on the page decoration pretending to be information?
 - Is there a part that looks like every other AI-made page? Replace it with something from the subject's material.
 - Does it work, not only look right? Press every button, open every sheet, use the keyboard.
+- Run the checks at the end of `interaction.md` on every interactive part. Record motion frames (`shoot.mjs --frames`) of the main open, close and confirm, and look at them at a quarter speed: does the thing you pressed persist, does the container lead, does anything overshoot that shouldn't?
 
 ## 5. Fix and look again
 

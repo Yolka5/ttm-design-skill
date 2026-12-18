@@ -43,7 +43,7 @@ The family then filters the parts. Bold turns the yolk into a loud wave edge. Ed
 
 Open `moves.md` and pick moves that suit both the family and the material. Rules:
 
-- **Three signature moves at most** per page. Ordinary reveals and hovers don't count.
+- **Three signature moves at most** per page. Ordinary reveals and hovers don't count, and neither do interaction parts from `interaction.md`: a menu that grows from its button or a list that folds away with undo is how a control behaves, not a signature. An interaction pattern used as the set piece (a liquid island opening a showcase, a curved gallery carrying a portfolio) is the set piece.
 - **Every move has to be about the subject.** A wave edge on an egg page is the yolk. A wave edge on a law firm page is decoration, so it doesn't go there.
 - **Repeat a move, don't add more.** B-Egg uses the wave edge five times, and that repetition is what makes it a system.
 

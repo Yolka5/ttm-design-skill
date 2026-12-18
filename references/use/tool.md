@@ -40,8 +40,9 @@ These are the most common Tool job, and the ones most often over-built.
 
 ## Dropdowns
 
-- Use a native `<select class="select">` for plain form choices. On a phone it opens the system picker, which beats anything custom.
-- Use `.drop` with `assets/menu.js` when options need a second line, an icon, groups or an action. Add `.drop--actions` for a menu of commands instead of a choice.
+- Four or fewer short choices that sit in the interface (who paid, which view, a split mode) are not a dropdown at all: use a segmented control or a row of avatars or chips with one travelling highlight (`interaction.md` pattern 3).
+- A choice list on screen uses `.drop` with `assets/menu.js`, so it grows from its trigger in the page's own type, colour and radius. Never leave a bare native `<select>`: on a laptop it opens the browser's grey system list, which ignores the design and cannot animate. Use a native `<select class="select">` only on phones (`@media (pointer: coarse)`), where the system picker beats anything custom, or deep inside a long form with many options. The same goes for native date and time inputs: on a laptop give them a small calendar or a row of quick choices (today, yesterday, pick a day) in the page's style.
+- Use `.drop` also when options need a second line, an icon, groups or an action. Add `.drop--actions` for a menu of commands instead of a choice.
 - The chosen option gets the usual selection fill plus a tick, and the trigger shows its name.
 - Menus open in 160ms from the trigger, and instantly when opened by keyboard. They flip upward when there is no room below.
 - Arrow keys move, Enter picks, Escape closes and returns focus to the trigger, and typing a letter jumps to the first match. `menu.js` does all of this.
@@ -121,4 +122,4 @@ Use `.shell`. Stack provider buttons, then an "or" divider, an input and one mai
 
 ## Motion
 
-Press feedback and small state changes only, under 200ms. No scroll effects. A search palette or anything opened by keyboard never animates, because people use it constantly and any delay reads as lag.
+Press feedback and small state changes, under 200ms; a panel that grows out of its trigger, up to 250ms. Use the quiet setting of each pattern in `interaction.md`: morphs, a travelling selection, rows that fold away with undo, totals that change in place, buttons that show working and done. No scroll effects. A search palette or anything opened by keyboard never animates, because people use it constantly and any delay reads as lag.

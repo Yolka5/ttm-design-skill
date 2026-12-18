@@ -15,7 +15,7 @@ The feel underneath every family is **calm until it matters**. Most AI-made page
 2. **Job: Use or Show.** This decides the structure: how dense, what leads, how the page moves through its content, how much motion. See below.
 3. **Family.** This decides the look: palette, type, shapes, material, light and motion personality. Read the one family file you choose in `references/families/`. See below.
 4. **Direction.** For Show pages, phone apps and dashboards, read `references/method.md` and write the five-line direction before any code. On Use pages the set piece line is "none": the content leads. Small forms and calculators can skip this step. This step is what keeps pages from looking like templates.
-5. **Build** from the family's kit and the moves library (`references/moves.md`).
+5. **Build** from the family's kit, the moves library (`references/moves.md`) and the interaction library (`references/interaction.md`). Moves give the page its signature; interaction parts decide how every control behaves: menus, tabs, sliders, lists, buttons, numbers, toasts and charts. Read the interaction patterns for the parts the page has, at the setting the family table gives.
 6. **Judge.** Read `references/judge.md`. Check, screenshot, look at scroll and motion frames, score against the family's checklist, fix, look again.
 
 When the user brings sites, screenshots or videos and wants that style, or the subject fits none of the families, read `references/extract.md` first. It turns references into a family sheet or a brand sheet that the rest of the steps then use.
@@ -95,11 +95,12 @@ The job decides structure, so these hold in every family:
 
 The families and moves came from specific pages where they worked. They show what good looks like. They are not a checklist.
 
-Use a move only when the content calls for it, and treat a calm page as a good result. Before adding one, ask what it does for the visitor. If the answer is "it looks cool" and they will see it often, leave it out. A page gets at most three signature moves and one set piece.
+Use a move only when the content calls for it, and treat a calm page as a good result. Before adding one, ask what it does for the visitor. If the answer is "it looks cool" and they will see it often, leave it out. A page gets at most three signature moves and one set piece. Interaction parts (`references/interaction.md`) don't count toward the three, but they follow the same test: each one is set by how often it is seen, quieter the more often.
 
 ## Decisions for every family
 
 - **Sizes come from the steps.** Space, font size and timing use the tokens, never one-off values.
+- **One object persists.** When something changes, the thing that stays the same thing is what moves: a trigger grows into its panel, one highlight slides between tabs, only the changed digit rolls. Fading one thing out and another in is the last resort. See `references/interaction.md`.
 - **Motion is tied to the visitor.** It follows a press, a drag or the scroll position and stops when they stop. Ambient loops are allowed only on small details inside a drawing or a glow, slow and quiet, like steam over a cup.
 - **One main action per view,** and it is the brightest thing in that view.
 - **Contrast always passes:** 4.5:1 for body text, 3:1 for large text, checked on the brightest part of any picture or glow behind it.
@@ -131,6 +132,7 @@ These read as AI-generated, because they are decoration pretending to be informa
 | `references/extract.md` | Learning a style from references the user brings. |
 | `references/judge.md` | Checking your own work: scripts, screenshots, motion frames, the family checklist. |
 | `references/moves.md` | The moves library, grouped by what each move does, with the families it suits and how to build it. |
+| `references/interaction.md` | The interaction library: 18 patterns for how controls behave (morphs, travelling highlights, value controls, rows, buttons, numbers, moments, charts, chips), each with dials and family settings. |
 | `references/families/` | One sheet per family, plus `_format.md` for writing a new one. |
 | `references/shared/` | Type and colour, writing, craft and timing, images and assets. Every page reads these. |
 | `references/use/`, `references/show/` | Structure for each job and shape. |
@@ -142,6 +144,7 @@ These read as AI-generated, because they are decoration pretending to be informa
 | `assets/deck/deck.css`, `deck.js` | The deck engine: slides placed in one world, a camera that pans, rises and zooms between them, carry-over of keyed things, builds, entrances, clicker keys. |
 | `assets/templates/` | Starting files for each shape. Copy one instead of starting from nothing. |
 | `examples/` | Worked demo pages, one or more per family, each with `why.md` explaining every choice. Open them and screenshot them before building in that family. |
+| `references/library/interaction/` | Private, installed copy only: reference builds of the user's saved interface pieces, rebuilt frame by frame, each with `notes.md` giving the fitted springs. Open one to check timing or construction, never to paste. The skill works without it. |
 | `assets/originals/` | Exact code from the TTM site. Its colours and fonts stay out. |
 | `scripts/check.py` | Scans a page for the bans, contrast, family fit and job mixing. |
 | `scripts/shoot.mjs` | Screenshots desktop and phone, light and dark; `--scroll` adds a shot per screen, `--frames` records a motion frame strip, `--steps` shoots each step of stories, tabs or carousels. |

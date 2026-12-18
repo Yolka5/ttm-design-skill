@@ -29,6 +29,7 @@ Take the rhythm (one fact, one picture, one reaction per screen) and the control
 - **Reading time first.** Auto-advance waits long enough to read the screen twice. Holding pauses. Reduced motion stops auto-advance and shows every number at its final value.
 - **Controls people know:** tap right for next, left for back, hold to pause, arrows and space on a keyboard, and visible arrows beside the frame on a desktop.
 - **Moves replay per screen.** Counting, drawing and popping run each time a screen arrives, not once per page. `moves.js` does this for anything inside `.m-story`.
+- **Numbers, stacks and moments** come from `interaction.md` patterns 6, 8, 9 and 11: the screen's number rolls on arrival, a stack of cards gives one up per tap, a win gets one moment.
 
 ## Families
 
