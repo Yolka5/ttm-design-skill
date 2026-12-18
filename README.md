@@ -12,20 +12,45 @@ A checking script catches banned patterns, job mixing and moves that do not fit 
 
 ## Install
 
-**Claude Code:** clone this repo into your skills folder.
+**The easy way:** open Claude Code (the terminal, or the Code tab in the Claude desktop app) and say:
+
+> Install the TTM design skill from github.com/Yolka5/ttm-design-skill
+
+Claude runs the two commands below for you. Start a new session afterwards and the skill is there.
+
+**By hand in Claude Code:** type these two lines in the message box.
+
+```
+/plugin marketplace add Yolka5/ttm-design-skill
+/plugin install ttm-design@ttm-design
+```
+
+To get new versions later, run `/plugin marketplace update ttm-design`.
+
+**Claude.ai (the website or chat app):** click the green Code button on this page, choose Download ZIP, then upload that zip under Settings, Capabilities, Skills.
+
+Then ask Claude to build or restyle anything for the web. The skill loads by itself.
+
+### For Claude, when someone asks you to install this
+
+Run these in a shell, then tell the person to start a new session:
+
+```bash
+claude plugin marketplace add Yolka5/ttm-design-skill
+claude plugin install ttm-design@ttm-design
+```
+
+If the `claude` command is not available, clone the repo instead:
 
 ```bash
 git clone https://github.com/Yolka5/ttm-design-skill ~/.claude/skills/ttm-design
 ```
 
-**Claude.ai:** download the repo as a zip and upload it under Settings, Capabilities, Skills.
-
-Then ask Claude to build or restyle anything for the web. The skill loads by itself.
-
 ## What is in here
 
 | Path | What it does |
 | --- | --- |
+| `.claude-plugin/` | Makes the repo a Claude Code plugin, so it installs with `/plugin install`. |
 | `SKILL.md` | The entry point: the brief, Use or Show, the shared decisions and the banned list. |
 | `references/brief.md` | The questions to ask before any work. |
 | `references/shared/` | Type and colour, writing, craft and timing, images. |

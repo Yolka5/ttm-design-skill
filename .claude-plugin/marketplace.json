@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ttm-design",
+  "owner": { "name": "Yolka5" },
+  "metadata": { "description": "TTM-Design, a web design skill for Claude." },
+  "plugins": [
+    {
+      "name": "ttm-design",
+      "source": "./",
+      "description": "A web design system that builds pages, sites, apps and small tools that look designed rather than generated.",
+      "category": "design",
+      "tags": ["design", "frontend", "web", "skills"]
+    }
+  ]
+}
