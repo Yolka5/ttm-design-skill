@@ -4,7 +4,7 @@ How the parts of a page behave when someone touches them: menus, tabs, sliders, 
 
 This file is learned from 97 small interface pieces the user saved, rebuilt frame by frame as reference builds. They sort into 18 patterns. A pattern is one technique with dials. Each find is one setting of those dials. **Learn the pattern, then set the dials for the page in front of you.** Never paste a reference build: open it to check timing or construction, then build the part for this page's content, family and shape.
 
-If the private library is installed, the reference builds sit in `references/library/interaction/NN-slug/`, each with `index.html` and `notes.md` (the fitted springs). The public copy of the skill has no library, and every rule below works without it.
+Every find is written up in the catalog, `references/bencho-catalog/` (one file per pattern, named at the end of each section below). If the private library is present locally, the 33 ready reference builds sit in `references/library/interaction/NN-slug/`, each with `index.html` and `notes.md` (the fitted springs), and every find has a card in `references/library/cards/NN-slug/CARD.md`, with a `build/` folder for the partial rebuilds. The public copy of the skill has no library, and every rule below works with the catalog alone.
 
 ## How to use this file
 
@@ -14,7 +14,7 @@ If the private library is installed, the reference builds sit in `references/lib
 2. Read that pattern's section: the job, the technique, the dials, when to skip it.
 3. Check the family line. The family sheet decides look and personality, so the same pattern comes out different in Plain and in Bold. A pattern marked "no" for the family is not used, and the section says what to use instead.
 4. Ask the persisting-object question below, set the dials, build.
-5. Open a reference build only when you are unsure how something is built or timed. Each folder has `notes.md` with fitted spring values.
+5. Open the pattern's catalog file and pick the closest find as a starting point: its timings, dials and the requests it answers. If the private library is present, open that find's `CARD.md` too, and its reference build or `build/` folder when you are unsure how something is built or timed (reference builds have `notes.md` with fitted spring values). Adapt to the brief and the family; never paste.
 
 **Interaction parts don't count toward the three signature moves** in `method.md`. They are how controls behave, and a page can have many. A pattern used as the page's set piece (a liquid island in a showcase opening, a curved gallery that carries a portfolio) does count, as the set piece.
 
@@ -113,7 +113,9 @@ How each family turns the dials:
 
 **Carry it over:** a send button that buds a small "schedule" circle on long press; a map pin whose info bubble pulls out of the pin; a cart icon that swallows a product thumbnail; a voice-note button that buds a "cancel" bubble while recording. Two shapes at a time, 300 to 450ms, content after.
 
-**Reference builds:** 13 (pill menu), 19 (button melts into a menu), 25 (tooltip that flows between sidebar items), 35 (island buds a badge), 68 (dock that reshapes), 82 (stop button buds off a progress pill).
+**Reference builds:** 13 (pill menu), 19 (button melts into a menu), 25 (tooltip that flows between sidebar items), 35 (island buds a badge), 68 (dock that reshapes), 32 (chip grows a two-option menu), 82 (stop button buds off a progress pill).
+
+Catalog: references/bencho-catalog/g01.md (finds #02, #13, #19, #25, #32, #68)
 
 ## 2. Trigger becomes the panel
 
@@ -127,7 +129,9 @@ How each family turns the dials:
 
 **Carry it over:** a "Filters" chip that becomes the filter panel; a mini-player pill that becomes the full player; a notification count that becomes the list; an address field that becomes the address picker; a send button that becomes a "Sent, Undo" pill; a heart-rate badge that grows into a card while its number keeps its spot.
 
-**Reference builds:** 64 (send becomes "Sent | Undo"), 39 (one card in three sizes, the number stays put), 04 (lozenge to streak pill), 79 (gallery item to viewer). Also built: 44, 45, 81, 93 (pill to panel), 14, 42, 47.
+**Reference builds:** 64 (send becomes "Sent | Undo"), 39 (one card in three sizes, the number stays put), 04 (lozenge to streak pill), 79 (gallery item to viewer). Partial builds (private cards only): 44, 45, 81, 93 (pill to panel), 14, 42, 47.
+
+Catalog: references/bencho-catalog/g02.md (finds #39, #44, #45, #81, #93)
 
 ## 3. One indicator that travels
 
@@ -141,7 +145,9 @@ How each family turns the dials:
 
 **Carry it over:** a monthly or yearly pricing toggle; a sticky table of contents whose line bends at the current heading; a calendar week header where the chosen day grows to show its events; a range picker whose band slides between preset chips while the theme colour follows.
 
-**Reference builds:** 01 (date range that slides between presets). Also built: 10, 63, 89 (segmented), 28, 76, 93 (row highlight), 96 (day pill), 07 (lens).
+**Reference builds:** 01 (date range that slides between presets). Partial builds (private cards only): 10, 63, 89 (segmented), 28, 76, 93 (row highlight), 96 (day pill), 07 (lens).
+
+Catalog: references/bencho-catalog/g03.md (finds #06, #10, #55, #63, #76, #89, #96)
 
 ## 4. Value controls: sliders, wheels and rulers
 
@@ -155,7 +161,9 @@ How each family turns the dials:
 
 **Carry it over:** a tip slider that turns green inside the suggested range; a sleep timer as a ruler; a font weight wheel; a donation slider that unlocks a reward past a mark; a robot-mechanism angle wheel in an engineering tool (Plain: no glow, the drawing next to it moves instead).
 
-**Reference builds:** 51 (model wheel), 48 (hold ring as a time slider), 01 (range knobs). Also built: 03 (glass slider), 61 (effort slider), 42 (timer ruler), 83 (flag wheel on an arc).
+**Reference builds:** 51 (model wheel), 48 (hold ring as a time slider), 01 (range knobs). Partial builds (private cards only): 03 (glass slider), 61 (effort slider), 42 (timer ruler), 83 (flag wheel on an arc).
+
+Catalog: references/bencho-catalog/g04.md (finds #01, #33, #36, #42, #51, #61, #83)
 
 ## 5. Glass you can see through
 
@@ -169,7 +177,9 @@ How each family turns the dials:
 
 **Carry it over:** a camera app's shutter row; a map's floating search bar; a photo viewer's bottom toolbar; a video scrubber knob that refracts the frame; a ticket of glass over a coloured ticket.
 
-**Reference builds:** 58 (quick actions over a blurred page), 71 (glass slider of spheres), 86 (views popover). Also built: 03, 07, 44, 70, 90.
+**Reference builds:** 58 (quick actions over a blurred page), 71 (glass slider of spheres), 86 (views popover). Partial builds (private cards only): 03, 07, 44, 70, 90.
+
+Catalog: references/bencho-catalog/g05.md (finds #03, #07, #70, #90)
 
 ## 6. Numbers and words that change in place
 
@@ -183,7 +193,9 @@ How each family turns the dials:
 
 **Carry it over:** a cart total that rolls when quantity changes; "3 tasks left"; a score in a match tracker; a status word that slides from "Queued" to "Running"; a headline word that cycles through uses with its own inline icon.
 
-**Reference builds:** 04 (streak count), 09 (discount lands in the total), 20 (tabular numbers), 39 (BPM), 80 (LED timer). Also built: 22, 63, 21.
+**Reference builds:** 04 (streak count), 09 (discount lands in the total), 20 (tabular numbers), 39 (BPM), 80 (LED timer). Partial builds (private cards only): 22, 63, 21.
+
+Catalog: references/bencho-catalog/g06.md (finds #04, #11)
 
 ## 7. Rows that arrive, leave and reorder
 
@@ -197,7 +209,9 @@ How each family turns the dials:
 
 **Carry it over:** a shopping list where ticked items slide to "Got it"; a roster where a removed member folds away with Undo; a playlist where dragged songs tilt; attachments in a composer that slide in as chips and show upload progress; a quoted message that lifts out of the thread into the reply box.
 
-**Reference builds:** 41 (upload chips in a composer), 77 (quote a message into the reply). Also built: 15 (kanban drag), 16, 78 (swipe to trash), 89 (todo motion), 34.
+**Reference builds:** 41 (upload chips in a composer), 77 (quote a message into the reply). Partial builds (private cards only): 15 (kanban drag), 16, 78 (swipe to trash), 89 (todo motion), 34.
+
+Catalog: references/bencho-catalog/g07.md (finds #15, #34, #41, #43, #75, #77, #78, #91)
 
 ## 8. Stacks, fans and accordions
 
@@ -211,7 +225,9 @@ How each family turns the dials:
 
 **Carry it over:** a flashcard deck; a pile of unread messages; saved recipes; a pricing FAQ; a project card that fans out its files on hover.
 
-**Reference builds:** 97 (glow accordion), 79 (remix gallery). Also built: 14 (trip cards), 40 (event fan), 49 (toast stack).
+**Reference builds:** 97 (glow accordion), 79 (remix gallery). Partial builds (private cards only): 14 (trip cards), 40 (event fan), 49 (toast stack).
+
+Catalog: references/bencho-catalog/g08.md (finds #05, #14, #30, #40, #46, #74, #79, #84, #97)
 
 ## 9. Moments: toasts, island messages and washes
 
@@ -225,7 +241,9 @@ How each family turns the dials:
 
 **Carry it over:** "Order placed" in a food app with a warm glow; "Backup complete" as an island; a class sign-up confirmation; a stack of build results in a dev tool.
 
-**Reference builds:** 35 (island message), 09 (coupon dust flows to the total), 64 (delivered state). Also built: 49 (toasts), 21 (money sent), 57 (receipt scan), 66 (page glows).
+**Reference builds:** 35 (island message), 09 (coupon dust flows to the total), 64 (delivered state). Partial builds (private cards only): 49 (toasts), 21 (money sent), 57 (receipt scan), 66 (page glows).
+
+Catalog: references/bencho-catalog/g09.md (finds #35, #49, #60, #66, #67)
 
 ## 10. Machine work made visible
 
@@ -239,7 +257,9 @@ How each family turns the dials:
 
 **Carry it over:** a photo-library import panel; "Your report is generating"; a home routine running; a scouting-data sync from several tablets, each a colour.
 
-**Reference builds:** 88 (model router with flows), 41 (uploads in progress). Also built: 22 (agent monitor), 37 (agent blob), 49.
+**Reference builds:** 88 (model router with flows), 41 (uploads in progress). Partial builds (private cards only): 22 (agent monitor), 37 (agent blob), 49.
+
+Catalog: references/bencho-catalog/g10.md (finds #22, #26, #37, #38, #54, #88)
 
 ## 11. Charts that build in reading order
 
@@ -253,7 +273,11 @@ How each family turns the dials:
 
 **Carry it over:** a weekly fitness summary; a team's match-by-match points; an electricity meter with a budget line that turns the fill orange past it; a split of costs between flatmates.
 
-**Reference builds:** 24 (chart kit), 87 (dashboard cards), 88 (flows). Also built: 10 (split bar).
+**Reference builds:** 24 (chart kit), 87 (dashboard cards), 88 (flows). Partial builds (private cards only): 10 (split bar).
+
+Chart types and the numbers behind them: `references/charts.md`.
+
+Catalog: references/bencho-catalog/g11.md (finds #24, #27, #87)
 
 ## 12. Money moments
 
@@ -267,7 +291,9 @@ How each family turns the dials:
 
 **Carry it over:** a school trip payment; paying back a friend; a subscription upgrade; a donation; a checkout where the promo code dissolves into the total.
 
-**Reference builds:** 09 (coupon dissolve). Also built: 10, 18 (swipe to deposit), 21 (transfer), 57 (receipt scan), 90 (tickets), 96 (bills by day).
+**Reference builds:** 09 (coupon dissolve). Partial builds (private cards only): 10, 18 (swipe to deposit), 21 (transfer), 57 (receipt scan), 90 (tickets), 96 (bills by day).
+
+Catalog: references/bencho-catalog/g12.md (finds #09, #12, #18, #21, #57)
 
 ## 13. Buttons that carry the whole action
 
@@ -281,7 +307,9 @@ How each family turns the dials:
 
 **Carry it over:** a Send button with a 10s undo ring; Publish that shows progress and then "Live"; "Mark all read" with undo; Apply coupon; hold to skip an episode.
 
-**Reference builds:** 64 (send and undo), 73 (wave through the letters), 82 (progress pill), 48 (hold ring), 29 (press states). Also built: 92 (heart burst), 18.
+**Reference builds:** 64 (send and undo), 73 (wave through the letters), 82 (progress pill), 48 (hold ring), 29 (press states). Partial builds (private cards only): 92 (heart burst), 18.
+
+Catalog: references/bencho-catalog/g13.md (finds #48, #64, #73, #82, #92)
 
 ## 14. Icons that act
 
@@ -295,7 +323,9 @@ How each family turns the dials:
 
 **Carry it over:** a settings gear that turns a few degrees; a battery icon that fills while charging; a calendar icon whose page flips at midnight; a wrench that turns once when a fix is applied.
 
-**Reference builds:** 08 (icon set that acts), 80 (LED timer). Also built: 28, 49, 63, 92.
+**Reference builds:** 08 (icon set that acts), 80 (LED timer). Partial builds (private cards only): 28, 49, 63, 92.
+
+Catalog: references/bencho-catalog/g14.md (finds #08, #28, #59, #80)
 
 ## 15. Menus that bloom from a point
 
@@ -309,7 +339,9 @@ How each family turns the dials:
 
 **Carry it over:** a camera mode switcher; "New" in a notes app (note, list, voice, photo); a reaction picker; a brush picker in a drawing tool.
 
-**Reference builds:** 29 (radial stagger), 58 (action cards rise over a blurred page). Also built: 02, 47, 40, 70.
+**Reference builds:** 29 (radial stagger), 58 (action cards rise over a blurred page). Partial builds (private cards only): 02, 47, 40, 70.
+
+Catalog: references/bencho-catalog/g15.md (finds #29, #31, #47, #58)
 
 ## 16. Bent space and camera moves
 
@@ -324,6 +356,8 @@ How each family turns the dials:
 **Carry it over:** a portfolio carousel that bends at its edges; a ticket that tilts on reveal; product colours on a curved shelf; a floor plan that tilts into 3D; a deck camera that zooms into one chart.
 
 **Reference builds:** 52 (bending reel), 71 (sphere slider), 56 (seat map that tilts to 3D).
+
+Catalog: references/bencho-catalog/g16.md (finds #50, #52, #56, #71, #95)
 
 ## 17. Craft rules
 
@@ -342,6 +376,8 @@ These are rules, not components, and they apply to every page in every family. R
 
 **Reference builds:** 20 (tabular numbers), 62 (caret, handles and edit menu), 65 (tab groups, multi-select), 86 (toggling what a toolbar shows).
 
+Catalog: references/bencho-catalog/g17.md (finds #17, #20, #53, #62, #69, #86)
+
 ## 18. Inline chips coloured by source
 
 **Job:** an entity mentioned in text becomes a chip that stays part of the sentence, coloured by where it came from.
@@ -350,11 +386,13 @@ These are rules, not components, and they apply to every page in every family. R
 
 **Dials:** tint lightness; icon (logo, type icon, avatar, dot); interaction (none, hover outline, opens the source, remove x, drag).
 
-**Choose it when** AI answers that cite where facts came from, mentions of people, files, tickets or events inside messages, search filters as tokens. **Skip it when** every other word would be a chip (one to three per paragraph) or there is only one source (then colour says nothing; use plain links).
+**Choose it when** AI answers that cite where facts came from, mentions of people, files, tickets or events inside messages, search filters as tokens, and fields that collect people, emails or tags as chips (an invite, a To line, a reviewers picker), where each chip can later join the list it was added to. **Skip it when** every other word would be a chip (one to three per paragraph) or there is only one source (then colour says nothing; use plain links).
 
 **Carry it over:** a meeting summary with people, docs and tickets in their own colours; a search bar where filters become tokens; a recipe where ingredients you have are tinted green; a match report where each scout's note is chipped by who wrote it.
 
-**Reference builds:** 65 (tab group chips), 41 (attachment chips). Also built: 16 (reviewer chips).
+**Reference builds:** 65 (tab group chips), 41 (attachment chips). Partial builds (private cards only): 16 (reviewer chips).
+
+Catalog: references/bencho-catalog/g18.md (finds #16, #23, #65, #72, #85, #94)
 
 ---
 
@@ -376,7 +414,7 @@ These are rules, not components, and they apply to every page in every family. R
 | Save, send, publish, like, confirm | 13 |
 | Make icons, empty states or status glyphs feel alive | 14 |
 | Present a gallery, a hero object or a real space | 16 |
-| Mention people, files or sources inside text | 18 |
+| Mention people, files or sources inside text, or collect them as chips in a field (recipients, invitees, reviewers, tags) | 18 (with 7 for chips arriving and leaving) |
 | Anything | 17 |
 
 ## Checks for the judge step

@@ -17,7 +17,7 @@ import re
 import sys
 from html.parser import HTMLParser
 
-EM_DASH = "—"
+EM_DASH = "\u2014"
 SMALL_TITLE_CLASS = re.compile(r"eyebrow|kicker|overline|pretitle|preheading|tagline|section-label__tiny", re.I)
 NOISE = re.compile(r"<(script|style)\b.*?</\1>", re.S | re.I)
 RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")

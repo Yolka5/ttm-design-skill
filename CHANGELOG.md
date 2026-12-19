@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.1.0 (2026-12-19)
+
+- **Interaction library:** `references/interaction.md` gives 18 patterns for how controls behave: liquid joins, triggers that become panels, travelling highlights, value controls, glass, numbers that change in place, rows, stacks, moments, machine work, charts, money moments, buttons that carry the action, icons that act, menus that bloom, bent space, craft rules and inline chips. Each pattern has its job, technique, dials, when to pick it and when to skip it, and a lookup table that starts from what a part has to do.
+- **Catalog of 97 patterns:** `references/bencho-catalog/` writes up 97 saved interaction finds in our own words, one file per pattern group, with measured timings, the requests each one answers, and credit to its maker. While building, the skill opens the closest find as a starting point and adapts it to the brief.
+- **Mebius charts:** `references/charts.md` says which chart fits which numbers and the shared chart rules (entrance in reading order, count-ups, morphs between periods, the plot as a slider, whole-percent shares, reduced motion). Three MIT chart cards sit in `assets/charts/mebius/` with a theme file that maps them onto the skill's tokens.
+- **Family settings:** every pattern says how it plays in each family (Cinematic, Editorial, Bold, Luminous, Plain), from full strength to a quiet setting or not at all, with what to use instead.
+- `CREDITS.md` names Bencho, every maker and the Mebius MIT notice.
+
+## 1.0.0 (2026-12-18)
+
+- First plugin release: the brief, Use and Show pages, five families, the moves kit, decks, examples and checks.

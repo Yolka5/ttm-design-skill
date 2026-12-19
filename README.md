@@ -1,6 +1,6 @@
 # TTM-Design
 
-A design skill for Claude that builds web pages that look designed rather than generated.
+TTM-Design is a skill for Claude that builds web pages, phone app screens, decks and small tools that look designed rather than generated. It asks a few questions, picks a look that suits the subject, and builds every control from a library of 18 interaction patterns and 97 worked examples.
 
 It starts every job by asking a few questions, then makes three decisions in order:
 
@@ -27,9 +27,25 @@ Claude runs the two commands below for you. Start a new session afterwards and t
 
 To get new versions later, run `/plugin marketplace update ttm-design`.
 
-**Claude.ai (the website or chat app):** click the green Code button on this page, choose Download ZIP, then upload that zip under Settings, Capabilities, Skills.
+**By hand without the plugin:** clone the repo into your skills folder.
 
-Then ask Claude to build or restyle anything for the web. The skill loads by itself.
+```bash
+git clone https://github.com/Yolka5/ttm-design-skill ~/.claude/skills/ttm-design
+```
+
+**Claude.ai, the desktop app and the phone app:** custom skills need a paid plan with code execution turned on. Click the green Code button on this page and choose Download ZIP. Then, in Claude, open **Plugins** in the sidebar (or go to claude.ai/plugins), click **Add** and choose **Upload plugin**, and pick the zip. If your sidebar shows **Customize** instead, go to Customize, Skills, click **+**, then **Create skill** and **Upload a skill**. Anthropic moves these menus from time to time; the current steps are in [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). A skill uploaded to Claude.ai is not shared with Claude Code, so install it in each place you use.
+
+## Using it
+
+Ask Claude to build or restyle anything for the web; the skill loads by itself and asks its questions first. Some briefs to try:
+
+- "Make a launch page for a small coffee roaster, warm and a bit loud."
+- "A phone screen for splitting a dinner bill between four friends."
+- "A dashboard for our robotics team's parts stock, quiet and exact."
+- "An FRC motor calculator: pick a motor and gear ratio, see speed and current."
+- "Here are three sites I like. Build my portfolio in that style."
+
+You never need to name a pattern. Say what each part has to do ("let me take it back", "show how far along it is") and the skill finds the matching pattern and catalog entry.
 
 ### For Claude, when someone asks you to install this
 
@@ -57,6 +73,9 @@ git clone https://github.com/Yolka5/ttm-design-skill ~/.claude/skills/ttm-design
 | `references/method.md`, `extract.md`, `judge.md` | From subject to direction; learning a style from references; checking your own work. |
 | `references/families/` | One sheet per family, and the format for writing a new one. |
 | `references/moves.md` | The moves library: edges, marks, rolling numbers, glows, stickers, dot charts, sheets, stories. |
+| `references/interaction.md` | The interaction library: 18 patterns for how controls behave, each with family settings and a lookup by what a part has to do. |
+| `references/bencho-catalog/` | The catalog: 97 interaction finds written up in our own words, one file per pattern, with credit to each maker. |
+| `references/charts.md`, `assets/charts/mebius/` | Which chart for which numbers, the shared chart rules, and three MIT Mebius chart cards with a TTM theme. |
 | `references/use/` | Tool, Read and Phone app shapes. |
 | `references/show/` | Scroll story, Brand world, Stories and App showcase shapes, plus art direction, brand and motion. |
 | `assets/` | Tokens, family styles, the moves kit, controls, the motion kit, Show parts and starter templates. |
@@ -70,6 +89,10 @@ git clone https://github.com/Yolka5/ttm-design-skill ~/.claude/skills/ttm-design
 
 ## Credits
 
+Full credits, including every maker in the catalog, are in `CREDITS.md`.
+
+- The interaction patterns and the catalog were learned from 97 public demos saved on [Bencho](https://bencho.dev). The skill holds only our own write-ups; each design belongs to its maker, named in its catalog entry.
+- Charts adapted from Mebius (mebius.design) by Keitoto Studio, MIT.
 - The Show patterns come from the Tomer Tamir Machinery website. Its own colours and fonts stay out of the library.
 - `references/shared/craft.md` adapts Emil Kowalski's design engineering skill ([github.com/emilkowalski/skills](https://github.com/emilkowalski/skills), MIT).
 - The editor parts (`assets/editor.*`) are modelled on how Claude's own Docs and Design tools look and behave. The code and icons are written from scratch, and no Anthropic fonts or assets are included.

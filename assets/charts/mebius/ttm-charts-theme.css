@@ -1,0 +1,119 @@
+/*
+ * TTM theme for the Mebius charts.
+ * Adapted from charts-theme.json in Mebius (mebius.design) by Keitoto Studio, MIT.
+ * Charts adapted from Mebius (mebius.design) by Keitoto Studio, MIT.
+ *
+ * MIT License
+ *
+ * Copyright (c) 2026 Keitoto Studio (mebius.design)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ *
+ * Source: https://www.mebius.design/freebies/charts - "Open starter pack (MIT)",
+ * section 6 of https://www.mebius.design/license (read 2026-12-19). The registry
+ * files carry no license header of their own; the copyright line names the
+ * studio the site credits (Keitoto Studio).
+ *
+ * Load after assets/tokens.css and the family CSS. It points every Mebius
+ * variable at the page's own tokens, so the charts take the family's font,
+ * surfaces, ink and colours instead of SF Pro Rounded and Mebius blue.
+ * The scale steps (50 to 900) are mixed from one family colour each.
+ */
+:where(:root), [data-charts] {
+  --font-charts-rounded: var(--font-work);
+  --surface-white: var(--surface-1);
+  --surface-base: var(--surface-2);
+  --surface-disable: var(--surface-2);
+  --surface-soft: var(--surface-2);
+  --surface-subdued: var(--line);
+  --surface-loud: var(--ink);
+  --surface-muted: var(--ink);
+  --surface-popup: var(--surface-float, var(--ink));
+  --fg-loud: var(--ink);
+  --fg-normal: var(--ink-soft);
+  --fg-soft: color-mix(in oklab, var(--ink-soft) 70%, var(--surface-1));
+  --fg-disable: var(--line);
+  --fg-white: var(--on-main);
+  --border-soft: var(--line);
+  --border-sub: var(--line);
+  --border-white: var(--surface-1);
+  --border-loud: var(--ink);
+  --border-normal: var(--ink-soft);
+  --icon-loud: var(--ink);
+  --icon-normal: var(--ink-soft);
+  --icon-soft: color-mix(in oklab, var(--ink-soft) 70%, var(--surface-1));
+  --icon-disable: var(--line);
+  --primary-blue-50: color-mix(in oklab, var(--main) 8%, var(--surface-1));
+  --primary-blue-100: color-mix(in oklab, var(--main) 22%, var(--surface-1));
+  --primary-blue-200: color-mix(in oklab, var(--main) 34%, var(--surface-1));
+  --primary-blue-300: color-mix(in oklab, var(--main) 50%, var(--surface-1));
+  --primary-blue-400: color-mix(in oklab, var(--main) 72%, var(--surface-1));
+  --primary-blue-500: var(--main);
+  --primary-blue-600: color-mix(in oklab, var(--main) 88%, var(--ink));
+  --primary-blue-700: color-mix(in oklab, var(--main) 72%, var(--ink));
+  --primary-blue-800: color-mix(in oklab, var(--main) 58%, var(--ink));
+  --primary-blue-900: color-mix(in oklab, var(--main) 46%, var(--ink));
+  --primary-green-50: color-mix(in oklab, var(--success) 8%, var(--surface-1));
+  --primary-green-100: color-mix(in oklab, var(--success) 22%, var(--surface-1));
+  --primary-green-200: color-mix(in oklab, var(--success) 34%, var(--surface-1));
+  --primary-green-300: color-mix(in oklab, var(--success) 50%, var(--surface-1));
+  --primary-green-400: color-mix(in oklab, var(--success) 72%, var(--surface-1));
+  --primary-green-500: var(--success);
+  --primary-green-600: color-mix(in oklab, var(--success) 88%, var(--ink));
+  --primary-green-700: color-mix(in oklab, var(--success) 72%, var(--ink));
+  --primary-green-800: color-mix(in oklab, var(--success) 58%, var(--ink));
+  --primary-green-900: color-mix(in oklab, var(--success) 46%, var(--ink));
+  --primary-orange-50: color-mix(in oklab, var(--meaning-b) 8%, var(--surface-1));
+  --primary-orange-100: color-mix(in oklab, var(--meaning-b) 22%, var(--surface-1));
+  --primary-orange-200: color-mix(in oklab, var(--meaning-b) 34%, var(--surface-1));
+  --primary-orange-300: color-mix(in oklab, var(--meaning-b) 50%, var(--surface-1));
+  --primary-orange-400: color-mix(in oklab, var(--meaning-b) 72%, var(--surface-1));
+  --primary-orange-500: var(--meaning-b);
+  --primary-orange-600: color-mix(in oklab, var(--meaning-b) 88%, var(--ink));
+  --primary-orange-700: color-mix(in oklab, var(--meaning-b) 72%, var(--ink));
+  --primary-orange-800: color-mix(in oklab, var(--meaning-b) 58%, var(--ink));
+  --primary-orange-900: color-mix(in oklab, var(--meaning-b) 46%, var(--ink));
+  --primary-purple-50: color-mix(in oklab, var(--meaning-c) 8%, var(--surface-1));
+  --primary-purple-100: color-mix(in oklab, var(--meaning-c) 22%, var(--surface-1));
+  --primary-purple-200: color-mix(in oklab, var(--meaning-c) 34%, var(--surface-1));
+  --primary-purple-300: color-mix(in oklab, var(--meaning-c) 50%, var(--surface-1));
+  --primary-purple-400: color-mix(in oklab, var(--meaning-c) 72%, var(--surface-1));
+  --primary-purple-500: var(--meaning-c);
+  --primary-purple-600: color-mix(in oklab, var(--meaning-c) 88%, var(--ink));
+  --primary-purple-700: color-mix(in oklab, var(--meaning-c) 72%, var(--ink));
+  --primary-purple-800: color-mix(in oklab, var(--meaning-c) 58%, var(--ink));
+  --primary-purple-900: color-mix(in oklab, var(--meaning-c) 46%, var(--ink));
+  --primary-yellow-50: color-mix(in oklab, var(--warning) 8%, var(--surface-1));
+  --primary-yellow-100: color-mix(in oklab, var(--warning) 22%, var(--surface-1));
+  --primary-yellow-200: color-mix(in oklab, var(--warning) 34%, var(--surface-1));
+  --primary-yellow-300: color-mix(in oklab, var(--warning) 50%, var(--surface-1));
+  --primary-yellow-400: color-mix(in oklab, var(--warning) 72%, var(--surface-1));
+  --primary-yellow-500: var(--warning);
+  --primary-yellow-600: color-mix(in oklab, var(--warning) 88%, var(--ink));
+  --primary-yellow-700: color-mix(in oklab, var(--warning) 72%, var(--ink));
+  --primary-yellow-800: color-mix(in oklab, var(--warning) 58%, var(--ink));
+  --primary-yellow-900: color-mix(in oklab, var(--warning) 46%, var(--ink));
+  --error-50: color-mix(in oklab, var(--danger) 8%, var(--surface-1));
+  --error-100: color-mix(in oklab, var(--danger) 22%, var(--surface-1));
+  --error-200: color-mix(in oklab, var(--danger) 34%, var(--surface-1));
+  --error-500: var(--danger);
+  --error-600: color-mix(in oklab, var(--danger) 88%, var(--ink));
+  --accent-light-blue-500: var(--meaning-a);
+  --accent-light-blue-700: color-mix(in oklab, var(--meaning-a) 72%, var(--ink));
+}
