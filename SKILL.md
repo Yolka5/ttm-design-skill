@@ -147,6 +147,7 @@ These read as AI-generated, because they are decoration pretending to be informa
 | `assets/templates/` | Starting files for each shape. Copy one instead of starting from nothing. |
 | `examples/` | Worked demo pages, one or more per family, each with `why.md` explaining every choice. Open them and screenshot them before building in that family. |
 | `references/library/` | Private, only if present locally (in the installed copy, or a `bencho/` folder beside the skill's folder); never in the public repo. `interaction/NN-slug/` holds the 33 ready reference builds, each with `notes.md` giving the fitted springs. `cards/NN-slug/CARD.md` holds a card per catalog find, with `build/` for partial rebuilds (they load `_lib/motion.js`, which sits beside `cards/`). Open them to check timing or construction, never to paste. The skill works without them. |
+| `assets/goo-progress.js` | A progress button that buds a stop button through a goo filter, sized from its own text and height so any label or size holds. |
 | `assets/charts/mebius/` | Three Mebius chart cards (React, MIT, notice kept in each folder) as reference code, with `ttm-charts-theme.css` mapping their variables to TTM tokens. |
 | `assets/originals/` | Exact code from the TTM site. Its colours and fonts stay out. |
 | `scripts/check.py` | Scans a page for the bans, contrast, family fit and job mixing. |

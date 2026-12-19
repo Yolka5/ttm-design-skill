@@ -107,6 +107,15 @@ How each family turns the dials:
 
 **Technique:** an SVG goo filter (blur, then a high-contrast alpha threshold with `feColorMatrix`) on a group holding both shapes, or the neck drawn as a path between two circles. The neck thins and snaps on split, pulls in on join. Text and icons sit outside the filter so they stay sharp, and fade in after the shape settles.
 
+**Size it from the content, never from fixed pixels.** Goo built for one label and one height breaks as soon as the words or the size change. So:
+- Height comes from CSS. The blur is about 0.11 of the height, the gap between the two shapes about 0.16, the bud is as tall as the pill, and the side padding about 0.42. The neck then looks the same at 36px and at 92px.
+- The width is measured from the text, not typed in. Measure the widest thing the shape will ever show (all of "Sync to my phone", "Syncing 38 of 38" and "Synced"), so a running count never makes it jitter, and animate the width on a spring when the label changes.
+- Measure again on `document.fonts.ready` and with a `ResizeObserver`, since a late font or a narrower box changes the widths.
+- Keep room for the bud inside the box. If the text is still too long, shrink it to about 78%, then end it in "...". Never let it spill out of the shape.
+- Give each instance its own filter id, and a filter region of `x="-50%" y="-50%" width="200%" height="200%"` so the blur is never cut flat at the edges. No `overflow: hidden` on the goo layer.
+
+`assets/goo-progress.js` does all of this for the progress pill that buds a stop button (pattern 13). Use it, or copy its measuring, rather than taking the numbers from a reference build: those are measured for one label at one size.
+
 **Dials:** neck thickness (blur and threshold); spring on the moving shape (stiff snap about 350ms, syrupy about 450ms); neck colour (same colour, or a gradient from old hue to new); direction (blob out of a trigger, bud off a side, stretch along a drag, flow between siblings).
 
 **Choose it when** one control spawns or absorbs another, on a consumer or showcase surface, seen now and then. **Skip it when** it would repeat (every row), text would sit inside the goo, or the product is serious and quiet. Use pattern 2 there.
@@ -299,7 +308,7 @@ Catalog: references/bencho-catalog/g12.md (finds #09, #12, #18, #21, #57)
 
 **Job:** the button itself shows press, progress, success and undo, so the eyes never leave it.
 
-**Technique:** press darkens and scales to about 0.98. Progress lives inside: a fill sweeping the pill (linear), a wave through the label's letters (about 60ms apart), a ring drawn around the icon (linear over the hold or the undo window). A second action buds off the button (stop, undo). Success swaps label and icon for 1 to 2s, then resets. The width animates to fit each label. A reward burst can be randomised so it never repeats.
+**Technique:** press darkens and scales to about 0.98. Progress lives inside: a fill sweeping the pill (linear), a wave through the label's letters (about 60ms apart), a ring drawn around the icon (linear over the hold or the undo window). A second action buds off the button (stop, undo). Success swaps label and icon for 1 to 2s, then resets. The width animates to fit each label. For a progress pill with a stop button, start from `assets/goo-progress.js`, which sizes itself from its text and height (see the sizing rules in pattern 1). A reward burst can be randomised so it never repeats.
 
 **Dials:** progress style (fill, ring, wave, dots); the undo window and how it shows; width animation; reset delay.
 
