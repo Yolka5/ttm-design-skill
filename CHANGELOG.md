@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-25)
+
+- The skill's description is now under Claude's 1,024 character limit, so it no longer goes over when added on claude.ai.
+- Simpler install steps: one sentence to paste in Claude Code, or add the repo from the Plugins page in normal chat.
+
 ## 1.1.0 (2026-12-19)
 
 - **Interaction library:** `references/interaction.md` gives 18 patterns for how controls behave: liquid joins, triggers that become panels, travelling highlights, value controls, glass, numbers that change in place, rows, stacks, moments, machine work, charts, money moments, buttons that carry the action, icons that act, menus that bloom, bent space, craft rules and inline chips. Each pattern has its job, technique, dials, when to pick it and when to skip it, and a lookup table that starts from what a part has to do.

@@ -12,28 +12,40 @@ A checking script catches banned patterns, job mixing and moves that do not fit 
 
 ## Install
 
-**The easy way:** open Claude Code (the terminal, or the Code tab in the Claude desktop app) and say:
+Pick the one that matches where you use Claude. There is nothing to download or unzip.
 
-> Install the TTM design skill from github.com/Yolka5/ttm-design-skill
+### In the Claude desktop app, Code tab (or Claude Code in a terminal)
 
-Claude runs the two commands below for you. Start a new session afterwards and the skill is there.
+Paste this to Claude and say yes when it asks:
 
-**By hand in Claude Code:** type these two lines in the message box.
+> Install the TTM design skill for me from https://github.com/Yolka5/ttm-design-skill. Follow the "For Claude" section of its README.
+
+Then start a new session. That's it.
+
+### In normal Claude chat (claude.ai or the desktop app)
+
+1. Click **Plugins** in the sidebar, or open [claude.ai/plugins](https://claude.ai/plugins). If you see **Customize** instead, click that, then **Plugins**.
+2. Click **Add**, then **Add marketplace**, then **Add from a repository**.
+3. Paste `Yolka5/ttm-design-skill` and confirm.
+4. Add **ttm-design** from the list, then start a new chat.
+
+Code execution has to be on: Settings, Capabilities, **Code execution and file creation**.
+
+### If neither works
+
+Ask whoever sent you here for `ttm-design.zip`. On the same Plugins page, click **Add**, then **Upload plugin**, and pick that file. Don't use GitHub's green Code button: that zip has the wrong folder name inside.
+
+<details>
+<summary>Typing the commands yourself, and updating</summary>
 
 ```
 /plugin marketplace add Yolka5/ttm-design-skill
 /plugin install ttm-design@ttm-design
 ```
 
-To get new versions later, run `/plugin marketplace update ttm-design`.
+To get a new version later, run `/plugin marketplace update ttm-design`, or ask Claude to update the plugin.
 
-**By hand without the plugin:** clone the repo into your skills folder.
-
-```bash
-git clone https://github.com/Yolka5/ttm-design-skill ~/.claude/skills/ttm-design
-```
-
-**Claude.ai, the desktop app and the phone app:** custom skills need a paid plan with code execution turned on. Click the green Code button on this page and choose Download ZIP. Then, in Claude, open **Plugins** in the sidebar (or go to claude.ai/plugins), click **Add** and choose **Upload plugin**, and pick the zip. If your sidebar shows **Customize** instead, go to Customize, Skills, click **+**, then **Create skill** and **Upload a skill**. Anthropic moves these menus from time to time; the current steps are in [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). A skill uploaded to Claude.ai is not shared with Claude Code, so install it in each place you use.
+</details>
 
 ## Using it
 
@@ -49,18 +61,23 @@ You never need to name a pattern. Say what each part has to do ("let me take it 
 
 ### For Claude, when someone asks you to install this
 
-Run these in a shell, then tell the person to start a new session:
+The person may not be technical. Do the work yourself where you can, and don't hand them commands to run.
+
+**If you can run commands on their computer (Claude Code):** run these, then tell them to start a new session.
 
 ```bash
 claude plugin marketplace add Yolka5/ttm-design-skill
 claude plugin install ttm-design@ttm-design
+claude plugin list
 ```
 
-If the `claude` command is not available, clone the repo instead:
+If the `claude` command is not available, clone the repo instead, unless that folder already exists:
 
 ```bash
 git clone https://github.com/Yolka5/ttm-design-skill ~/.claude/skills/ttm-design
 ```
+
+**If you are in a normal chat:** commands you run there happen in a temporary sandbox and install nothing for the person, so don't claim they did. Walk them through the "In normal Claude chat" steps above, one step at a time, and wait for each.
 
 ## What is in here
 
