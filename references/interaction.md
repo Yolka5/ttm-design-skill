@@ -58,6 +58,8 @@ Exits run faster than entrances (about two thirds). Ambient light is the one exc
 
 "Yes" is the pattern as written in the family's own look. "Quiet" is the low setting: no goo, no glass, no glow, shortest durations. "No" means use the named alternative.
 
+Chalk has no column here: it takes the Plain setting, except that the chosen tab or filter is a filled pill that slides.
+
 | Pattern | Cinematic | Editorial | Bold | Luminous | Plain |
 | --- | --- | --- | --- | --- | --- |
 | 1 Liquid joins | quiet (dark, slow, one per page) | no, use 2 | yes, chunky | yes | no, use 2 |

@@ -8,7 +8,7 @@ Rules for using moves are in `method.md`: at most three signature moves per page
 
 **Kit:** `assets/moves/moves.css` and `moves.js`. Load them after `tokens.css` and the family file. Every move is switched on by a class or a data attribute, plays once when it scrolls into view, and shows its final state under reduced motion. `Moves.play(el)` runs the moves inside an element by hand.
 
-Families: **C** Cinematic, **E** Editorial, **B** Bold, **L** Luminous, **P** Plain.
+Families: **C** Cinematic, **E** Editorial, **B** Bold, **L** Luminous, **P** Plain, **K** Chalk.
 
 ## Edges and transitions
 
@@ -112,3 +112,13 @@ Build these by hand, following the description, when a page needs them:
 - **Objects rolling across the page as you scroll** (B-Egg's eggs). Translate cut-out pictures with the scroll position and rotate them in proportion to the distance travelled (`rotation = distance / radius` in radians), so they roll rather than slide.
 - **Brand world pour or drip that follows the scroll.** An SVG path whose `stroke-dashoffset` follows scroll progress through a pinned section.
 - **Map ground with glass cards.** A desaturated, darkened satellite or relief image as the background, with `.m-glass` cards on top using a night `--glass-bg`.
+
+## Chalk moves
+
+In `assets/families/chalk.css` and `assets/chalk.js`. Build notes in `families/chalk.md`, worked in `examples/shelfhand-chalk/`.
+
+| Move | What it does | Families | How |
+| --- | --- | --- | --- |
+| **Day scene** | One request at a time over one day; the scroll types it, answers it and brings the next stage | K | `<section class="k-day" data-day>` with `.k-task` articles |
+| **Tile field** | Small task tiles drift around one still headline and spread as you leave | K | `.k-hero` with `.k-field-wrap` of `.k-tile` |
+| **Chalk drawing** | A thick drawing of the subject that draws itself, with one flat accent shape | K | `<svg class="k-chalk" data-draw>` |

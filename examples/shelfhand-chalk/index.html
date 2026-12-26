@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-kind="show" data-family="chalk" data-smooth-wheel="10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelfhand: the desk work of a bookshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/families/chalk.css">
+<link rel="stylesheet" href="../../assets/moves/moves.css">
+<style>
+  nav { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: 24px; padding: 14px clamp(20px, 5vw, 56px); background: var(--f-ground); border-bottom: 1px solid var(--f-line); }
+  nav .mark { font: 500 1.375rem var(--f-font-display); margin-right: auto; }
+  nav a:not(.k-btn) { color: var(--f-soft); text-decoration: none; font-size: .9375rem; }
+  nav a:not(.k-btn):hover { color: var(--f-ink); }
+  .copy { position: relative; display: grid; justify-items: center; gap: 20px; padding: 0 20px; max-width: 42rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .sec { padding: clamp(88px, 13vw, 160px) 24px; }
+  .head { display: grid; justify-items: center; gap: 18px; text-align: center; margin-bottom: 56px; }
+  .head svg { width: 150px; height: 120px; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 16px; max-width: 70rem; margin: 0 auto; }
+  .three p { color: var(--f-soft); margin: 12px 0 0; }
+  .faq { max-width: 40rem; margin: 0 auto; }
+  .faq details { border-top: 1px solid var(--f-line); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; font: 400 1.25rem var(--f-font-display); }
+  .faq summary::after { content: '+'; color: var(--f-soft); transition: rotate .2s; }
+  .faq details[open] summary::after { rotate: 45deg; }
+  .faq p { margin: 0 0 22px; color: var(--f-soft); }
+  .end { text-align: center; display: grid; justify-items: center; gap: 22px; }
+  #join .k-field { width: 18rem; }
+  footer { padding: 32px 24px 48px; border-top: 1px solid var(--f-line); color: var(--f-soft); font-size: .875rem; text-align: center; }
+  @media (max-width: 640px) { nav a:not(.k-btn) { display: none; } .k-hero .row > * { flex: 1 1 100%; max-width: 18rem; } #join .k-field { width: 100%; } }
+</style>
+</head>
+<body>
+<nav>
+  <span class="mark">Shelfhand</span>
+  <a href="#day">A day</a>
+  <a href="#limits">What it leaves to you</a>
+  <a class="k-btn2" href="#start">Ask for a visit</a>
+</nav>
+
+<main>
+  <header class="k-hero">
+    <div class="k-field-wrap" aria-hidden="true">
+      <figure class="k-tile" style="--x:5%;--y:10%;--dx:-90;--dy:-60;--t:15s" ><img src="img/shelves.jpg" alt=""><span>Restock order</span></figure>
+      <figure class="k-tile" style="--x:19%;--y:4%;--dx:-40;--dy:-90;--t:19s" data-wide><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 62c10-34 40-34 30-6s-24 4-4-14 36-14 26 12-14 10 4 0 22 4 16 14"/></svg><span>Invoice check</span></figure>
+      <figure class="k-tile" style="--x:13%;--y:42%;--dx:-80;--dy:0;--t:17s" data-mid ><img src="img/cup-and-book.jpg" alt=""><span>Pickup notes</span></figure>
+      <figure class="k-tile" style="--x:3%;--y:66%;--dx:-90;--dy:50;--t:13s" data-mid ><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 40c22-24 52 0 28 14s-30-14-2-20 46 26 14 40-44-6-20-12 30 14 48 0"/></svg><span>Shelf list</span></figure>
+      <figure class="k-tile" style="--x:20%;--y:76%;--dx:-40;--dy:90;--t:18s" ><img src="img/book-pile.jpg" alt=""><span>Returns</span></figure>
+      <figure class="k-tile" style="--x:74%;--y:5%;--dx:40;--dy:-90;--t:14s" data-wide><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 70c18-6 12-44 30-44s-6 52 16 48 6-40 24-36 6 30 8 34"/></svg><span>Staff rota</span></figure>
+      <figure class="k-tile" style="--x:87%;--y:14%;--dx:90;--dy:-60;--t:20s" ><img src="img/window.jpg" alt=""><span>Window display</span></figure>
+      <figure class="k-tile" style="--x:78%;--y:43%;--dx:80;--dy:0;--t:16s" data-mid ><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 62c10-34 40-34 30-6s-24 4-4-14 36-14 26 12-14 10 4 0 22 4 16 14"/></svg><span>Newsletter</span></figure>
+      <figure class="k-tile" style="--x:88%;--y:66%;--dx:90;--dy:60;--t:12s" data-mid ><img src="img/cafe-corner.jpg" alt=""><span>Reading evening</span></figure>
+      <figure class="k-tile" style="--x:71%;--y:77%;--dx:40;--dy:90;--t:17s" ><img src="img/aisle.jpg" alt=""><span>Stock count</span></figure>
+    </div>
+    <div class="copy">
+      <h1 class="k-display">Get back to the shop floor</h1>
+      <p class="k-lead">Shelfhand takes the desk work of an independent bookshop: orders, pickup notes, evenings and the end of the day.</p>
+      <div class="row"><a class="k-btn" href="#day">Walk through a day</a><a class="k-btn2" href="#limits">What it leaves to you</a></div>
+    </div>
+  </header>
+
+  <section class="k-band sec" style="padding-block: 96px">
+    <div class="head" style="margin: 0">
+      <svg class="k-chalk" viewBox="0 0 150 120" data-draw aria-hidden="true">
+        <path class="pop" d="M46 62l66-5 3 17-66 6z"/>
+        <path d="M24 100c34 3 70-2 103 1M31 98l1-17c29 2 58-3 86-1l-1 18M42 79l-1-18c22-1 44 2 68-2l2 19M55 58l-3-17 55-4 2 20M75 37c-3-12 0-20 6-27M78 20c-8-10-18-8-21-6 3 9 12 11 21 6M81 14c4-10 14-12 20-9-2 9-10 13-20 9"/>
+      </svg>
+      <h2 class="k-h2" id="day">One day, four requests</h2>
+      <p class="k-lead">Scroll to move the clock. You ask in plain words, and it shows you the work before anything leaves the shop.</p>
+    </div>
+  </section>
+
+  <section class="k-day" data-day aria-label="A day with Shelfhand">
+    <article class="k-task" data-time="8:00" data-tools="Till,Supplier orders" style="--stage: var(--k-clay)">
+      <div class="k-copy"><h3 class="k-h2">Know what sold before you open</h3><p class="k-lead">The assistant reads yesterday's till, checks the shelves list and drafts the restock. You approve it with your coffee.</p></div>
+      <div class="k-stage"><svg class="k-loops" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 120C80 40 150 210 230 130S330 20 310 110 420 190 620 70"/><path d="M-20 430C90 350 190 470 260 420S300 340 380 400 520 470 620 380"/></svg>
+        <div class="k-ask"><p data-ask>Look at yesterday's sales and draft the restock order. Leave anything we still have two copies of.</p><span class="k-send" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1b1a17" stroke-width="2" stroke-linecap="round"><path d="M7 12V2M3 6l4-4 4 4"/></svg></span></div>
+        <div class="k-result"><ul><li>Middlemarch <b>order 3</b></li><li>Field guide to mosses <b>order 2</b></li><li>The café cookbook <b>order 4</b></li><li>Draft saved, not sent <b>yours to check</b></li></ul></div>
+      </div>
+    </article>
+    <article class="k-task" data-time="11:00" data-tools="Email,Customer list" style="--stage: var(--k-iris)">
+      <div class="k-copy"><h3 class="k-h2">Tell people their book is in</h3><p class="k-lead">Special orders turn up in a box. Each person waiting for one gets a short note in your voice, ready to send.</p></div>
+      <div class="k-stage"><svg class="k-loops" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 120C80 40 150 210 230 130S330 20 310 110 420 190 620 70"/><path d="M-20 430C90 350 190 470 260 420S300 340 380 400 520 470 620 380"/></svg>
+        <div class="k-ask"><p data-ask>The delivery is in. Write to everyone whose special order arrived, and tell them we hold books for two weeks.</p><span class="k-send" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1b1a17" stroke-width="2" stroke-linecap="round"><path d="M7 12V2M3 6l4-4 4 4"/></svg></span></div>
+        <div class="k-result"><ul><li>Dana, poetry anthology <b>note ready</b></li><li>Mr. Levi, atlas <b>note ready</b></li><li>Noa, two cookbooks <b>note ready</b></li><li>Nothing goes out until you say <b>held</b></li></ul></div>
+      </div>
+    </article>
+    <article class="k-task" data-time="15:00" data-tools="Calendar,Email" style="--stage: var(--k-sage)">
+      <div class="k-copy"><h3 class="k-h2">Put the reading evening together</h3><p class="k-lead">A date, an author, chairs and a poster line. It finds the free evening and writes the invitation.</p></div>
+      <div class="k-stage"><svg class="k-loops" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 120C80 40 150 210 230 130S330 20 310 110 420 190 620 70"/><path d="M-20 430C90 350 190 470 260 420S300 340 380 400 520 470 620 380"/></svg>
+        <div class="k-ask"><p data-ask>Find a free Thursday next month for the reading evening and draft the invitation to our regulars.</p><span class="k-send" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1b1a17" stroke-width="2" stroke-linecap="round"><path d="M7 12V2M3 6l4-4 4 4"/></svg></span></div>
+        <div class="k-result"><ul><li>Thursday the 14th <b>free</b></li><li>Shop closes <b>18:30</b></li><li>Doors open <b>19:00</b></li><li>Invitation <b>drafted</b></li></ul></div>
+      </div>
+    </article>
+    <article class="k-task" data-time="18:30" data-tools="Till,Calendar" style="--stage: var(--k-butter)">
+      <div class="k-copy"><h3 class="k-h2">Close the day on one page</h3><p class="k-lead">What sold, what is running low and what tomorrow holds, on one page you can read standing up.</p></div>
+      <div class="k-stage"><svg class="k-loops" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 120C80 40 150 210 230 130S330 20 310 110 420 190 620 70"/><path d="M-20 430C90 350 190 470 260 420S300 340 380 400 520 470 620 380"/></svg>
+        <div class="k-ask"><p data-ask>Sum up today in a few lines and tell me what needs me tomorrow morning.</p><span class="k-send" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1b1a17" stroke-width="2" stroke-linecap="round"><path d="M7 12V2M3 6l4-4 4 4"/></svg></span></div>
+        <div class="k-result"><ul><li>Restock order <b>waiting for you</b></li><li>Three pickup notes <b>ready to send</b></li><li>Delivery due <b>tomorrow 10:00</b></li><li>Invitation <b>drafted</b></li></ul></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec" id="limits">
+    <div class="head"><h2 class="k-h2">It drafts. You decide.</h2><p class="k-lead">The judgement that makes a small shop worth visiting stays with the people in it.</p></div>
+    <div class="three">
+      <article class="k-card"><h3 class="k-h3">Nothing is sent on its own</h3><p>Orders and emails wait as drafts until someone presses send.</p></article>
+      <article class="k-card"><h3 class="k-h3">The shelves stay yours</h3><p>It counts copies. It does not choose what your shop stands for.</p></article>
+      <article class="k-card"><h3 class="k-h3">You can read every step</h3><p>Each draft shows which list, till report or calendar it came from.</p></article>
+    </div>
+  </section>
+
+  <section class="k-band sec">
+    <div class="head"><h2 class="k-h2">Questions shopkeepers ask</h2></div>
+    <div class="faq">
+      <details><summary>Do we need to change our till?</summary><p>No. In this demo it reads the daily report your till already makes.</p></details>
+      <details><summary>Who sees our customer list?</summary><p>Only the people who work in the shop. It is used to write to your customers and for nothing else.</p></details>
+      <details><summary>What happens when it is unsure?</summary><p>It asks, and leaves the line empty rather than guessing.</p></details>
+    </div>
+  </section>
+
+  <section class="sec end" id="start">
+    <h2 class="k-display">Bring it to your counter</h2>
+    <p class="k-lead">Leave an email and we will arrange a visit.</p>
+    <form class="row" id="join">
+      <label><span style="position:absolute;clip-path:inset(50%)">Email</span><input class="k-field" type="email" required placeholder="you@yourshop.com" autocomplete="off"></label>
+      <button class="k-btn" type="submit">Ask for a visit</button>
+    </form>
+    <p class="k-lead" id="said" role="status"></p>
+  </section>
+</main>
+
+<footer>Shelfhand is a made-up product, built to show the Chalk family. Nothing on this page is sent anywhere. Picture credits are in img/credits.md.</footer>
+
+<script src="../../assets/moves/moves.js"></script>
+<script src="../../assets/chalk.js"></script>
+<script>
+  document.getElementById('join').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('said').textContent = 'This is a demo, so your email was not sent or saved.'; });
+</script>
+</body>
+</html>

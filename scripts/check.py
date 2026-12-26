@@ -6,7 +6,7 @@
 It catches what a script can see: banned patterns, banned words, colour
 tokens whose text fails contrast, and parts from the wrong side of the library.
 A page says its side with <html data-kind="use"> or <html data-kind="show">,
-and its family with data-family="cinematic|editorial|bold|luminous|plain".
+and its family with data-family="cinematic|editorial|bold|luminous|plain|chalk".
 Moves the family never uses are flagged; a family learned with extract.md
 has no list here, so nothing is flagged for it.
 On a Show page, wrap a Use part such as an order form in an element with
@@ -88,6 +88,8 @@ FAMILY_NEVER = {
                   (STICKER, "sticker"), (lambda c, a: "m-loader" in c, "percentage loader")],
     "luminous": [(lambda c, a: a.get("data-edge") in ("torn", "brush"), "torn or brushed edge"), (MARK, "hand mark"),
                  (SCRIPT, "script"), (STACK, "sheet stack"), (lambda c, a: "m-loader" in c, "percentage loader")],
+    "chalk": [(GLASS, "glass"), (GLOW, "glow"), (EDGE, "shaped edge"), (STICKER, "sticker"), (SCRIPT, "script"), (MARK, "mark on words"),
+              (DROP, "bouncing drop"), (STACK, "sheet stack"), (lambda c, a: "m-loader" in c, "loader")],
     "plain": [(GLASS, "glass"), (GLOW, "glow"), (EDGE, "shaped edge"), (STICKER, "sticker"), (SCRIPT, "script"),
               (STACK, "sheet"), (lambda c, a: "data-parallax" in a, "parallax"), (lambda c, a: "m-loader" in c, "loader"),
               (lambda c, a: "data-smooth-wheel" in a, "smooth wheel scrolling"), (lambda c, a: "data-scene" in a, "pinned scroll scene")],

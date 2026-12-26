@@ -1,6 +1,6 @@
 ---
 name: ttm-design
-description: A complete web design system for building pages, sites, phone apps, decks and small interactive tools that look designed rather than generated. It asks a few questions, then decides the job (a Use page people work with or read, or a Show page that makes an impression), the family (Cinematic, Editorial, Bold, Luminous or Plain, or a new one learned from references) and a direction drawn from the subject. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including brand websites, landing, product and launch pages, phone app screens, year-in-review stories, presentations and slide decks, sections of an existing site, articles, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts, 3D CAD viewers, stress and FEA results and small engineering or FRC tools, and when the user shares sites, screenshots or videos they like and wants that style, even if they never mention design.
+description: A complete web design system for building pages, sites, phone apps, decks and small interactive tools that look designed rather than generated. It asks a few questions, then decides the job (a Use page people work with or read, or a Show page that makes an impression), the family (Cinematic, Editorial, Bold, Luminous, Plain or Chalk, or a new one learned from references) and a direction drawn from the subject. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including brand websites, landing, product and launch pages, phone app screens, year-in-review stories, presentations and slide decks, sections of an existing site, articles, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts, 3D CAD viewers, stress and FEA results and small engineering or FRC tools, and when the user shares sites, screenshots or videos they like and wants that style, even if they never mention design.
 ---
 
 # TTM-Design
@@ -68,6 +68,7 @@ The family is the look. Any job can take any family: a dashboard can be Cinemati
 | **Bold** | Loud, funny and physical. Saturated colour, big display type with a script on top, objects that drop and pop | Food and drink, kids, games, sport, celebrations, consumer products | `families/bold.md` |
 | **Luminous** | Soft, bright and modern. Colour glowing inside cards, frosted glass, springy touch | Health, money, assistants, wellbeing, phones, consumer apps | `families/luminous.md` |
 | **Plain** | Quiet and exact. Grey interface, colour only in content, motion only as feedback | Work tools, settings, admin, calculators, docs | `families/plain.md` |
+| **Chalk** | Calm, warm and clever. Warm black, speaking serif, flat colour stages, thick hand-drawn drawings, a day told by the scroll | AI and software products, developer platforms, research labs, services that take work off a desk | `families/chalk.md` |
 
 How to choose:
 

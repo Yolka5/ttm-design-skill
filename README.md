@@ -5,7 +5,7 @@ TTM-Design is a skill for Claude that builds web pages, phone app screens, decks
 It starts every job by asking a few questions, then makes three decisions in order:
 
 1. **The job.** A **Use** page is for working or reading: calculators, dashboards, phone apps, settings, forms, articles and lessons. A **Show** page is for making an impression: brand sites, product and launch pages, app showcases, year-in-review stories. The two never mix on one page.
-2. **The family**, which is the look: **Cinematic** (dark, media-led, glass, heavy motion), **Editorial** (paper and ink, a speaking serif, hand marks), **Bold** (loud colour, big type with a script on top, things that drop and pop), **Luminous** (colour glowing in cards, glass, springy touch) or **Plain** (quiet and exact). New families can be learned from screenshots and videos the user brings.
+2. **The family**, which is the look: **Cinematic** (dark, media-led, glass, heavy motion), **Editorial** (paper and ink, a speaking serif, hand marks), **Bold** (loud colour, big type with a script on top, things that drop and pop), **Luminous** (colour glowing in cards, glass, springy touch), **Plain** (quiet and exact) or **Chalk** (warm black, a speaking serif, flat colour stages and thick drawings). New families can be learned from screenshots and videos the user brings.
 3. **A direction** drawn from the subject's own material, so two pages in the same family still come out different.
 
 A checking script catches banned patterns, job mixing and moves that do not fit the family.

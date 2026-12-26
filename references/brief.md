@@ -11,7 +11,7 @@ Note what you already know:
 - What it is: a page, a section, a whole site, a small tool.
 - Who it is for, and what they should do or feel after.
 - Which job it is, Use or Show, and which shape (tool, read, phone app, scroll story, brand world, stories, showcase).
-- Which family fits the subject and audience: Cinematic, Editorial, Bold, Luminous or Plain.
+- Which family fits the subject and audience: Cinematic, Editorial, Bold, Luminous, Plain or Chalk.
 - What the subject is made of: its material, objects and places, which the direction will draw from.
 - What content exists: text, data, images, video, brand colours and fonts.
 - Where it will live: an artifact, a file, a page in an existing site.

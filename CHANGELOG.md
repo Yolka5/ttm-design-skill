@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New family, Chalk: warm black, a speaking serif, flat colour stages, thick drawings and a scroll-through-a-day scene, with the Shelfhand example.
+
 ## 1.2.0 (2026-12-26)
 
 - **3D engineering pages:** `references/use/sim3d.md` sets one look for CAD viewers, moving mechanisms and stress results, meant for robotics: the finding as the title, the 3D part beside a control panel, one big answer, a chart with its limit, and the model's limits on the page.
