@@ -1,6 +1,6 @@
 ---
 name: ttm-design
-description: A complete web design system for building pages, sites, phone apps, decks and small interactive tools that look designed rather than generated. It asks a few questions, then decides the job (a Use page people work with or read, or a Show page that makes an impression), the family (Cinematic, Editorial, Bold, Luminous or Plain, or a new one learned from references) and a direction drawn from the subject. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including brand websites, landing, product and launch pages, phone app screens, year-in-review stories, presentations and slide decks, sections of an existing site, articles, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts and small engineering or FRC tools, and when the user shares sites, screenshots or videos they like and wants that style, even if they never mention design.
+description: A complete web design system for building pages, sites, phone apps, decks and small interactive tools that look designed rather than generated. It asks a few questions, then decides the job (a Use page people work with or read, or a Show page that makes an impression), the family (Cinematic, Editorial, Bold, Luminous or Plain, or a new one learned from references) and a direction drawn from the subject. Use this skill whenever the user asks to build, design, restyle or improve anything visual for the web, including brand websites, landing, product and launch pages, phone app screens, year-in-review stories, presentations and slide decks, sections of an existing site, articles, lessons, dashboards, forms, sign-in screens, settings, HTML artifacts, calculators, charts, 3D CAD viewers, stress and FEA results and small engineering or FRC tools, and when the user shares sites, screenshots or videos they like and wants that style, even if they never mention design.
 ---
 
 # TTM-Design
@@ -41,6 +41,7 @@ Tie-breakers. A presentation given to a room is Show, deck shape, even when it t
 | Use | File | When |
 | --- | --- | --- |
 | Tool | `use/tool.md` | Anything operated: settings, forms, dashboards, calculators, sims |
+| 3D engineering | `use/sim3d.md`, after `use/tool.md` | CAD viewers, moving mechanisms, load, stress and FEA results. The standard look for robotics |
 | Read | `use/read.md` | Articles, docs, explainers, lessons, news |
 | Phone app | `use/app.md` | App screens for a phone: tab bar, cards, sheets, onboarding |
 
@@ -71,6 +72,7 @@ The family is the look. Any job can take any family: a dashboard can be Cinemati
 How to choose:
 
 - **Tools that compute or teach are Plain.** Calculators, engineering and FRC tools, lessons and physics explainers stay Plain, even when the user asks for it to "look cool" and even when the subject is a machine. Cinematic's "engineering" means Show pages and monitoring dashboards, not calculators. Make a Plain tool exciting with its content: a live, to-scale drawing of the mechanism that moves with the inputs, a huge answer, a chart that tells the story (`use/tool.md`).
+- **CAD, 3D and stress pages have one fixed look.** For robotics parts and mechanisms, follow `use/sim3d.md` and start from `assets/templates/sim3d.html` instead of inventing a layout.
 - **The subject and audience first.** Who is it for and what do they feel about the subject? Breakfast eggs for families want Bold; a blood test wants Luminous; a heavy machine wants Cinematic.
 - **The user's references second.** If they showed sites they love, match the family of those sites.
 - **When two fit,** pick the one that makes the subject more itself, and offer the other as an alternative in the playback.
@@ -144,6 +146,7 @@ These read as AI-generated, because they are decoration pretending to be informa
 | `assets/controls.css`, `menu.js`, `editor.*`, `decision.*`, `sketch.js` | Use parts: buttons, inputs, menus, editors, decision dialogs, hand-drawn SVG. |
 | `assets/motion/`, `assets/show.css`, `show.js` | Show parts: sheets, reveals, parallax, pills, nav, openings, product sequence, carousel, footer. |
 | `assets/deck/deck.css`, `deck.js` | The deck engine: slides placed in one world, a camera that pans, rises and zooms between them, carry-over of keyed things, builds, entrances, clicker keys. |
+| `assets/sim.css`, `assets/sim.js` | The 3D engineering page: layout, viewer, labels that follow parts, the stress scale, keys, Save PNG, full screen. Needs three.js r128. |
 | `assets/templates/` | Starting files for each shape. Copy one instead of starting from nothing. |
 | `examples/` | Worked demo pages, one or more per family, each with `why.md` explaining every choice. Open them and screenshot them before building in that family. |
 | `references/library/` | Private, only if present locally (in the installed copy, or a `bencho/` folder beside the skill's folder); never in the public repo. `interaction/NN-slug/` holds the 33 ready reference builds, each with `notes.md` giving the fitted springs. `cards/NN-slug/CARD.md` holds a card per catalog find, with `build/` for partial rebuilds (they load `_lib/motion.js`, which sits beside `cards/`). Open them to check timing or construction, never to paste. The skill works without them. |

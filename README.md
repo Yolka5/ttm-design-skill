@@ -55,6 +55,7 @@ Ask Claude to build or restyle anything for the web; the skill loads by itself a
 - "A phone screen for splitting a dinner bill between four friends."
 - "A dashboard for our robotics team's parts stock, quiet and exact."
 - "An FRC motor calculator: pick a motor and gear ratio, see speed and current."
+- "Show our arm in 3D and colour it by stress as the load goes up."
 - "Here are three sites I like. Build my portfolio in that style."
 
 You never need to name a pattern. Say what each part has to do ("let me take it back", "show how far along it is") and the skill finds the matching pattern and catalog entry.
@@ -93,7 +94,7 @@ git clone https://github.com/Yolka5/ttm-design-skill ~/.claude/skills/ttm-design
 | `references/interaction.md` | The interaction library: 18 patterns for how controls behave, each with family settings and a lookup by what a part has to do. |
 | `references/bencho-catalog/` | The catalog: 97 interaction finds written up in our own words, one file per pattern, with credit to each maker. |
 | `references/charts.md`, `assets/charts/mebius/` | Which chart for which numbers, the shared chart rules, and three MIT Mebius chart cards with a TTM theme. |
-| `references/use/` | Tool, Read and Phone app shapes. |
+| `references/use/` | Tool, 3D engineering, Read and Phone app shapes. |
 | `references/show/` | Scroll story, Brand world, Stories and App showcase shapes, plus art direction, brand and motion. |
 | `assets/` | Tokens, family styles, the moves kit, controls, the motion kit, Show parts and starter templates. |
 | `examples/` | Worked demos in every family, each with `why.md` explaining every choice. |

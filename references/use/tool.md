@@ -38,6 +38,10 @@ These are the most common Tool job, and the ones most often over-built.
 - Do not animate numbers or charts when inputs change. People adjust these repeatedly, and animation makes the tool feel slow.
 - A sim is the exception, because its motion is the explanation. Show a useful still frame before it runs, and with reduced motion run it only when the user asks.
 
+## CAD, 3D and stress pages
+
+A 3D part, a moving mechanism or a stress result has its own file with a fixed look: read `sim3d.md` and start from `assets/templates/sim3d.html`.
+
 ## Dropdowns
 
 - Four or fewer short choices that sit in the interface (who paid, which view, a split mode) are not a dropdown at all: use a segmented control or a row of avatars or chips with one travelling highlight (`interaction.md` pattern 3).

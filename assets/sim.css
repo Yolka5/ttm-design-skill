@@ -1,0 +1,73 @@
+/* 3D engineering pages: CAD viewers, mechanism sims and stress plots.
+   Read references/use/sim3d.md first. Load order: tokens.css, controls.css, this file.
+   Everything here is layout and viewer parts; buttons, pickers, sliders and stats come from controls.css. */
+
+.app { max-width: 78rem; margin-inline: auto; padding: var(--space-2xl) 16px var(--space-3xl); }
+.app h1 { margin: 0 0 var(--space-sm); font-family: var(--font-voice); font-size: var(--text-h1); font-weight: 500; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+.lede { max-width: 46rem; margin: 0 0 var(--space-xl); font-size: var(--text-prose); color: var(--ink-soft); }
+
+/* Pages of one study, as plain picks above the title. */
+.pages { flex-wrap: wrap; margin: 0 0 var(--space-xl); }
+
+/* Viewer left, panel right. One column under 860px, viewer first. */
+.grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+.grid > * { min-width: 0; }
+.view { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-1); border-radius: var(--radius-shell); }
+.view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.view:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
+.panel { display: grid; gap: var(--space-lg); padding: var(--space-xl); background: var(--surface-1); border-radius: var(--radius-shell); }
+.panel > * { min-width: 0; }
+.panel p { margin: 0; }
+.panel .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* On the viewer: actions top left, the hint top right, the colour scale along the bottom. */
+.vbar { position: absolute; z-index: 2; top: var(--space-sm); left: var(--space-sm); display: flex; gap: var(--space-xs); }
+.vbtn { padding: 4px 10px; font: inherit; font-size: var(--text-caption); font-weight: 500; color: var(--ink); background: color-mix(in srgb, var(--surface-0) 80%, transparent); border: 0; border-radius: var(--radius-pill); cursor: pointer; }
+.vbtn:focus-visible { outline: 2px solid var(--meaning-a); outline-offset: 2px; }
+.hint { position: absolute; top: var(--space-md); right: var(--space-lg); max-width: 45%; font-size: var(--text-caption); text-align: right; color: var(--ink-soft); pointer-events: none; }
+.tag { position: absolute; padding: 2px 8px; font-size: var(--text-caption); font-weight: 600; white-space: nowrap; background: var(--surface-0); border-radius: var(--radius-pill); transform: translate(-50%, -50%); pointer-events: none; }
+.legend { position: absolute; right: var(--space-lg); bottom: var(--space-lg); left: var(--space-lg); display: grid; gap: 4px; padding: 6px 10px 4px; font-size: var(--text-caption); color: var(--ink-soft); background: color-mix(in srgb, var(--surface-1) 85%, transparent); border-radius: var(--radius-control); pointer-events: none; }
+.legend__ramp { height: 8px; border-radius: 4px; }
+.legend__ends { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+
+/* In the panel. */
+.lbl { display: grid; gap: var(--space-xs); font-size: var(--text-small); color: var(--ink-soft); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.keys, .note { font-size: var(--text-caption); color: var(--ink-soft); }
+.keys kbd { padding: 0 5px; font: inherit; font-weight: 600; background: var(--surface-2); border-radius: 5px; }
+.answer { font-family: var(--font-voice); font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.unit { font-size: var(--text-h3); color: var(--ink-soft); }
+.stage { margin-top: var(--space-xs); font-size: var(--text-small); }
+.stage.is-over { font-weight: 600; color: var(--danger-text); }
+.chart { display: block; width: 100%; height: 170px; }
+.chart text { font: 12px var(--font-work); fill: var(--ink-soft); }
+
+/* Under the viewer: result cards, or an article. */
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-xl); margin-top: var(--space-2xl); }
+.card { min-width: 0; padding: var(--space-xl); background: var(--surface-1); border-radius: var(--radius-panel); }
+.card h2 { margin: 0 0 var(--space-md); font-size: var(--text-h3); font-weight: 600; }
+.card p, .card li { margin: 0 0 var(--space-sm); font-size: var(--text-small); }
+.card ul { margin: 0; padding-left: 1.1rem; }
+.card table { width: 100%; font-size: var(--text-small); font-variant-numeric: tabular-nums; border-collapse: collapse; }
+.card td, .card th { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+.card td:first-child, .card th:first-child { text-align: left; }
+.card th { font-weight: 500; color: var(--ink-soft); }
+.bars { display: grid; gap: 10px; margin: 0 0 var(--space-md); }
+.bar { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 5rem; gap: 10px; align-items: center; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.bar i { display: block; height: 12px; background: var(--meaning-a); border-radius: 6px; }
+
+.sim-prose { max-width: 46rem; }
+.sim-prose h2 { margin: var(--space-2xl) 0 var(--space-md); font-family: var(--font-voice); font-size: var(--text-h2); font-weight: 500; }
+.sim-prose p, .sim-prose li { font-size: var(--text-prose); line-height: 1.6; }
+/* What happens when: the moment on the left, what it means on the right. */
+.steps { display: grid; gap: var(--space-md); margin: var(--space-lg) 0; }
+.step { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); background: var(--surface-1); border-radius: var(--radius-panel); }
+.step b { font-variant-numeric: tabular-nums; }
+.step p { margin: 0; font-size: var(--text-body); }
+.foot { margin-top: var(--space-3xl); font-size: var(--text-small); color: var(--ink-soft); }
+
+/* The panel is often taller than the view, so the model stays in sight while the panel scrolls. */
+@media (min-width: 861px) { .grid > .view { position: sticky; top: var(--space-lg); } }
+@media (hover: hover) and (pointer: fine) { .vbtn:hover { background: var(--surface-2); } }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .step { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } .hint { display: none; } }

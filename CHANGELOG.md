@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-26)
+
+- **3D engineering pages:** `references/use/sim3d.md` sets one look for CAD viewers, moving mechanisms and stress results, meant for robotics: the finding as the title, the 3D part beside a control panel, one big answer, a chart with its limit, and the model's limits on the page.
+- **Ready parts:** `assets/sim.css` and `assets/sim.js` give the viewer, labels that follow parts, a stress scale tied to a real limit, keys, Save PNG and full screen.
+- **Starter page:** `assets/templates/sim3d.html` bends a 2x1 arm tube and colours it by stress.
+
 ## 1.1.1 (2026-12-25)
 
 - The skill's description is now under Claude's 1,024 character limit, so it no longer goes over when added on claude.ai.

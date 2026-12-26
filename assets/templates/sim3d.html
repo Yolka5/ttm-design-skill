@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-kind="use" data-family="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm tube stress</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<!-- 3D engineering page starter. Read references/use/sim3d.md. In an artifact, put the CSS and
+     sim.js beside the page or paste them in. The two three.js files load as they are. -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../controls.css">
+<link rel="stylesheet" href="../sim.css">
+<style>
+  /* One colour per part, the same in the view, its label, the chart and the bars. */
+  :root { --c-tube: #1f6feb; --c-load: #d33a28; --c-mount: #5f5f5a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --c-tube: #6ba6ff; --c-load: #ff7d6b; --c-mount: #a3a3a3; } }
+  :root[data-theme='dark'] { --c-tube: #6ba6ff; --c-load: #ff7d6b; --c-mount: #a3a3a3; }
+  body { margin: 0; }
+</style>
+</head>
+<body>
+<main class="app">
+  <h1>The thin arm tube bends for good at 1,700 N, the thick one holds to 3,000 N</h1>
+  <p class="lede">A 2x1 aluminium tube, clamped at the gearbox and pushed down at its tip, 500 mm out. Drag the load and see where it gets hot.</p>
+
+  <div class="grid">
+    <div class="view" id="view">
+      <canvas aria-label="3D view of the arm tube, coloured by stress"></canvas>
+      <span class="hint">Drag to rotate, scroll or pinch to zoom</span>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="panel">
+      <div class="lbl">Wall thickness
+        <div class="picks picks--seg" role="radiogroup" aria-label="Wall thickness" id="wall">
+          <button type="button" class="pick" role="radio" aria-checked="true" data-v="1.6">1.6 mm</button>
+          <button type="button" class="pick" role="radio" aria-checked="false" data-v="2">2 mm</button>
+          <button type="button" class="pick" role="radio" aria-checked="false" data-v="3.2">3.2 mm</button>
+        </div>
+      </div>
+      <div class="lbl">Show
+        <div class="picks picks--seg" role="radiogroup" aria-label="Show" id="show">
+          <button type="button" class="pick" role="radio" aria-checked="true" data-v="stress">Stress</button>
+          <button type="button" class="pick" role="radio" aria-checked="false" data-v="cut">Stress, cut in half</button>
+          <button type="button" class="pick" role="radio" aria-checked="false" data-v="parts">Parts</button>
+        </div>
+      </div>
+      <label class="ctl"><span class="ctl__top"><span class="ctl__name">Load at the tip</span><output class="ctl__val" id="load-out"></output></span><input id="load" type="range" min="0" max="3000" step="10" value="1200"></label>
+      <div class="lbl">Bending shown
+        <div class="picks picks--seg" role="radiogroup" aria-label="Bending shown" id="scale">
+          <button type="button" class="pick" role="radio" aria-checked="true" data-v="1">1x (true size)</button>
+          <button type="button" class="pick" role="radio" aria-checked="false" data-v="5">5x</button>
+          <button type="button" class="pick" role="radio" aria-checked="false" data-v="10">10x</button>
+        </div>
+      </div>
+      <div class="row"><button class="q-btn q-btn--main" id="play" type="button">Play the load</button><button class="q-btn" id="reset" type="button">Reset view</button></div>
+      <p class="keys"><kbd>Space</kbd> play or stop, <kbd>←</kbd> <kbd>→</kbd> step the load (<kbd>Shift</kbd> for bigger steps), <kbd>R</kbd> reset view, <kbd>F</kbd> full screen</p>
+      <div><span class="answer" id="answer"></span> <span class="unit">MPa at the clamp</span><div class="stage" id="stage"></div></div>
+      <svg class="chart" id="chart" role="img" aria-label="Peak stress against load"></svg>
+      <div class="stats">
+        <div><span class="stat__l">Safety factor</span><span class="stat__v" id="s-sf"></span></div>
+        <div><span class="stat__l">Tip moves down</span><span class="stat__v" id="s-tip"></span></div>
+        <div><span class="stat__l">Moment at the clamp</span><span class="stat__v" id="s-m"></span></div>
+        <div><span class="stat__l">Tube weight</span><span class="stat__v" id="s-w"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="more">
+    <div class="card"><h2>What it means</h2>
+      <p><strong>The clamp is where it fails.</strong> Stress grows in a straight line from the tip to the gearbox, so the outer half of the tube is barely working.</p>
+      <p><strong>Wall thickness buys strength for weight almost one to one.</strong> Doubling the wall from 1.6 to 3.2 mm gives 1.8 times the load for 1.9 times the weight.</p>
+    </div>
+    <div class="card"><h2>Load at which each wall yields</h2><div class="bars" id="bars"></div></div>
+    <div class="card"><h2>Model limits</h2><ul>
+      <li>Beam theory by hand calc, not FEA. Bolt holes, welds and the edge of the clamp all raise the real stress there.</li>
+      <li>A steady push. A hit from another robot is a shock load and can be several times higher.</li>
+      <li>6061-T6: yield 276 MPa, stiffness 69 GPa. A welded joint is much weaker.</li>
+      <li>Thin walls can buckle or dent before they yield. That is not checked here.</li>
+    </ul></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../sim.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const L = 500, H = 50.8, B = 25.4, E = 69000, YIELD = 276, RHO = 2.7e-6; /* mm, MPa, kg/mm3 */
+  const st = { wall: 1.6, load: 1200, show: 'stress', scale: 1 };
+  const inertia = (t) => (B * H ** 3 - (B - 2 * t) * (H - 2 * t) ** 3) / 12;
+  const yieldLoad = (t) => (YIELD * inertia(t)) / ((H / 2) * L);
+
+  const sim = TTMSim({
+    view: $('view'), name: 'arm-tube',
+    camera: { from: [560, 270, 800], to: [238, 0, 0], fov: 30 },
+    play: () => $('play').click(),
+    step: (d) => { stop(); setLoad(st.load + d * 10); },
+  });
+
+  /* The tube as rings of points along its length, outside and inside, so bending is just moving points. */
+  const NX = 100, SIDE = 10, RING = SIDE * 4;
+  let geo, base, stress, tube, arrow;
+  const cut = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+  const matStress = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  const matPart = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  const matLoad = new THREE.MeshLambertMaterial();
+  function ring(h, b) {
+    const c = [[-h, -b], [h, -b], [h, b], [-h, b]], out = [];
+    for (let s = 0; s < 4; s++) for (let k = 0; k < SIDE; k++) {
+      const p = c[s], q = c[(s + 1) % 4], f = k / SIDE;
+      out.push([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]);
+    }
+    return out;
+  }
+  function build() {
+    if (!sim) return;
+    if (tube) { sim.scene.remove(tube); geo.dispose(); }
+    const t = st.wall, rings = [ring(H / 2, B / 2), ring(H / 2 - t, B / 2 - t)], idx = [];
+    base = [];
+    rings.forEach((r) => { for (let i = 0; i <= NX; i++) r.forEach(([y, z]) => base.push((i / NX) * L, y, z)); });
+    const at = (s, i, k) => s * (NX + 1) * RING + i * RING + (k % RING);
+    for (let s = 0; s < 2; s++) for (let i = 0; i < NX; i++) for (let k = 0; k < RING; k++)
+      idx.push(at(s, i, k), at(s, i + 1, k), at(s, i + 1, k + 1), at(s, i, k), at(s, i + 1, k + 1), at(s, i, k + 1));
+    for (const i of [0, NX]) for (let k = 0; k < RING; k++)
+      idx.push(at(0, i, k), at(1, i, k), at(1, i, k + 1), at(0, i, k), at(1, i, k + 1), at(0, i, k + 1));
+    geo = new THREE.BufferGeometry();
+    geo.setIndex(idx);
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(base), 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(base.length), 3));
+    stress = new Float32Array(base.length / 3);
+    tube = new THREE.Mesh(geo, matStress);
+    tube.frustumCulled = false;
+    sim.scene.add(tube);
+  }
+  const sag = (x) => (st.load * x * x * (3 * L - x)) / (6 * E * inertia(st.wall));
+
+  if (sim) {
+    /* The mount is only context, so it is see-through grey. */
+    const mount = new THREE.Mesh(new THREE.BoxGeometry(60, 110, 60), new THREE.MeshLambertMaterial({ color: 0x9a9a94, transparent: true, opacity: 0.25, depthWrite: false }));
+    mount.position.x = -30;
+    arrow = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.ConeGeometry(9, 22, 32), matLoad), shaft = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 50, 24), matLoad);
+    head.rotation.x = Math.PI; head.position.y = 11; shaft.position.y = 47;
+    arrow.add(head, shaft);
+    sim.scene.add(mount, arrow);
+    sim.tag('Gearbox clamp', '--c-mount', () => new THREE.Vector3(-30, 72, 0));
+    sim.tag('Load', '--c-load', () => new THREE.Vector3(L - 8, H / 2 + 90 - sag(L) * st.scale, 0));
+    const partTag = sim.tag('Arm tube', '--c-tube', () => st.show === 'parts' ? new THREE.Vector3(L / 2, H / 2 + 22 - sag(L / 2) * st.scale, 0) : null);
+    const recolour = () => { matPart.color.set(TTMSim.css('--c-tube')); matLoad.color.set(TTMSim.css('--c-load')); };
+    recolour();
+    sim.onTheme(recolour);
+  }
+  TTMSim.legend($('legend'), '0', 'stress as a share of yield', 'over yield');
+
+  function update() {
+    const I = inertia(st.wall), peak = (st.load * L * (H / 2)) / I, limit = yieldLoad(st.wall), over = peak >= YIELD;
+    if (sim) {
+      const pos = geo.attributes.position.array;
+      for (let i = 0; i < stress.length; i++) {
+        const x = base[3 * i], y = base[3 * i + 1];
+        stress[i] = (st.load * (L - x) * Math.abs(y)) / I;
+        pos[3 * i + 1] = y - sag(x) * st.scale;
+      }
+      geo.attributes.position.needsUpdate = true;
+      TTMSim.paint(geo, stress, YIELD);
+      geo.computeVertexNormals();
+      tube.material = st.show === 'parts' ? matPart : matStress;
+      matStress.clippingPlanes = st.show === 'cut' ? [cut] : [];
+      arrow.position.set(L - 8, H / 2 - sag(L) * st.scale, 0);
+      arrow.visible = st.load > 0;
+      sim.draw();
+    }
+    $('legend').hidden = st.show === 'parts';
+    $('load-out').textContent = st.load.toLocaleString('en-US') + ' N';
+    TTMSim.fill($('load'));
+    $('answer').textContent = Math.round(peak);
+    $('stage').textContent = st.load === 0 ? 'No load yet' : over ? 'Over yield. The tube stays bent, and the real bend is worse than shown' : `Holds, with ${Math.round((1 - peak / YIELD) * 100)}% of its strength to spare`;
+    $('stage').classList.toggle('is-over', over);
+    $('s-sf').textContent = st.load ? (YIELD / peak).toFixed(2) : 'No load';
+    $('s-tip').textContent = sag(L).toFixed(1) + ' mm';
+    $('s-m').textContent = Math.round((st.load * L) / 1000).toLocaleString('en-US') + ' N·m';
+    $('s-w').textContent = Math.round((B * H - (B - 2 * st.wall) * (H - 2 * st.wall)) * L * RHO * 1000) + ' g';
+    TTMSim.line($('chart'), {
+      points: [[0, 0], [Math.min(3000, (limit * 500) / YIELD), Math.min(500, (3000 / limit) * YIELD)]],
+      x: [0, 1000, 2000, 3000], y: [0, 100, 200, 300, 400, 500], xUnit: 'N', title: 'MPa at the clamp, by load', colour: '--c-tube',
+      limit: { y: YIELD, label: 'Yield, 276 MPa' }, at: [st.load, peak],
+    });
+  }
+  function setLoad(v) { st.load = Math.max(0, Math.min(3000, Math.round(v / 10) * 10)); $('load').value = st.load; update(); }
+
+  /* Play: the load goes up from zero to the end and stops there. It runs only when asked. */
+  let raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; $('play').textContent = 'Play the load'; };
+  $('play').addEventListener('click', () => {
+    if (raf) return stop();
+    const t0 = performance.now();
+    $('play').textContent = 'Stop';
+    const tick = (now) => { const f = Math.min(1, (now - t0) / 4000); setLoad(f * 3000); if (f < 1) raf = requestAnimationFrame(tick); else stop(); };
+    raf = requestAnimationFrame(tick);
+  });
+  $('load').addEventListener('input', (e) => { stop(); setLoad(+e.target.value); });
+  $('reset').addEventListener('click', () => sim && sim.reset());
+  TTMSim.pick($('wall'), (v) => { st.wall = +v; build(); update(); });
+  TTMSim.pick($('show'), (v) => { st.show = v; update(); });
+  TTMSim.pick($('scale'), (v) => { st.scale = +v; update(); });
+  new ResizeObserver(update).observe($('chart'));
+
+  $('bars').innerHTML = [1.6, 2, 3.2].map((t) => `<div class="bar"><span>${t} mm</span><i style="width:${(yieldLoad(t) / 3200) * 100}%"></i><span>${(Math.round(yieldLoad(t) / 10) * 10).toLocaleString('en-US')} N</span></div>`).join('');
+  build();
+  update();
+}
+</script>
+</body>
+</html>
